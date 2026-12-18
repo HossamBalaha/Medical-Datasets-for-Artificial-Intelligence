@@ -46,6 +46,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: "Install the Python dependencies"
+        run: pip install pyyaml matplotlib
+
       - name: "Run the repository governance check"
         run: python scripts/CheckRepo.py
 
@@ -54,7 +57,6 @@ jobs:
           # Rebuild the catalog data (with its script-tag twin), the dataset pages, and the coverage figure into a scratch tree.
           python scripts/ExtractDatasetCatalog.py --source-root "Dataset Sources" --output /tmp/check/datasets.json
           python scripts/BuildDatasetPages.py --source-root "Dataset Sources" --catalog /tmp/check/datasets.json --output /tmp/check/pages
-          python -m pip install -q matplotlib
           python scripts/MakeCoverageFigure.py --catalog /tmp/check/datasets.json --output /tmp/check/coverage-chart.png
           python scripts/MakeDocBadges.py --output-dir /tmp/check/badges
           # Compare the regenerated catalog data against the committed copy.
