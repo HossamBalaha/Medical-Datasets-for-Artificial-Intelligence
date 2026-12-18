@@ -1,0 +1,37 @@
+# SECURITY-INSIGHTS.yml — the repository's security posture summary in the
+# OSSF Security Insights format (https://github.com/ossf/security-insights-spec).
+# GitHub surfaces this file on the repository's Security tab once it validates
+# against the schema. Every value states what this repository's code actually
+# enforces — never an aspirational claim.
+header:
+  schema-url: https://raw.githubusercontent.com/ossf/security-insights-spec/main/spec.yaml
+  schema-version: 1.0.0
+  expiration-date: "2027-06-30T00:00:00Z"
+project:
+  name: Medical AI Datasets
+  homepage: https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/
+  admin-repo: HossamBalaha/Medical-Datasets-for-Artificial-Intelligence
+  description: A curated, metadata-only catalog of medical imaging and clinical datasets for AI research.
+  maintainers:
+    - name: Hossam Magdy Balaha
+      email: h3ossam@gmail.com
+repositories:
+  - repo-url: https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence
+    security:
+      security-policy: SECURITY.md
+      vulnerability-reporting:
+        accepts: true
+        email: h3ossam@gmail.com
+      dependency-manifests:
+        - docs/requirements.txt
+      security-features:
+        - Every page ships a restrictive Content-Security-Policy meta tag (default-src 'none', script-src 'self') that blocks inline script execution and external code.
+        - A frame-buster script in every page head refuses clickjacking embeddings before first paint.
+        - The site is fully static with no server, no database, no cookies, and no tracking; the only client storage is the visitor's own preference object in localStorage.
+        - User-supplied content is escaped (HTML-entity encoding) before every interpolation in the rendered table, cards, and modals.
+        - All external links carry rel="noopener noreferrer"; the repository carries no secrets or tokens (verified by the CI governance check).
+      issue-tracker:
+        url: https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/issues
+        accepts: true
+      vulnerability-alerts:
+        dependency-review: dependabot

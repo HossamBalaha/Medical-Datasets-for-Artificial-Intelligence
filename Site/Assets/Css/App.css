@@ -1,0 +1,3314 @@
+/* ============================================================================
+   Medical AI Datasets — App.css
+   The complete design system: the base layer, the theme registry, the
+   accessibility overlay classes, and every component surface of the catalog.
+   Loaded by the catalog page, the dataset detail pages, and the 404 page.
+   ========================================================================== */
+
+/* ============================================================================
+   1. The theme registry (one variable block per theme)
+   Every surface reads these variables only — a theme is a variable set, and
+   the picker, the settings rows, and the detail pages all read this registry.
+   ========================================================================== */
+
+/* The default: a clean light interface with the brand indigo-violet gradient. */
+:root,
+[data-theme="modern-light"] {
+  --BackgroundColor: #f4f8f9;
+  --SurfaceColor: #ffffff;
+  --SurfaceRaisedColor: #ffffff;
+  --SurfaceMutedColor: #eaf3f5;
+  --BorderColor: #d7e2e5;
+  --BorderStrongColor: #b9cdd2;
+  --TextColor: #1f2d33;
+  --SubtleTextColor: #5f7681;
+  --FaintTextColor: #93a8b1;
+  --AccentColor: #0e7490;
+  --AccentHoverColor: #155e75;
+  --AccentContrastColor: #ffffff;
+  --BrandGradient: linear-gradient(135deg, #0d9488 0%, #2563eb 100%);
+  --HeaderBackground: rgba(255, 255, 255, 0.92);
+  --TableHeaderBackground: linear-gradient(135deg, #0d9488 0%, #2563eb 100%);
+  --TableHeaderColor: #ffffff;
+  --RowEvenBackground: #f8fcfd;
+  --RowHoverBackground: #edf6f8;
+  --SuccessColor: #2f9e44;
+  --DangerColor: #e03131;
+  --WarningColor: #e8a000;
+  --InfoColor: #0e7490;
+  --HighlightColor: #fff3bf;
+  --Shadow: 0 10px 30px rgba(15, 44, 55, 0.12);
+  --ShadowSmall: 0 2px 8px rgba(15, 44, 55, 0.08);
+  --FocusRing: 0 0 0 3px rgba(14, 116, 144, 0.45);
+  --SkeletonBase: #e2ecee;
+  --SkeletonShine: #f4f8f9;
+  --Translucency: 0.92;
+}
+
+/* The dark counterpart of the default theme. */
+[data-theme="modern-dark"] {
+  --BackgroundColor: #081820;
+  --SurfaceColor: #0d222c;
+  --SurfaceRaisedColor: #123044;
+  --SurfaceMutedColor: #0f2833;
+  --BorderColor: #1b3a48;
+  --BorderStrongColor: #2a5468;
+  --TextColor: #e2eef2;
+  --SubtleTextColor: #9db7c1;
+  --FaintTextColor: #7195a2;
+  --AccentColor: #2dd4bf;
+  --AccentHoverColor: #5eead4;
+  --AccentContrastColor: #0d161b;
+  --BrandGradient: linear-gradient(135deg, #0d9488 0%, #2563eb 100%);
+  --HeaderBackground: rgba(8, 24, 32, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #115e59 0%, #1e40af 100%);
+  --TableHeaderColor: #e2eef2;
+  --RowEvenBackground: #0b1e27;
+  --RowHoverBackground: #12303c;
+  --SuccessColor: #51cf66;
+  --DangerColor: #ff6b6b;
+  --WarningColor: #fcc419;
+  --InfoColor: #74c0fc;
+  --HighlightColor: #665c1e;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --FocusRing: 0 0 0 3px rgba(45, 212, 191, 0.5);
+  --SkeletonBase: #0f2833;
+  --SkeletonShine: #16404f;
+  --Translucency: 0.92;
+}
+
+/* Solarized Light: the warm paper palette. */
+[data-theme="solarized-light"] {
+  --BackgroundColor: #faf6ec;
+  --SurfaceColor: #fffcf3;
+  --SurfaceRaisedColor: #fffdf8;
+  --SurfaceMutedColor: #f3ecd9;
+  --BorderColor: #e4dbc2;
+  --BorderStrongColor: #c9b990;
+  --TextColor: #586e75;
+  --SubtleTextColor: #586e75;
+  --FaintTextColor: #657b83;
+  --AccentColor: #0f766e;
+  --AccentHoverColor: #115e59;
+  --AccentContrastColor: #fdf6e3;
+  --BrandGradient: linear-gradient(135deg, #f43f5e 0%, #0d9488 100%);
+  --HeaderBackground: rgba(250, 246, 236, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #f43f5e 0%, #0d9488 100%);
+  --TableHeaderColor: #fdf6e3;
+  --RowEvenBackground: #f7f1e0;
+  --RowHoverBackground: #f0e8d2;
+  --SuccessColor: #859900;
+  --DangerColor: #dc322f;
+  --WarningColor: #b58900;
+  --InfoColor: #268bd2;
+  --HighlightColor: #f2e9b8;
+  --Shadow: 0 10px 30px rgba(88, 74, 30, 0.14);
+  --ShadowSmall: 0 2px 8px rgba(88, 74, 30, 0.1);
+  --FocusRing: 0 0 0 3px rgba(15, 118, 110, 0.45);
+  --SkeletonBase: #f3ecd9;
+  --SkeletonShine: #e8dfc6;
+  --Translucency: 0.94;
+}
+
+/* Solarized Dark: the deep cyan-slate palette. */
+[data-theme="solarized-dark"] {
+  --BackgroundColor: #031a21;
+  --SurfaceColor: #062831;
+  --SurfaceRaisedColor: #0a3540;
+  --SurfaceMutedColor: #072b35;
+  --BorderColor: #103e4b;
+  --BorderStrongColor: #1a5666;
+  --TextColor: #e6eef0;
+  --SubtleTextColor: #93c5cf;
+  --FaintTextColor: #6d9ca8;
+  --AccentColor: #22d3ee;
+  --AccentHoverColor: #67e8f9;
+  --AccentContrastColor: #002b36;
+  --BrandGradient: linear-gradient(135deg, #0e7490 0%, #155e75 100%);
+  --HeaderBackground: rgba(3, 26, 33, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #0e7490 0%, #155e75 100%);
+  --TableHeaderColor: #e6eef0;
+  --RowEvenBackground: #052630;
+  --RowHoverBackground: #0a3641;
+  --SuccessColor: #859900;
+  --DangerColor: #dc322f;
+  --WarningColor: #b58900;
+  --InfoColor: #268bd2;
+  --HighlightColor: #0d5567;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --FocusRing: 0 0 0 3px rgba(34, 211, 238, 0.45);
+  --SkeletonBase: #072b35;
+  --SkeletonShine: #0d3d49;
+  --Translucency: 0.94;
+}
+
+/* Monokai: the classic editor palette. */
+[data-theme="monokai"] {
+  --BackgroundColor: #0b2b21;
+  --SurfaceColor: #0f3729;
+  --SurfaceRaisedColor: #144633;
+  --SurfaceMutedColor: #103c2d;
+  --BorderColor: #1c4d3a;
+  --BorderStrongColor: #2a6a4d;
+  --TextColor: #f1ecec;
+  --SubtleTextColor: #bcb9a8;
+  --FaintTextColor: #8f8d7c;
+  --AccentColor: #10b981;
+  --AccentHoverColor: #34d399;
+  --AccentContrastColor: #272822;
+  --BrandGradient: linear-gradient(135deg, #059669 0%, #14b8a6 100%);
+  --HeaderBackground: rgba(11, 43, 33, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #059669 0%, #14b8a6 100%);
+  --TableHeaderColor: #f1ecec;
+  --RowEvenBackground: #0e3527;
+  --RowHoverBackground: #144531;
+  --SuccessColor: #a6e22e;
+  --DangerColor: #f92672;
+  --WarningColor: #e6db74;
+  --InfoColor: #66d9ef;
+  --HighlightColor: #55582f;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --FocusRing: 0 0 0 3px rgba(16, 185, 129, 0.45);
+  --SkeletonBase: #103c2d;
+  --SkeletonShine: #16523c;
+  --Translucency: 0.94;
+}
+
+/* GitHub Dark: the developer-familiar dark palette. */
+[data-theme="github-dark"] {
+  --BackgroundColor: #0a141e;
+  --SurfaceColor: #101d2a;
+  --SurfaceRaisedColor: #16273a;
+  --SurfaceMutedColor: #122435;
+  --BorderColor: #1c3348;
+  --BorderStrongColor: #2b4a66;
+  --TextColor: #e6edf3;
+  --SubtleTextColor: #9ea7b3;
+  --FaintTextColor: #7d8794;
+  --AccentColor: #38bdf8;
+  --AccentHoverColor: #7dd3fc;
+  --AccentContrastColor: #0d1117;
+  --BrandGradient: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  --HeaderBackground: rgba(10, 20, 30, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+  --TableHeaderColor: #e6edf3;
+  --RowEvenBackground: #0f1e2b;
+  --RowHoverBackground: #15293a;
+  --SuccessColor: #3fb950;
+  --DangerColor: #f85149;
+  --WarningColor: #d29922;
+  --InfoColor: #4493f8;
+  --HighlightColor: #3a2e0f;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --FocusRing: 0 0 0 3px rgba(56, 189, 248, 0.45);
+  --SkeletonBase: #122435;
+  --SkeletonShine: #1a3145;
+  --Translucency: 0.94;
+}
+
+/* Nord: the arctic blue palette. */
+[data-theme="nord"] {
+  --BackgroundColor: #2e3440;
+  --SurfaceColor: #3b4252;
+  --SurfaceRaisedColor: #434c5e;
+  --SurfaceMutedColor: #42485a;
+  --BorderColor: #4c566a;
+  --BorderStrongColor: #5e6a82;
+  --TextColor: #eceff4;
+  --SubtleTextColor: #c0c7d3;
+  --FaintTextColor: #9aa5ba;
+  --AccentColor: #8fbcbb;
+  --AccentHoverColor: #88c0d0;
+  --AccentContrastColor: #2e3440;
+  --BrandGradient: linear-gradient(135deg, #5e81ac 0%, #8fbcbb 100%);
+  --HeaderBackground: rgba(59, 66, 82, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #5e81ac 0%, #8fbcbb 100%);
+  --TableHeaderColor: #eceff4;
+  --RowEvenBackground: #363c4a;
+  --RowHoverBackground: #434c5e;
+  --SuccessColor: #a3be8c;
+  --DangerColor: #bf616a;
+  --WarningColor: #ebcb8b;
+  --InfoColor: #81a1c1;
+  --HighlightColor: #4f5b70;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --FocusRing: 0 0 0 3px rgba(143, 188, 187, 0.5);
+  --SkeletonBase: #434c5e;
+  --SkeletonShine: #4c566a;
+  --Translucency: 0.94;
+}
+
+/* Dracula: the purple-night palette. */
+[data-theme="dracula"] {
+  --BackgroundColor: #161328;
+  --SurfaceColor: #1c1834;
+  --SurfaceRaisedColor: #241f42;
+  --SurfaceMutedColor: #201b3a;
+  --BorderColor: #2e2752;
+  --BorderStrongColor: #453c72;
+  --TextColor: #f8f8f2;
+  --SubtleTextColor: #c8cad8;
+  --FaintTextColor: #9ba0b4;
+  --AccentColor: #a5b4fc;
+  --AccentHoverColor: #c7d2fe;
+  --AccentContrastColor: #282a36;
+  --BrandGradient: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+  --HeaderBackground: rgba(22, 19, 40, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #818cf8 0%, #c084fc 100%);
+  --TableHeaderColor: #f8f8f2;
+  --RowEvenBackground: #1a1630;
+  --RowHoverBackground: #221d3d;
+  --SuccessColor: #50fa7b;
+  --DangerColor: #ff5555;
+  --WarningColor: #f1fa8c;
+  --InfoColor: #8be9fd;
+  --HighlightColor: #52456b;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --FocusRing: 0 0 0 3px rgba(165, 180, 252, 0.45);
+  --SkeletonBase: #201b3a;
+  --SkeletonShine: #2a2449;
+  --Translucency: 0.94;
+}
+
+/* Cyberpunk: the neon night palette. */
+[data-theme="cyberpunk"] {
+  --BackgroundColor: #020817;
+  --SurfaceColor: #071021;
+  --SurfaceRaisedColor: #0a162b;
+  --SurfaceMutedColor: #081226;
+  --BorderColor: #12213d;
+  --BorderStrongColor: #1e3358;
+  --TextColor: #eae6ff;
+  --SubtleTextColor: #b3a8e0;
+  --FaintTextColor: #8a7ec0;
+  --AccentColor: #22d3ee;
+  --AccentHoverColor: #67e8f9;
+  --AccentContrastColor: #0d0221;
+  --BrandGradient: linear-gradient(135deg, #22d3ee 0%, #818cf8 100%);
+  --HeaderBackground: rgba(2, 8, 23, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #22d3ee 0%, #818cf8 100%);
+  --TableHeaderColor: #eae6ff;
+  --RowEvenBackground: #060e1e;
+  --RowHoverBackground: #0a162b;
+  --SuccessColor: #4ade80;
+  --DangerColor: #fb7185;
+  --WarningColor: #facc15;
+  --InfoColor: #22d3ee;
+  --HighlightColor: #5a2a91;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --FocusRing: 0 0 0 3px rgba(34, 211, 238, 0.45);
+  --SkeletonBase: #081226;
+  --SkeletonShine: #0e1b33;
+  --Translucency: 0.94;
+}
+
+/* Retro Arcade: the warm CRT-inspired palette. */
+[data-theme="retro-arcade"] {
+  --BackgroundColor: #171106;
+  --SurfaceColor: #201a0b;
+  --SurfaceRaisedColor: #2a2210;
+  --SurfaceMutedColor: #231c0d;
+  --BorderColor: #352914;
+  --BorderStrongColor: #4d3d1d;
+  --TextColor: #f5edda;
+  --SubtleTextColor: #c9bfa5;
+  --FaintTextColor: #a49b82;
+  --AccentColor: #f59e0b;
+  --AccentHoverColor: #fbbf24;
+  --AccentContrastColor: #1a1523;
+  --BrandGradient: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  --HeaderBackground: rgba(23, 17, 6, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  --TableHeaderColor: #f5edda;
+  --RowEvenBackground: #1d170a;
+  --RowHoverBackground: #281f0e;
+  --SuccessColor: #7ee787;
+  --DangerColor: #ff6b6b;
+  --WarningColor: #ffcc00;
+  --InfoColor: #79c0ff;
+  --HighlightColor: #5c4d24;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --FocusRing: 0 0 0 3px rgba(245, 158, 11, 0.45);
+  --SkeletonBase: #231c0d;
+  --SkeletonShine: #2e2512;
+  --Translucency: 0.94;
+}
+
+/* High Contrast Light: the maximum-legibility light palette. */
+[data-theme="high-contrast-light"] {
+  --BackgroundColor: #ffffff;
+  --SurfaceColor: #ffffff;
+  --SurfaceRaisedColor: #ffffff;
+  --SurfaceMutedColor: #f0f0f0;
+  --BorderColor: #1a1a1a;
+  --BorderStrongColor: #000000;
+  --TextColor: #000000;
+  --SubtleTextColor: #1f1f1f;
+  --FaintTextColor: #333333;
+  --AccentColor: #0000cc;
+  --AccentHoverColor: #000080;
+  --AccentContrastColor: #ffffff;
+  --BrandGradient: linear-gradient(135deg, #0000cc 0%, #0088aa 100%);
+  --HeaderBackground: #ffffff;
+  --TableHeaderBackground: linear-gradient(135deg, #0000cc 0%, #0088aa 100%);
+  --TableHeaderColor: #ffffff;
+  --RowEvenBackground: #f5f5f5;
+  --RowHoverBackground: #e8e8e8;
+  --SuccessColor: #006600;
+  --DangerColor: #b30000;
+  --WarningColor: #7a5c00;
+  --InfoColor: #004c99;
+  --HighlightColor: #ffe066;
+  --Shadow: 0 0 0 2px #1a1a1a;
+  --ShadowSmall: 0 0 0 1px #1a1a1a;
+  --FocusRing: 0 0 0 4px #000000;
+  --SkeletonBase: #e0e0e0;
+  --SkeletonShine: #f0f0f0;
+  --Translucency: 1;
+}
+
+/* High Contrast Dark: the maximum-legibility dark palette. */
+[data-theme="high-contrast-dark"] {
+  --BackgroundColor: #000000;
+  --SurfaceColor: #0a0a0a;
+  --SurfaceRaisedColor: #121212;
+  --SurfaceMutedColor: #161616;
+  --BorderColor: #e6e6e6;
+  --BorderStrongColor: #ffffff;
+  --TextColor: #ffffff;
+  --SubtleTextColor: #ededed;
+  --FaintTextColor: #d0d0d0;
+  --AccentColor: #8ab4ff;
+  --AccentHoverColor: #aec6ff;
+  --AccentContrastColor: #000000;
+  --BrandGradient: linear-gradient(135deg, #0000aa 0%, #8ab4ff 100%);
+  --HeaderBackground: #0a0a0a;
+  --TableHeaderBackground: linear-gradient(135deg, #0000aa 0%, #8ab4ff 100%);
+  --TableHeaderColor: #000000;
+  --RowEvenBackground: #101010;
+  --RowHoverBackground: #1a1a1a;
+  --SuccessColor: #7ee787;
+  --DangerColor: #ff8a8a;
+  --WarningColor: #ffd66e;
+  --InfoColor: #8ab4ff;
+  --HighlightColor: #5c4d00;
+  --Shadow: 0 0 0 2px #e6e6e6;
+  --ShadowSmall: 0 0 0 1px #e6e6e6;
+  --FocusRing: 0 0 0 4px #ffffff;
+  --SkeletonBase: #1a1a1a;
+  --SkeletonShine: #262626;
+  --Translucency: 1;
+}
+
+/* ============================================================================
+   2. The base layer
+   ========================================================================== */
+
+/* The universal box model reset. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* The hidden attribute wins over every component display rule. */
+[hidden] {
+  display: none !important;
+}
+
+/* The visually hidden helper for screen-reader-only labels. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The popover anchor: a zero-size positioning context for its menu. */
+.popover-anchor {
+  position: relative;
+}
+
+/* The header popover: the anchored, scrollable choice list (theme, columns, export).
+   The doubled selector outspecifies .modal-card so the popover's scroll and height
+   win over the modal card's overflow: hidden and 86vh sizing. */
+.modal-card.header-popover {
+  position: absolute;
+  top: 44px;
+  z-index: 220;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+/* The left- and right-aligned variants anchor to their trigger's edge. */
+.modal-card.header-popover-left { left: 0; max-width: 280px; }
+.modal-card.header-popover-right { right: 0; max-width: 260px; }
+
+/* The menu options stack full-width inside their popover. */
+.menu-option {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.menu-option + .menu-option {
+  margin-top: 0.35rem;
+}
+
+/* The generic flex spacer for footer bars. */
+.flex-spacer { flex: 1; }
+
+/* The about content column stacks its cards with its own vertical rhythm. */
+.about-content-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+/* The scrollable table wrapper for wide tables inside cards. */
+.table-scroll-wrap { overflow-x: auto; }
+
+/* The citation heading inside the detail modal. */
+.citation-title { margin-top: 0.4rem; }
+
+/* The palette's compact empty state. */
+.palette-empty { padding: 1.6rem; }
+
+/* The clickable settings rows (the column-visibility labels). */
+.settings-row.is-clickable { cursor: pointer; }
+
+/* The detail pages' right-pushed header actions. */
+.header-actions-push { margin-left: auto; }
+
+/* The mobile drawer's close button alignment. */
+.nav-close-align { align-self: flex-end; }
+
+/* The header popover menus: a compact list of choices anchored to their trigger. */
+.popover-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.popover-menu button,
+.popover-menu .popover-choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--TextColor);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.popover-menu button:hover,
+.popover-menu .popover-choice:hover {
+  background: var(--SurfaceMutedColor);
+}
+
+.popover-menu .popover-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.popover-menu .popover-menu button.is-active {
+  font-weight: 700;
+  color: var(--AccentColor);
+}
+
+.popover-menu .popover-check {
+  margin-left: auto;
+  font-size: 0.82rem;
+  color: var(--AccentColor);
+}
+
+/* The quick theme menu: a two-column grid of medical swatch cards. */
+#ThemeMenu {
+  width: 330px;
+  max-width: calc(100vw - 2rem);
+}
+
+#ThemeMenu .popover-menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+#ThemeMenu .popover-menu .popover-group-title {
+  grid-column: 1 / -1;
+}
+
+#ThemeMenu .popover-menu button {
+  position: relative;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.42rem;
+  padding: 0.55rem 0.6rem 0.6rem;
+  text-align: center;
+  border: 1.5px solid var(--BorderColor);
+  border-radius: 11px;
+  background: var(--SurfaceColor);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#ThemeMenu .popover-menu button:hover {
+  background: var(--SurfaceMutedColor);
+  border-color: var(--BorderStrongColor);
+  transform: translateY(-1px);
+}
+
+#ThemeMenu .popover-menu button.is-active {
+  border-color: var(--AccentColor);
+  box-shadow: var(--FocusRing);
+}
+
+#ThemeMenu .popover-menu .popover-swatch {
+  width: 100%;
+  height: 26px;
+  border-radius: 7px;
+}
+
+#ThemeMenu .popover-menu .popover-check {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  background: var(--AccentColor);
+  color: var(--AccentContrastColor);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.62rem;
+}
+
+/* The "Follow system" row stays a single full-width card. */
+#ThemeMenu .popover-menu:first-child {
+  display: flex;
+}
+
+#ThemeMenu .popover-menu:first-child button {
+  flex-direction: row;
+  align-items: center;
+}
+
+#ThemeMenu .popover-menu:first-child .popover-swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+}
+
+.popover-group-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--FaintTextColor);
+  padding: 0.35rem 0.6rem 0.15rem;
+}
+
+/* The base typography and color surface. */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background: var(--BackgroundColor);
+  color: var(--TextColor);
+  line-height: 1.55;
+  min-height: 100vh;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* The text-scale overlay drives the accessibility font-size steps. */
+html[data-textscale="90"] { font-size: 14.4px; }
+html[data-textscale="100"] { font-size: 16px; }
+html[data-textscale="110"] { font-size: 17.6px; }
+html[data-textscale="125"] { font-size: 20px; }
+html[data-textscale="130"] { font-size: 20.8px; }
+
+/* The interactive elements inherit the theme colors. */
+a {
+  color: var(--AccentColor);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: none;
+  color: var(--AccentHoverColor);
+  background: color-mix(in srgb, var(--AccentColor) 10%, transparent);
+  border-radius: 5px;
+}
+
+/* The shared focus indicator for keyboard navigation. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--FocusRing);
+}
+
+/* The shared selection color. */
+::selection {
+  background: var(--AccentColor);
+  color: var(--AccentContrastColor);
+}
+
+/* The reduced-motion media preference, honored alongside the switch. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================================
+   3. The accessibility overlay classes
+   Every switch applies a class on the root element before first paint, stacks
+   freely with the others, and persists in local storage.
+   ========================================================================== */
+
+/* High contrast: stronger borders and darker text everywhere. */
+html.A11yHighContrast body {
+  --BorderStrongColor: var(--TextColor);
+  letter-spacing: 0.01em;
+}
+
+html.A11yHighContrast .surface,
+html.A11yHighContrast .btn,
+html.A11yHighContrast .chip,
+html.A11yHighContrast .facet-chip,
+html.A11yHighContrast .table-container,
+html.A11yHighContrast .card,
+html.A11yHighContrast .modal-card,
+html.A11yHighContrast .settings-dialog-card {
+  border-width: 2px;
+}
+
+/* Reduce motion: all animations and transitions off. */
+html.A11yReduceMotion *,
+html.A11yReduceMotion *::before,
+html.A11yReduceMotion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Reduce transparency: every translucent surface becomes solid. */
+html.A11yReduceTransparency .site-header,
+html.A11yReduceTransparency .chip.is-active,
+html.A11yReduceTransparency .facet-chip.is-active,
+html.A11yReduceTransparency .btn.btn-primary,
+html.A11yReduceTransparency .table-container thead th,
+html.A11yReduceTransparency .card,
+html.A11yReduceTransparency .modal-card,
+html.A11yReduceTransparency .settings-dialog-card {
+  backdrop-filter: none !important;
+}
+
+/* Underline links: every hyperlink gains a clear underline. */
+html.A11yUnderlineLinks a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Readable spacing: relaxed line height and word spacing for easier reading. */
+html.A11yReadableSpacing body {
+  line-height: 1.9;
+  word-spacing: 0.08em;
+  letter-spacing: 0.015em;
+}
+
+/* Dyslexia-friendly font: the hyperlegible stack (honest fallback chain). */
+html.A11yDyslexiaFont body {
+  font-family: "Atkinson Hyperlegible", "Verdana", "Tahoma", system-ui, sans-serif;
+  letter-spacing: 0.03em;
+  word-spacing: 0.12em;
+}
+
+/* Mute colors: desaturate every surface. */
+html.A11yMuteColors body {
+  filter: saturate(0.45);
+}
+
+/* Color-blind palette: the status colors swap to a blue/orange-safe pair. */
+html.A11yColorBlind .indicator-yes {
+  color: var(--InfoColor);
+}
+
+html.A11yColorBlind .indicator-no {
+  color: var(--WarningColor);
+}
+
+/* Large click targets: interactive controls grow to at least 44px. */
+html.A11yLargeTargets .icon-btn,
+html.A11yLargeTargets .btn,
+html.A11yLargeTargets .chip,
+html.A11yLargeTargets .facet-chip,
+html.A11yLargeTargets .page-btn,
+html.A11yLargeTargets input[type="checkbox"],
+html.A11yLargeTargets input[type="radio"],
+html.A11yLargeTargets select {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Aligned numbers: tabular figures everywhere numbers compare. */
+html.A11yAlignedNumbers .num,
+html.A11yAlignedNumbers .stat-value,
+html.A11yAlignedNumbers .result-count {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Enhanced focus: a stronger, always-visible focus ring for keyboard users. */
+html.A11yVisibleFocus :focus-visible {
+  outline: 3px solid var(--AccentColor);
+  outline-offset: 2px;
+}
+
+/* The compact density: tighter paddings on the data surfaces. */
+html.DensityCompact .data-table tbody td {
+  padding: 0.38rem 0.55rem;
+}
+
+html.DensityCompact .data-table thead th {
+  padding: 0.5rem 0.55rem;
+}
+
+html.DensityCompact .card {
+  padding: 0.7rem 0.75rem;
+  gap: 0.4rem;
+}
+
+html.DensityCompact .facet-chip {
+  padding: 0.24rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+html.DensityCompact .settings-row {
+  padding: 0.42rem 0.55rem;
+}
+
+/* The sticky-table-header opt-out. */
+html.NoStickyHeader .data-table thead th {
+  position: static;
+}
+
+html.NoStickyHeader .toolbar {
+  position: static;
+}
+
+/* ============================================================================
+   4. The site header (sticky, blurred, zero horizontal scroll)
+   ========================================================================== */
+
+/* The sticky blurred header bar. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 120;
+  background: var(--HeaderBackground);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--BorderColor);
+}
+
+/* The header's single flex row keeps every element on one line. */
+.header-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* The brand lockup links home. */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--TextColor);
+  flex-shrink: 0;
+}
+
+.brand:hover {
+  text-decoration: none;
+}
+
+/* The brand logo tile. */
+.brand-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: block;
+}
+
+.brand-word {
+  white-space: nowrap;
+}
+
+.brand-word small {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: var(--SubtleTextColor);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+/* The primary navigation links (hidden below the tablet breakpoint). */
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: auto;
+}
+
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  color: var(--SubtleTextColor);
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.main-nav a:hover {
+  color: var(--TextColor);
+  background: var(--SurfaceMutedColor);
+  text-decoration: none;
+}
+
+.main-nav a.is-active {
+  color: var(--AccentColor);
+  background: var(--SurfaceMutedColor);
+}
+
+/* The header action buttons group. */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+/* The icon button: every icon-only control carries an aria-label. */
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--BorderColor);
+  background: var(--SurfaceColor);
+  color: var(--TextColor);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: var(--SurfaceMutedColor);
+  border-color: var(--BorderStrongColor);
+  transform: translateY(-1px);
+}
+
+/* The hamburger button appears only on narrow screens. */
+.menu-toggle {
+  display: none;
+}
+
+/* The mobile navigation overlay drawer. */
+.mobile-nav-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 25, 0.55);
+  z-index: 200;
+  display: none;
+}
+
+.mobile-nav-backdrop.is-open {
+  display: block;
+}
+
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(17.5rem, 84vw);
+  background: var(--SurfaceColor);
+  border-right: 1px solid var(--BorderColor);
+  z-index: 201;
+  padding: 1rem 0.9rem;
+  overflow-y: auto;
+  transform: translateX(-100%);
+  transition: transform 0.22s ease;
+}
+
+.mobile-nav.is-open {
+  transform: translateX(0);
+}
+
+.mobile-nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 0.75rem;
+  border-radius: 10px;
+  color: var(--TextColor);
+  font-weight: 600;
+}
+
+.mobile-nav a:hover {
+  background: var(--SurfaceMutedColor);
+  text-decoration: none;
+}
+
+.mobile-nav .mobile-nav-title {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--FaintTextColor);
+  margin: 1rem 0.75rem 0.35rem;
+  font-weight: 700;
+}
+
+/* ============================================================================
+   5. The hero and the stats strip
+   ========================================================================== */
+
+/* The page hero banner. */
+.hero {
+  background: var(--BrandGradient);
+  color: #ffffff;
+  padding: 2.1rem 1rem 1.9rem;
+}
+
+.hero-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+}
+
+.hero-title {
+  font-size: clamp(1.45rem, 3.6vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+
+.hero-subtitle {
+  margin-top: 0.4rem;
+  max-width: 46rem;
+  font-size: clamp(0.9rem, 2vw, 1.02rem);
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* The live stats strip computed from the loaded data. */
+.stats-strip {
+  max-width: 1680px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.7rem;
+  padding: 1rem;
+}
+
+/* One stat card: a tidy, centered row of equal cards. */
+.stat-card {
+  flex: 1 1 170px;
+  max-width: 230px;
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--AccentColor);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--SubtleTextColor);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* The distribution bars show the live per-modality share. */
+.distribution-row {
+  grid-column: 1 / -1;
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 12px;
+  padding: 0.75rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.distribution-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--SubtleTextColor);
+}
+
+.distribution-bars {
+  display: flex;
+  gap: 0.3rem;
+  height: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+}
+
+.distribution-segment {
+  min-width: 4px;
+  height: 100%;
+}
+
+.distribution-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+  font-size: 0.78rem;
+  color: var(--SubtleTextColor);
+}
+
+.distribution-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.distribution-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+/* ============================================================================
+   6. The toolbar (search + controls + views)
+   ========================================================================== */
+
+/* The toolbar row holds the search field and the view controls. */
+.toolbar {
+  position: sticky;
+  top: 57px;
+  z-index: 90;
+  background: var(--HeaderBackground);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--BorderColor);
+}
+
+.toolbar-inner {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 0.6rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+/* The two toolbar rows: the search row and the grouped controls row. */
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.toolbar-row-search .search-field {
+  flex: 1 1 380px;
+  min-width: 240px;
+}
+
+.toolbar-row-search .view-toggle {
+  margin-left: auto;
+}
+
+/* The grouped controls read as one coherent cluster. */
+.toolbar-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.55rem;
+  border-radius: 11px;
+  background: var(--SurfaceMutedColor);
+  border: 1px solid var(--BorderColor);
+}
+
+.toolbar-label {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--SubtleTextColor);
+  white-space: nowrap;
+}
+
+.toolbar-group .select-control {
+  border-color: transparent;
+  background: var(--SurfaceColor);
+}
+
+.toolbar-group-end {
+  margin-left: auto;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+@media (max-width: 780px) {
+  .toolbar-group {
+    flex: 1 1 auto;
+  }
+
+  .toolbar-group-end {
+    margin-left: 0;
+  }
+}
+
+/* The search field grows to claim the remaining space. */
+.search-field {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 200px;
+}
+
+.search-field .search-icon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--FaintTextColor);
+  pointer-events: none;
+  font-size: 0.9rem;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.78rem 2.7rem 0.78rem 2.7rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--BorderStrongColor);
+  background: var(--SurfaceColor);
+  color: var(--TextColor);
+  font-size: 0.98rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.search-field:focus-within .search-input {
+  border-color: var(--AccentColor);
+  box-shadow: var(--FocusRing);
+  background: var(--SurfaceRaisedColor);
+}
+
+.search-field:focus-within .search-icon {
+  color: var(--AccentColor);
+}
+
+.search-field .search-icon {
+  left: 0.6rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--SurfaceMutedColor);
+  display: inline-flex;
+  font-size: 0.85rem;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.search-field:focus-within .search-icon {
+  background: var(--AccentColor);
+  color: var(--AccentContrastColor);
+}
+
+.search-field:focus-within .search-input {
+  transform: translateY(-1px);
+}
+
+/* The keyboard hint chip shows only while the field is empty. */
+.search-kbd {
+  display: none;
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 1.4rem;
+  height: 1.4rem;
+  padding: 0 0.28rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--BorderColor);
+  border-bottom-width: 2px;
+  border-radius: 6px;
+  background: var(--SurfaceMutedColor);
+  color: var(--SubtleTextColor);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.search-field:has(.search-input:placeholder-shown) .search-kbd {
+  display: inline-flex;
+}
+
+.search-input::placeholder {
+  color: var(--FaintTextColor);
+}
+
+.search-clear {
+  position: absolute;
+  right: 0.4rem;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--FaintTextColor);
+  cursor: pointer;
+  font-size: 0.95rem;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-clear.is-visible {
+  display: inline-flex;
+}
+
+.search-clear:hover {
+  background: var(--SurfaceMutedColor);
+  color: var(--TextColor);
+}
+
+/* The shared select control. */
+.select-control {
+  padding: 0.55rem 0.6rem;
+  border-radius: 10px;
+  border: 1px solid var(--BorderStrongColor);
+  background: var(--SurfaceColor);
+  color: var(--TextColor);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+/* The shared button. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--BorderStrongColor);
+  background: var(--SurfaceColor);
+  color: var(--TextColor);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--SurfaceMutedColor);
+  transform: translateY(-1px);
+}
+
+/* The primary button carries the brand gradient. */
+.btn-primary {
+  background: var(--BrandGradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+/* The danger variant for destructive actions. */
+.btn-danger {
+  color: var(--DangerColor);
+  border-color: var(--DangerColor);
+}
+
+.btn-danger:hover {
+  background: color-mix(in srgb, var(--DangerColor) 10%, transparent);
+}
+
+/* The view toggle segmented control. */
+.view-toggle {
+  display: inline-flex;
+  border: 1px solid var(--BorderStrongColor);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.view-toggle button {
+  border: none;
+  background: var(--SurfaceColor);
+  color: var(--SubtleTextColor);
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.view-toggle button.is-active {
+  background: var(--BrandGradient);
+  color: #ffffff;
+}
+
+/* The result count chip. */
+.result-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--SubtleTextColor);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-count strong {
+  color: var(--AccentColor);
+}
+
+/* The active-filter summary chip with its clear affordance. */
+.active-filters {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--SubtleTextColor);
+}
+
+/* ============================================================================
+   7. The facet panel (grouped chips with live counts)
+   ========================================================================== */
+
+/* The collapsible facet panel. */
+/* The catalog layout: the sticky filter sidebar beside the results region. */
+.catalog-layout {
+  max-width: 1680px;
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+  display: grid;
+  grid-template-columns: 264px minmax(0, 1fr);
+  gap: 1.1rem;
+  align-items: start;
+}
+
+/* The table's min-content must never expand the grid's tracks — the wide
+   table scrolls inside its own container, not the page. */
+.catalog-layout > * {
+  min-width: 0;
+}
+
+/* The facet sidebar stays pinned while the table scrolls, so the active
+   filters are always in view while tracing rows. */
+.page-section hr {
+  border: none;
+  border-top: 1px solid var(--BorderColor);
+  margin: 0.9rem 0;
+}
+
+.facet-panel {
+  position: sticky;
+  top: var(--FacetStickyTop, 170px);
+  max-height: var(--FacetStickyMax, calc(100vh - 192px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 0.35rem 0.4rem 0.6rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Below the wide breakpoint the sidebar stacks back above the table, so the
+   full table always fits the viewport instead of scrolling under a starved
+   side column. */
+@media (max-width: 1360px) {
+  .catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.85rem 1rem 1rem;
+  }
+
+  .facet-panel {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+  }
+}
+
+/* One facet group card: the icon-marked header plus the wrapping chip row. */
+.facet-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 13px;
+  padding: 0.8rem 0.9rem 0.9rem;
+  box-shadow: var(--ShadowSmall);
+}
+
+.facet-group-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--BorderColor);
+}
+
+.facet-group-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--AccentColor) 12%, transparent);
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+
+.facet-group-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--TextColor);
+}
+
+.facet-count-badge {
+  margin-left: auto;
+  background: color-mix(in srgb, var(--AccentColor) 12%, transparent);
+  color: var(--AccentColor);
+  border: 1px solid color-mix(in srgb, var(--AccentColor) 24%, transparent);
+  border-radius: 999px;
+  padding: 0.08rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* The wrapping chip row. */
+.facet-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* One facet chip button with its live count. */
+.facet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--BorderColor);
+  background: var(--SurfaceColor);
+  color: var(--TextColor);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+  user-select: none;
+}
+
+.facet-chip:hover {
+  border-color: var(--AccentColor);
+  transform: translateY(-1px);
+}
+
+.facet-chip.is-active {
+  background: var(--BrandGradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.facet-chip .chip-count {
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--AccentColor) 10%, transparent);
+  color: var(--AccentColor);
+  border-radius: 999px;
+  padding: 0.02rem 0.4rem;
+}
+
+.facet-chip.is-active .chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+
+/* The facet panel collapse toggle. */
+.facet-toggle-btn {
+  align-self: flex-start;
+}
+
+/* ============================================================================
+   8. The data table
+   ========================================================================== */
+
+/* The table container keeps the layout stable while data renders. */
+.table-area {
+  min-width: 0;
+}
+
+.table-container {
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--ShadowSmall);
+  margin-bottom: 1.5rem;
+}
+
+/* The row-number column: one number per line, right-aligned, never squeezed
+   into a digit-per-line wrap. */
+.data-table td.num {
+  white-space: nowrap;
+  text-align: right;
+  min-width: 2.8em;
+}
+
+.data-table th.col-index {
+  text-align: right;
+}
+
+/* The export popover sizes to its content instead of the fixed cap. */
+#ExportMenu {
+  width: max-content;
+  max-width: 300px;
+}
+
+/* The empty state sits clear of the toolbar above it. */
+#EmptyState {
+  margin-top: 2rem;
+}
+
+/* The horizontal scroll wrapper — the page itself never scrolls sideways. */
+.table-scroll {
+  overflow-x: auto;
+}
+
+/* The data table itself. */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+/* The sortable header cells. */
+.data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--TableHeaderBackground);
+  color: var(--TableHeaderColor);
+  text-align: left;
+  padding: 0.6rem 0.62rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.data-table thead th[aria-sort] {
+  cursor: pointer;
+}
+
+.data-table thead th .sort-arrow {
+  display: inline-block;
+  margin-left: 0.3rem;
+  opacity: 0.85;
+  font-size: 0.72rem;
+}
+
+/* The body cells. */
+.data-table tbody td {
+  padding: 0.55rem 0.62rem;
+  border-bottom: 1px solid var(--BorderColor);
+  vertical-align: top;
+  /* Long values (URLs, compound words) may break anywhere so every default
+     column fits the grid without an internal scrollbar. */
+  overflow-wrap: anywhere;
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: var(--RowEvenBackground);
+}
+
+.data-table tbody tr:hover {
+  background: var(--RowHoverBackground);
+}
+
+.data-table tbody tr:focus-within {
+  outline: 2px solid var(--AccentColor);
+  outline-offset: -2px;
+}
+
+.data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* The dataset name cell with its emoji icon. */
+.dataset-name-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 150px;
+}
+
+.dataset-icon {
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.dataset-link {
+  font-weight: 600;
+  color: var(--AccentColor);
+  cursor: pointer;
+}
+
+.dataset-link:hover {
+  text-decoration: none;
+  color: var(--AccentHoverColor);
+  background: color-mix(in srgb, var(--AccentColor) 9%, transparent);
+  border-radius: 6px;
+}
+
+/* The abbreviation chips carry their tooltips through the title attribute. */
+.abbr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-bottom: 1px dotted var(--BorderStrongColor);
+  cursor: help;
+  white-space: nowrap;
+}
+
+/* The task badges inside the table. */
+.task-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+  min-width: 140px;
+}
+
+.task-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--AccentColor) 12%, transparent);
+  color: var(--AccentColor);
+  white-space: nowrap;
+}
+
+/* The yes/no indicators. */
+.indicator-yes,
+.indicator-no {
+  font-weight: 700;
+  text-align: center;
+}
+
+.indicator-yes { color: var(--SuccessColor); }
+.indicator-no { color: var(--DangerColor); }
+
+html.A11yColorBlind .indicator-yes { color: var(--InfoColor); }
+html.A11yColorBlind .indicator-no { color: var(--WarningColor); }
+
+/* The class-type badge. */
+.class-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.45rem;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border: 1px solid var(--BorderStrongColor);
+  color: var(--SubtleTextColor);
+  white-space: nowrap;
+}
+
+/* The source cell with host badge and actions. */
+.source-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  align-items: flex-start;
+  min-width: 130px;
+}
+
+.host-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--SubtleTextColor);
+  background: var(--SurfaceMutedColor);
+  padding: 0.14rem 0.5rem;
+  border-radius: 7px;
+}
+
+.row-actions {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+/* The tiny inline action button. */
+.mini-btn {
+  border: 1px solid var(--BorderColor);
+  background: var(--SurfaceColor);
+  border-radius: 7px;
+  padding: 0.14rem 0.4rem;
+  cursor: pointer;
+  font-size: 0.8rem;
+  color: var(--SubtleTextColor);
+  line-height: 1.4;
+}
+
+.mini-btn:hover {
+  color: var(--TextColor);
+  border-color: var(--BorderStrongColor);
+}
+
+/* The search highlight mark. */
+mark {
+  background: var(--HighlightColor);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+/* ============================================================================
+   9. The pagination bar
+   ========================================================================== */
+
+.pagination-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--BorderColor);
+}
+
+.page-btn {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--BorderColor);
+  background: var(--SurfaceColor);
+  color: var(--TextColor);
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 600;
+  padding: 0 0.5rem;
+}
+
+.page-btn:hover:not(:disabled) {
+  border-color: var(--AccentColor);
+}
+
+.page-btn.is-current {
+  background: var(--BrandGradient);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.page-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.page-info {
+  font-size: 0.82rem;
+  color: var(--SubtleTextColor);
+  margin: 0 0.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   10. The card view
+   ========================================================================== */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.85rem;
+}
+
+.card {
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 14px;
+  padding: 0.9rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: var(--ShadowSmall);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  border-color: var(--AccentColor);
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.card-icon {
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.card-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.card-title a {
+  color: var(--TextColor);
+}
+
+.card-title a:hover {
+  color: var(--AccentColor);
+}
+
+.card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.card-meta .meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--SubtleTextColor);
+  background: var(--SurfaceMutedColor);
+  border-radius: 7px;
+  padding: 0.16rem 0.5rem;
+}
+
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.35rem;
+  border-top: 1px dashed var(--BorderColor);
+  font-size: 0.8rem;
+  color: var(--FaintTextColor);
+}
+
+/* ============================================================================
+   11. The skeleton loading states
+   ========================================================================== */
+
+/* The skeleton block base with its shimmer animation. */
+.skeleton {
+  background: var(--SkeletonBase);
+  border-radius: 7px;
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--SkeletonShine), transparent);
+  animation: SkeletonShimmer 1.4s infinite;
+}
+
+@keyframes SkeletonShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* The skeleton fade-in/out transitions. */
+.skeleton-layer {
+  animation: SkeletonFadeIn 0.2s ease both;
+}
+
+.skeleton-layer.is-fading {
+  animation: SkeletonFadeOut 0.2s ease both;
+}
+
+@keyframes SkeletonFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes SkeletonFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* The skeleton row shapes match the table's row shape. */
+.skeleton-row {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.62rem 0.8rem;
+  border-bottom: 1px solid var(--BorderColor);
+  align-items: center;
+}
+
+.skeleton-cell {
+  height: 14px;
+  flex: 1;
+}
+
+.skeleton-cell.is-narrow { flex: 0 0 40px; }
+.skeleton-cell.is-medium { flex: 0 0 120px; }
+
+/* The skeleton chips for the stats strip. */
+.skeleton-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.6rem;
+  padding: 1rem;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.skeleton-stat {
+  height: 68px;
+  border-radius: 12px;
+}
+
+/* ============================================================================
+   12. The empty state card (with its action slot)
+   ========================================================================== */
+
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.empty-state .empty-icon {
+  font-size: 2.6rem;
+  opacity: 0.7;
+}
+
+.empty-state .empty-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.empty-state .empty-description {
+  color: var(--SubtleTextColor);
+  max-width: 34rem;
+}
+
+.empty-state .empty-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+/* ============================================================================
+   13. The modals (detail, settings, command palette)
+   ========================================================================== */
+
+/* The shared modal backdrop. */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 22, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: SkeletonFadeIn 0.18s ease both;
+}
+
+.modal-backdrop.is-open {
+  display: flex;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+/* The modal card: content scrolls, the header stays fixed. */
+.modal-card {
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 16px;
+  box-shadow: var(--Shadow);
+  width: 100%;
+  max-width: 760px;
+  max-height: min(86vh, 900px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* The modal header row. */
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.05rem;
+  border-bottom: 1px solid var(--BorderColor);
+}
+
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The scrollable modal body. */
+.modal-body {
+  padding: 1.05rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* The modal footer actions. */
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.75rem 1.05rem;
+  border-top: 1px solid var(--BorderColor);
+}
+
+/* The metadata table inside the detail modal. */
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.meta-table th {
+  text-align: left;
+  padding: 0.5rem 0.6rem;
+  background: var(--SurfaceMutedColor);
+  color: var(--SubtleTextColor);
+  font-weight: 700;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  width: 34%;
+  vertical-align: top;
+  border: 1px solid var(--BorderColor);
+}
+
+.meta-table td {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--BorderColor);
+  vertical-align: top;
+}
+
+/* The citation code block. */
+.citation-block {
+  background: var(--SurfaceMutedColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 10px;
+  padding: 0.7rem 0.85rem;
+  font-family: "Cascadia Code", "Fira Code", Consolas, "Courier New", monospace;
+  font-size: 0.78rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 220px;
+  overflow-y: auto;
+  position: relative;
+}
+
+/* ============================================================================
+   14. The settings dialog (vertical rail, unified card, draft-until-save)
+   ========================================================================== */
+
+/* The settings dialog card is expansive and unified. */
+.settings-dialog-card {
+  background: var(--BackgroundColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 18px;
+  box-shadow: var(--Shadow);
+  width: 100%;
+  max-width: min(1120px, 96vw);
+  height: min(80vh, 760px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* The dialog's modal header spans the full card. */
+.settings-dialog-card .modal-header {
+  border-bottom: 1px solid var(--BorderColor);
+  padding: 0.8rem 1.2rem;
+}
+
+/* The title stack: the heading over its one-line description. */
+.settings-title-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.settings-subtitle {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--SubtleTextColor);
+}
+
+/* The dialog's footer carries its own muted surface. */
+.settings-dialog-card .settings-footer {
+  background: var(--SurfaceColor);
+  border-top: 1px solid var(--BorderColor);
+}
+
+/* The dialog body: the vertical rail beside the content area. */
+.settings-dialog-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+
+/* The vertical rail: its own muted surface, independently scrollable on short screens. */
+.settings-rail {
+  width: 232px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--BorderColor);
+  padding: 0.75rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  overflow-y: auto;
+  background: var(--SurfaceColor);
+}
+
+/* The flat settings search box above the rail tabs. */
+.settings-search {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 9px;
+  border: 1px solid var(--BorderStrongColor);
+  background: var(--SurfaceColor);
+  color: var(--TextColor);
+  font-size: 0.88rem;
+  margin-bottom: 0.45rem;
+}
+
+/* One rail tab button: the pill with the accent indicator when active. */
+.settings-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid transparent;
+  border-left: 3px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--TextColor);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.settings-tab:hover {
+  background: var(--SurfaceMutedColor);
+  border-color: var(--BorderColor);
+}
+
+.settings-tab.is-active {
+  background: color-mix(in srgb, var(--AccentColor) 12%, transparent);
+  border-left-color: var(--AccentColor);
+  color: var(--AccentColor);
+  font-weight: 700;
+}
+
+.settings-tab .tab-match-badge {
+  margin-left: auto;
+  font-size: 0.68rem;
+  background: color-mix(in srgb, var(--AccentColor) 16%, transparent);
+  color: var(--AccentColor);
+  border-radius: 8px;
+  padding: 0.03rem 0.4rem;
+  font-weight: 700;
+}
+
+/* The scrollable settings content area (the ONLY scrolling region). */
+.settings-content {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 1.05rem 1.15rem;
+  scroll-behavior: smooth;
+}
+
+/* One settings section inside a tab: a titled card grouping related rows. */
+.settings-section {
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 13px;
+  padding: 0.9rem 1rem 1rem;
+  margin-bottom: 1.15rem;
+  box-shadow: var(--ShadowSmall);
+}
+
+.settings-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--AccentColor);
+  margin-bottom: 0.6rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--BorderColor);
+}
+
+/* The ONE shared settings row primitive: label + description + control. */
+.settings-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.78rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  border-bottom: 1px solid var(--BorderColor);
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.2s ease;
+}
+
+.settings-row:last-child {
+  border-bottom-color: transparent;
+}
+
+.settings-row:hover {
+  background: var(--SurfaceMutedColor);
+  border-color: var(--BorderStrongColor);
+}
+
+/* The ring highlight shown when the settings search jumps to a row. */
+.settings-row.is-highlighted {
+  border-color: var(--AccentColor);
+  box-shadow: var(--FocusRing);
+  background: color-mix(in srgb, var(--AccentColor) 7%, transparent);
+}
+
+.settings-row-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.settings-row-name {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.settings-row-hint {
+  display: block;
+  margin-top: 0.18rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--SubtleTextColor);
+}
+
+/* The intro note that opens a tab: a callout with clear space below it, so
+   the switches that follow never stack flush against the note. */
+.settings-intro {
+  margin: 0.35rem 0.35rem 1.15rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--BorderStrongColor);
+  border-left: 4px solid var(--AccentColor);
+  border-radius: 11px;
+  background: var(--SurfaceMutedColor);
+}
+
+.settings-row:focus-within {
+  background: var(--SurfaceMutedColor);
+  border-color: var(--BorderColor);
+}
+
+.settings-row-control {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* The switch control. */
+.switch {
+  position: relative;
+  width: 54px;
+  height: 30px;
+  flex-shrink: 0;
+}
+
+.switch input {
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  position: absolute;
+  z-index: 2;
+}
+
+.switch .switch-track {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--SurfaceMutedColor);
+  border: 1px solid var(--BorderStrongColor);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.18);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.switch .switch-thumb {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #ffffff 0%, #e8eef0 100%);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.28);
+}
+
+.switch:hover .switch-track {
+  border-color: var(--AccentColor);
+}
+
+.switch input:checked + .switch-track {
+  background: var(--BrandGradient);
+  border-color: transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.switch input:checked ~ .switch-thumb {
+  transform: translateX(24px);
+}
+
+.switch input:focus-visible + .switch-track {
+  box-shadow: var(--FocusRing);
+}
+
+/* The theme swatch grid inside the settings. */
+.theme-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 0.6rem;
+}
+
+.theme-swatch {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.7rem;
+  border: 2px solid var(--BorderColor);
+  border-radius: 13px;
+  background: var(--SurfaceColor);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.theme-swatch:hover {
+  transform: translateY(-2px);
+  border-color: var(--BorderStrongColor);
+}
+
+.theme-swatch.is-active {
+  border-color: var(--AccentColor);
+  box-shadow: var(--FocusRing);
+}
+
+.theme-swatch-preview {
+  height: 46px;
+  border-radius: 9px;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.theme-swatch-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--TextColor);
+}
+
+.theme-swatch.is-active .theme-swatch-name {
+  color: var(--AccentColor);
+}
+
+/* The shortcuts table. */
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.shortcuts-table th,
+.shortcuts-table td {
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--BorderColor);
+  text-align: left;
+}
+
+.kbd {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border-radius: 6px;
+  border: 1px solid var(--BorderStrongColor);
+  border-bottom-width: 2px;
+  background: var(--SurfaceMutedColor);
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+/* The settings footer with the draft actions. */
+.settings-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1.2rem;
+  border-top: 1px solid var(--BorderColor);
+}
+
+.settings-footer .spacer {
+  flex: 1;
+}
+
+.stored-locally-hint {
+  font-size: 0.78rem;
+  color: var(--FaintTextColor);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+/* The dirty-state notice as a pill badge. */
+.dirty-hint {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--WarningColor);
+  background: color-mix(in srgb, var(--WarningColor) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--WarningColor) 35%, transparent);
+  border-radius: 999px;
+  padding: 0.16rem 0.6rem;
+  display: none;
+}
+
+.dirty-hint.is-visible {
+  display: inline;
+}
+
+/* ============================================================================
+   15. The command palette
+   ========================================================================== */
+
+/* The palette card. */
+.command-palette-card {
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 16px;
+  box-shadow: var(--Shadow);
+  width: 100%;
+  max-width: 620px;
+  max-height: min(70vh, 560px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  align-self: flex-start;
+  margin-top: 8vh;
+}
+
+/* The palette input row. */
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.05rem;
+  border-bottom: 1px solid var(--BorderColor);
+  background: var(--SurfaceMutedColor);
+  transition: box-shadow 0.18s ease;
+}
+
+.palette-input-row:focus-within {
+  box-shadow: inset 0 -2px 0 0 var(--AccentColor);
+}
+
+.palette-search-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--AccentColor);
+  color: var(--AccentContrastColor);
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  transition: transform 0.18s ease;
+}
+
+.palette-input-row:focus-within .palette-search-icon {
+  transform: scale(1.08);
+}
+
+.palette-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: var(--TextColor);
+  font-size: 1.04rem;
+  font-weight: 500;
+  outline: none;
+  padding: 0.35rem 0;
+}
+
+.palette-input::placeholder {
+  color: var(--FaintTextColor);
+}
+
+/* The palette results list. */
+.palette-results {
+  overflow-y: auto;
+  padding: 0.4rem;
+}
+
+.palette-group-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--FaintTextColor);
+  padding: 0.45rem 0.6rem 0.25rem;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.palette-item.is-selected {
+  background: var(--SurfaceMutedColor);
+  box-shadow: inset 0 0 0 1px var(--AccentColor);
+}
+
+.palette-item-icon {
+  width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.palette-item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+.palette-item-hint {
+  font-size: 0.75rem;
+  color: var(--FaintTextColor);
+  flex-shrink: 0;
+  max-width: 40%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The palette footer hint. */
+.palette-footer {
+  padding: 0.5rem 1rem;
+  border-top: 1px solid var(--BorderColor);
+  display: flex;
+  gap: 1rem;
+  font-size: 0.75rem;
+  color: var(--FaintTextColor);
+}
+
+/* ============================================================================
+   16. Toasts, tooltip, back-to-top, progress bar
+   ========================================================================== */
+
+/* The toast container. */
+.toast-container {
+  position: fixed;
+  bottom: 5.5rem;
+  right: 1.1rem;
+  z-index: 400;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.toast {
+  background: var(--TextColor);
+  color: var(--BackgroundColor);
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  box-shadow: var(--Shadow);
+  font-size: 0.88rem;
+  font-weight: 600;
+  animation: ToastSlideIn 0.25s ease both;
+  max-width: 320px;
+}
+
+@keyframes ToastSlideIn {
+  from { transform: translateX(110%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+/* The back-to-top button: appears only after the MAIN page scrolls past 300px. */
+.back-to-top {
+  position: fixed;
+  bottom: 1.1rem;
+  right: 1.1rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--BrandGradient);
+  color: #ffffff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: var(--Shadow);
+  z-index: 150;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   17. The site footer
+   ========================================================================== */
+
+.site-footer {
+  border-top: 1px solid var(--BorderColor);
+  background: var(--SurfaceColor);
+  margin-top: 1rem;
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.6rem 1rem 1.4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.4rem;
+}
+
+.footer-blurb {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--SubtleTextColor);
+}
+
+.footer-blurb .brand {
+  color: var(--TextColor);
+}
+
+.footer-col-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--SubtleTextColor);
+  margin-bottom: 0.55rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-col a {
+  color: var(--SubtleTextColor);
+  font-size: 0.88rem;
+}
+
+.footer-col a:hover {
+  color: var(--AccentColor);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--BorderColor);
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--FaintTextColor);
+}
+
+.footer-bottom .footer-version {
+  font-variant-numeric: tabular-nums;
+}
+
+.footer-bottom .spacer {
+  flex: 1;
+}
+
+/* The support chip with the QR affordance. */
+.support-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.9rem;
+  border-radius: 999px;
+  border: none;
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  box-shadow: 0 2px 8px rgba(234, 88, 12, 0.28);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+
+.support-chip {
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* The light sweep that runs across the chip on hover. */
+.support-chip::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.5) 50%, transparent 75%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+
+.support-chip:hover::before {
+  animation: coffee-shine 0.85s ease;
+}
+
+@keyframes coffee-shine {
+  to { transform: translateX(130%); }
+}
+
+.support-chip:hover {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.07);
+  background-position: 100% 50%;
+  box-shadow: 0 8px 20px rgba(234, 88, 12, 0.45);
+}
+
+.support-chip:hover .coffee-emoji {
+  display: inline-block;
+  animation: coffee-tip 0.6s ease;
+}
+
+@keyframes coffee-tip {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-14deg); }
+  60% { transform: rotate(9deg); }
+}
+
+.support-chip:active {
+  transform: translateY(0);
+}
+
+/* ============================================================================
+   18. The about view (author card + featured projects)
+   ========================================================================== */
+
+.about-wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.4rem 1rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.3rem;
+}
+
+.about-card {
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 16px;
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  box-shadow: var(--ShadowSmall);
+}
+
+.about-card h2 {
+  font-size: 1.15rem;
+}
+
+.about-card p {
+  color: var(--SubtleTextColor);
+  font-size: 0.93rem;
+}
+
+.author-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.author-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.author-links a {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--BorderColor);
+  color: var(--SubtleTextColor);
+}
+
+.author-links a:hover {
+  border-color: var(--AccentColor);
+  color: var(--AccentColor);
+  text-decoration: none;
+}
+
+/* The featured projects table. */
+.featured-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.featured-table th,
+.featured-table td {
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--BorderColor);
+  text-align: left;
+  vertical-align: top;
+}
+
+.featured-table th {
+  background: var(--SurfaceMutedColor);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--SubtleTextColor);
+}
+
+.featured-table td a {
+  font-weight: 600;
+}
+
+/* ============================================================================
+   19. The dataset detail pages (generated)
+   ========================================================================== */
+
+/* The detail page hero breadcrumb bar. */
+.page-breadcrumb {
+  max-width: 1080px;
+  margin: 0.9rem auto 0;
+  padding: 0 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--FaintTextColor);
+}
+
+.page-breadcrumb a {
+  color: var(--SubtleTextColor);
+  font-weight: 600;
+}
+
+.page-breadcrumb a:hover {
+  color: var(--AccentColor);
+}
+
+/* The detail page content column. */
+.page-content {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 1rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+/* The page title block. */
+.page-title-block {
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 16px;
+  padding: 1.2rem 1.3rem;
+  box-shadow: var(--ShadowSmall);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.page-title-block h1 {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1.25;
+}
+
+.page-study {
+  color: var(--SubtleTextColor);
+  font-size: 0.9rem;
+}
+
+/* The rendered markdown section. */
+.page-section {
+  background: var(--SurfaceColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 16px;
+  padding: 1.15rem 1.3rem;
+  box-shadow: var(--ShadowSmall);
+}
+
+.page-section h3 {
+  font-size: 1.08rem;
+  margin-bottom: 0.7rem;
+}
+
+.page-section h4 {
+  font-size: 0.98rem;
+  margin: 0.95rem 0 0.5rem;
+  color: var(--TextColor);
+}
+
+.page-section p {
+  color: var(--SubtleTextColor);
+  margin-bottom: 0.6rem;
+}
+
+.page-section ul,
+.page-section ol {
+  margin: 0.4rem 0 0.7rem 1.4rem;
+  color: var(--SubtleTextColor);
+}
+
+.page-section li {
+  margin-bottom: 0.3rem;
+}
+
+.page-section code {
+  background: var(--SurfaceMutedColor);
+  border-radius: 5px;
+  padding: 0.08rem 0.35rem;
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.page-section pre {
+  background: var(--SurfaceMutedColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 10px;
+  padding: 0.8rem 0.9rem;
+  overflow-x: auto;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  position: relative;
+}
+
+.page-section pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* The section-level metadata tables reuse the meta-table styling. */
+.page-section .meta-table {
+  margin: 0.55rem 0;
+}
+
+/* The page action row (copy citation, open source). */
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* ============================================================================
+   20. The responsive breakpoints
+   ========================================================================== */
+
+/* The tablet breakpoint: hide the desktop nav, show the hamburger. */
+@media (max-width: 900px) {
+  .main-nav {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .header-actions {
+    margin-left: 0;
+  }
+
+  .toolbar {
+    position: static;
+  }
+
+  .settings-dialog-body {
+    flex-direction: column;
+  }
+
+  .settings-rail {
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--BorderColor);
+    padding: 0.5rem;
+    gap: 0.35rem;
+  }
+
+  .settings-tab {
+    width: auto;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+
+  .settings-tab.is-active {
+    border-left-color: transparent;
+    border-bottom-color: var(--AccentColor);
+  }
+
+  .settings-search {
+    margin-bottom: 0;
+    flex-shrink: 0;
+    width: 160px;
+  }
+
+  .settings-dialog-card {
+    height: min(88vh, 760px);
+  }
+}
+
+/* The phone breakpoint: denser paddings, stacked toolbar. */
+@media (max-width: 640px) {
+  .hero {
+    padding: 1.5rem 0.9rem 1.3rem;
+  }
+
+  .stats-strip,
+  .toolbar-inner {
+    padding-left: 0.7rem;
+    padding-right: 0.7rem;
+  }
+
+  /* The brand shrinks and wraps so the header never overflows the viewport. */
+  .brand {
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .brand-word {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: 0.92rem;
+    line-height: 1.15;
+  }
+
+  .brand-word small {
+    display: none;
+  }
+
+  .data-table {
+    font-size: 0.86rem;
+  }
+
+  .modal-backdrop {
+    padding: 0.4rem;
+  }
+
+  .modal-card {
+    max-height: 94vh;
+  }
+
+  .command-palette-card {
+    margin-top: 3vh;
+  }
+
+  .toast-container {
+    left: 0.7rem;
+    right: 0.7rem;
+  }
+
+  .toast {
+    max-width: none;
+  }
+}
+
+/* ============================================================================
+   21. The print stylesheet
+   ========================================================================== */
+
+@media print {
+  .site-header,
+  .toolbar,
+  .facet-panel,
+  .pagination-bar,
+  .back-to-top,
+  .toast-container,
+  .site-footer,
+  .header-actions,
+  .menu-toggle,
+  .modal-backdrop,
+  .row-actions,
+  .mini-btn,
+  .view-toggle,
+  .distribution-row {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .table-container {
+    border: none;
+    box-shadow: none;
+  }
+
+  .data-table {
+    font-size: 9pt;
+  }
+
+  .data-table thead th {
+    background: #eeeeee !important;
+    color: #000000 !important;
+    position: static;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+
+  .page-breadcrumb {
+    display: none;
+  }
+}

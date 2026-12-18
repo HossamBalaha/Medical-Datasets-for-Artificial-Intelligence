@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/sitemap.xml

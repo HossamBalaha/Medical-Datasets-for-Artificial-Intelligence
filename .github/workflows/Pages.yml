@@ -1,0 +1,92 @@
+# Publish the dataset catalog site to GitHub Pages.
+#
+# WHAT HAPPENS (the whole flow, end to end):
+#
+#   1. TRIGGER — every push to `main` that touches the site (any file under
+#      Site/ — the catalog, the dataset pages, the assets, robots.txt, the
+#      sitemap) or this workflow file, or a manual run (Actions →
+#      "Publish the site to GitHub Pages" → Run workflow).
+#   2. VALIDATE — the pre-upload gate fails the deploy loudly instead of
+#      shipping a broken page: the entrypoint exists, every referenced
+#      local asset resolves, every catalog dataset page exists, and the
+#      sitemap carries every page.
+#   3. STAMP — the service worker's cache name gains the commit sha so a
+#      new release never serves the previous release's shell from cache.
+#   4. UPLOAD — the site is plain, self-contained HTML/CSS/JS (no build
+#      step, no framework, nothing to install), so the workflow uploads
+#      Site/ as the Pages artifact and the deploy job publishes it through
+#      the official Pages actions; the URL updates in about a minute.
+#
+# ONE-TIME SETUP — Settings → Pages → Build and deployment → Source:
+# "GitHub Actions" (the configure-pages step below tries to set this
+# automatically; restricted accounts may need the one manual flip).
+# No gh-pages branch is ever created.
+name: Publish the site to GitHub Pages
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "Site/**"
+      - ".github/workflows/Pages.yml"
+  workflow_dispatch:
+
+# Grant the workflow the permissions Pages deployment needs.
+permissions:
+  contents: "read"
+  pages: "write"
+  id-token: "write"
+
+# Ensure only one deployment runs at a time; superseded deploys cancel.
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: "Validate & bundle the site"
+    runs-on: ubuntu-latest
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: "Run the site validation gate"
+        run: python scripts/CheckSite.py --site-root Site
+
+      - name: "Stamp the service worker cache with the commit sha"
+        run: |
+          # The cache name carries the version plus the commit sha, so every deploy empties the stale shell.
+          sed -i "s/^const CACHE_NAME = \"medical-datasets-v[0-9.]*\";$/const CACHE_NAME = \"medical-datasets-v0.2.0-${GITHUB_SHA::7}\";/" Site/sw.js
+          # Fail loudly when the stamp found no line to rewrite.
+          grep -q "medical-datasets-v0.2.0-${GITHUB_SHA::7}" Site/sw.js || { echo "::error::the service-worker cache stamp did not apply"; exit 1; }
+          echo "Service worker cache stamped for commit ${GITHUB_SHA::7}."
+
+      - name: "Re-run the validation gate on the stamped tree"
+        run: python scripts/CheckSite.py --site-root Site
+
+      - name: "Configure GitHub Pages"
+        uses: actions/configure-pages@v6
+        with:
+          enablement: true
+
+      - name: "Upload Pages artifact"
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: "Site"
+
+  deploy:
+    name: "Deploy to GitHub Pages"
+    needs: "build"
+    runs-on: ubuntu-latest
+    environment:
+      name: "github-pages"
+      url: "${{ steps.deployment.outputs.page_url }}"
+    steps:
+      - name: "Deploy to GitHub Pages"
+        id: "deployment"
+        uses: actions/deploy-pages@v5

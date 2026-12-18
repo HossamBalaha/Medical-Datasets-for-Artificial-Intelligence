@@ -1,0 +1,19 @@
+# GitHub issue templates for the dataset catalog repository.
+#
+# Two intake paths, matching the maintenance policy described in
+# KNOWN-ISSUES.md and CONTRIBUTING.md:
+#   - "Dataset report" — metadata errors, broken source links, or
+#     licensing concerns on a dataset's entry.
+#   - "Site issue" — anything reproducible against the catalog site
+#     (the search, the facets, the exports, the generated pages).
+#
+# Security reports deliberately have NO issue template: SECURITY.md
+# directs them to the maintainer's email instead of public issues.
+blank_issues_enabled: false
+contact_links:
+  - name: "🔒 Security vulnerability (do NOT open an issue)"
+    url: "https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/SECURITY.md"
+    about: "Please follow SECURITY.md and email the maintainer instead of opening a public issue."
+  - name: "💬 Questions about a dataset's academic use"
+    url: "mailto:h3ossam@gmail.com"
+    about: "Licensing questions, collaborations, and research inquiries go directly to the author by email."

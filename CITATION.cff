@@ -1,0 +1,46 @@
+# CITATION.cff — Medical AI Datasets
+# https://citation-file-format.github.io/
+
+cff-version: 1.2.0
+message: "If you use the Medical AI Datasets catalog in your research, please cite it as below — and cite each dataset's original source, which every catalog entry links."
+title: "Medical AI Datasets — a curated catalog of 107 medical imaging and clinical datasets for artificial intelligence research"
+abstract: >-
+  A curated, metadata-only catalog of 107 medical imaging and clinical datasets for
+  artificial intelligence research. Every entry carries its anatomy, modality, supported
+  tasks, class structure, data format, sizes, provenance, and a ready-to-copy BibTeX
+  citation, with a direct link to the dataset's authoritative source. The catalog ships
+  as a fully static, tracker-free web application with faceted search across five facet
+  groups, a sortable table and card grid, a command palette, 12 interface themes, a
+  12-switch accessibility suite, CSV/JSON/Markdown exports, offline support, and a
+  standalone detail page for every dataset.
+authors:
+  - family-names: Balaha
+    given-names: Hossam Magdy
+    email: h3ossam@gmail.com
+    orcid: "https://orcid.org/0000-0002-0686-4411"
+    affiliation: "University of Louisville, Bioengineering Department"
+keywords:
+  - medical imaging
+  - datasets
+  - deep learning
+  - machine learning
+  - artificial intelligence
+  - computer vision
+  - histopathology
+  - radiology
+  - data catalog
+  - research metadata
+license: CC-BY-NC-4.0
+type: software
+version: "0.2.0"
+date-released: "2026-12-18"
+url: "https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence"
+repository-code: "https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence"
+preferred-citation:
+  type: software
+  title: "Medical AI Datasets — a curated catalog of 107 medical imaging and clinical datasets for artificial intelligence research"
+  authors:
+    - family-names: Balaha
+      given-names: Hossam Magdy
+  year: 2026
+  url: "https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence"

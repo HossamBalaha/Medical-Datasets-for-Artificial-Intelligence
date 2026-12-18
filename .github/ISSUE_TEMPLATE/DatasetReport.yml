@@ -1,0 +1,57 @@
+name: "🧪 Dataset report"
+description: "Report a metadata error, a broken source link, or a licensing concern on a dataset's entry."
+title: "[Dataset] <the dataset's name>"
+labels: ["dataset-report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for keeping the catalog accurate. Every entry is metadata that
+        links to an authoritative source — a wrong link or a mislabeled task type
+        misleads every researcher who trusts the entry. Please fill the fields
+        below; the maintenance policy routes this report into the dataset errata
+        process described in [CONTRIBUTING.md](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/CONTRIBUTING.md).
+  - type: input
+    id: dataset-name
+    attributes:
+      label: "Dataset name"
+      description: "The entry's name as shown in the catalog table."
+      placeholder: "Brain Tumor Dataset (Jun Cheng)"
+    validations:
+      required: true
+  - type: input
+    id: dataset-page
+    attributes:
+      label: "Catalog page URL"
+      description: "Paste the address of the dataset's page in the catalog."
+      placeholder: "https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/Datasets/…"
+    validations:
+      required: true
+  - type: dropdown
+    id: issue-kind
+    attributes:
+      label: "What is wrong?"
+      options:
+        - "A metadata value is incorrect (anatomy, modality, tasks, classes, totals)"
+        - "The source link is broken or points to the wrong repository"
+        - "The citation block is missing or incorrect"
+        - "The dataset's license terms are misdescribed"
+        - "The dataset should be removed (withdrawn, retracted, or unavailable)"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: "What is the correct information?"
+      description: "If you can, link the authoritative page (the publisher's record, the DOI landing page) that carries the correction."
+      placeholder: "The modality is listed as MRI, but the source repository states the scans are CT…"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Supporting evidence"
+      description: "The publisher's URL, the DOI, or a screenshot reference that verifies the correction."
+    validations:
+      required: false

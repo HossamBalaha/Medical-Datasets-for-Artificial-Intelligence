@@ -1,0 +1,16 @@
+{
+  "name": "Medical AI Datasets — a curated catalog for AI research",
+  "short_name": "Medical AI",
+  "description": "A curated catalog of 107 medical imaging and clinical datasets — search, filter, and export task-specific data for artificial intelligence research.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#667eea",
+  "icons": [
+    { "src": "Assets/Icons/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "Assets/Icons/maskable-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "Assets/Icons/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "Assets/Icons/maskable-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

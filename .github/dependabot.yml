@@ -1,0 +1,25 @@
+# Dependabot — the weekly dependency review lanes.
+#
+# The repository has two dependency surfaces: the GitHub Actions pins in
+# .github/workflows/ and the pinned documentation toolchain in
+# docs/requirements.txt. Both update weekly with a small open-PR limit;
+# the bots never touch the dataset metadata, the site logic, or the
+# statistics — those route through the human review process.
+version: 2
+
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+
+  - package-ecosystem: "pip"
+    directory: "/docs"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "chore(deps)"

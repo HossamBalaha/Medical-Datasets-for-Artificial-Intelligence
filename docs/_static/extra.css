@@ -1,0 +1,120 @@
+/* The docs wear the product's palette: the Furo light and dark surfaces map
+   to the catalog's own default theme swatches so the manual and the product
+   feel like one product. The accent pair is the catalog's medical teal and
+   clinical blue — the same colors the site's default themes carry. */
+
+/* The brand accent on links, the sidebar's active marker, and the headers. */
+:root {
+  --color-brand: #0e7490;
+  --color-brand-strong: #155e75;
+}
+
+/* The light documentation surface matches the Modern Light theme. */
+body {
+  --color-brand-background: #e8f4f6;
+  --color-sidebar-background: #f4f8f9;
+  --color-highlighted-background: #e8f4f6;
+  --color-background-secondary: #f4f8f9;
+  --color-foreground-border: #d7e2e5;
+}
+
+/* The dark documentation surface matches the Modern Dark theme, including the
+   explicit theme-switcher state (Furo sets data-theme on the body). */
+@media (prefers-color-scheme: dark) {
+  body:not([data-theme="light"]) {
+    --color-brand: #2dd4bf;
+    --color-brand-strong: #5eead4;
+    --color-brand-background: #1a303a;
+    --color-sidebar-background: #0d161b;
+    --color-highlighted-background: #1a303a;
+    --color-background-secondary: #0d161b;
+    --color-foreground-border: #2a414d;
+  }
+}
+
+body[data-theme="dark"] {
+  --color-brand: #2dd4bf;
+  --color-brand-strong: #5eead4;
+  --color-brand-background: #1a303a;
+  --color-sidebar-background: #0d161b;
+  --color-highlighted-background: #1a303a;
+  --color-background-secondary: #0d161b;
+  --color-foreground-border: #2a414d;
+}
+
+/* The page title carries the medical accent underline. */
+h1 {
+  border-bottom: 3px solid var(--color-brand);
+  padding-bottom: 0.25em;
+}
+
+/* The badge suite row on the landing page: a wrapping, centered strip. */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0.9rem 0 1.2rem;
+}
+
+.badge-row img {
+  height: 26px;
+  width: auto;
+  max-width: 100%;
+}
+
+/* The tables get the catalog's card look: a tinted header band, zebra rows,
+   and soft borders — the same recipe the site's facet cards use. */
+.document table.docutils {
+  border-collapse: collapse;
+  border: 1px solid var(--color-foreground-border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 0.92em;
+}
+
+.document table.docutils thead th {
+  background: var(--color-brand-background);
+  color: var(--color-brand-strong);
+  border-bottom: 2px solid var(--color-brand);
+  font-weight: 700;
+}
+
+.document table.docutils tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--color-brand-background) 35%, transparent);
+}
+
+.document table.docutils tbody tr:hover {
+  background: var(--color-brand-background);
+}
+
+.document table.docutils td,
+.document table.docutils th {
+  border-color: var(--color-foreground-border);
+}
+
+/* The inline code chips echo the catalog's muted surface. */
+code.literal {
+  border-radius: 5px;
+  padding: 0.05em 0.35em;
+  font-size: 0.88em;
+}
+
+/* The figures sit centered with a soft shadow, like the catalog's cards. */
+figure {
+  box-shadow: 0 2px 8px rgba(15, 44, 55, 0.08);
+  border: 1px solid var(--color-foreground-border);
+  border-radius: 10px;
+  padding: 0.6rem;
+  background: var(--color-background-primary);
+}
+
+figure img {
+  border-radius: 6px;
+}
+
+/* The admonitions carry the medical accent on their left edge. */
+.admonition {
+  border-left: 4px solid var(--color-brand);
+  border-radius: 8px;
+}

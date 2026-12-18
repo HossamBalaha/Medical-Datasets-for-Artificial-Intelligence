@@ -1,0 +1,19 @@
+# CODEOWNERS — the review-routing rules.
+#
+# Later rules win (the last matching pattern owns the file), and an owner
+# without read access is silently ignored — a rule pointing at a departed
+# account is a review that never gets requested. CODEOWNERS routes review;
+# it grants nothing.
+#
+# The default ownership: everything routes to the maintainer.
+*                               @HossamBalaha
+
+# The automation surface (workflows and bots) gets watched alongside the maintainer.
+/.github/workflows/             @HossamBalaha
+/.github/dependabot.yml         @HossamBalaha
+
+# The documentation surface.
+/docs/                          @HossamBalaha
+
+# The dataset metadata surface: content changes get reviewed with the source pages.
+/Dataset Sources/               @HossamBalaha

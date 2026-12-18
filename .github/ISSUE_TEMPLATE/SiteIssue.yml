@@ -1,0 +1,61 @@
+name: "🐛 Site issue"
+description: "Report anything reproducible against the catalog site — the search, the facets, the exports, or the generated pages."
+title: "[Site] <a short summary>"
+labels: ["site-issue"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing the catalog. Reproduction details are the cheapest
+        triage filter there is — the more of them you fill, the faster the fix.
+        The site's deliberate design decisions and platform limits are documented
+        in [KNOWN-ISSUES.md](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/KNOWN-ISSUES.md)
+        — please check that page first in case the behavior you see is a documented limit.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: "What happened?"
+      description: "Describe the behavior you observed."
+      placeholder: "Selecting the MRI facet chip while searching for 'tumor' shows…"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "What did you expect to happen?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Reproduction steps"
+      description: "The exact sequence that reproduces the issue."
+      placeholder: |
+        1. Open the catalog
+        2. Type 'brain' in the search field
+        3. Click the Segmentation facet chip
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: "The URL of the page where it happened"
+      description: "Include the part after the # — the filters live in the address."
+      placeholder: "https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/#q=brain&…"
+  - type: dropdown
+    id: browser
+    attributes:
+      label: "Browser"
+      options:
+        - "Chrome / Edge (Chromium)"
+        - "Firefox"
+        - "Safari"
+        - "A mobile browser"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: "Console output (if any)"
+      description: "Open the developer tools (F12) → Console, and paste any red errors."

@@ -1,0 +1,110 @@
+# Release — versioned archives of the dataset catalog for citation and archival.
+#
+# WHAT HAPPENS (the whole flow, end to end):
+#
+#   1. TRIGGER — pushing a `v*` tag (for example `v1.0.1`). Tags are
+#      expected to match the version in CITATION.cff — the release gate
+#      below verifies this, so the machine-readable citation, the archive
+#      the reader downloads, and the release page can never drift apart.
+#   2. BUILD — the repository tree (minus version-control and CI
+#      internals) is packaged as a deterministic ZIP named after the
+#      release, plus a SHA-256 checksum file so readers can verify their
+#      download.
+#   3. PUBLISH — a GitHub Release is created with the archive and the
+#      checksum attached.
+#
+# TAGGING A RELEASE (maintainer):
+#
+#   # 1. Bump version + date-released in CITATION.cff, the settings
+#   #    registry in Site/Assets/Js/Shared.js, and sw.js's cache name;
+#   #    add the CHANGELOG.md entry for the new version.
+#   # 2. Commit, then tag and push:
+#   git tag -a v0.2.1 -m "Dataset catalog release 0.2.1"
+#   git push origin v1.0.1
+#
+#   # The workflow rejects a tag whose version does not match
+#   # CITATION.cff — bump the file and re-tag instead of forcing it.
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: "write"
+
+jobs:
+  release:
+    name: "Package & publish release"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: "Check tag matches CITATION.cff version"
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          from pathlib import Path
+
+          cff = Path("CITATION.cff").read_text(encoding="utf-8")
+          match = re.search(r'^version:\s*"?([0-9]+\.[0-9]+\.[0-9]+)"?', cff, re.M)
+          if not match:
+              print("::error::CITATION.cff has no parseable version field"); sys.exit(1)
+          cff_version = match.group(1)
+          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+
+          print(f"CITATION.cff version: {cff_version}")
+          print(f"Release tag:         {tag}")
+          if cff_version != tag:
+              print(f"::error::Tag v{tag} does not match CITATION.cff version {cff_version}. "
+                    "Bump CITATION.cff (and CHANGELOG.md) and re-tag.")
+              sys.exit(1)
+          print("Tag and citation file agree.")
+          PY
+
+      - name: "Run the site validation gate before packaging"
+        run: python scripts/CheckSite.py --site-root Site
+
+      - name: "Package the release archive"
+        run: |
+          # Archive the reader-facing tree with the deterministic builder.
+          python scripts/BuildReleaseArchive.py --project-name MedicalDatasets --task-name Release --output-directory dist
+          # Write the checksum sidecar.
+          cd dist && sha256sum *.zip > SHA256SUMS.txt && cd ..
+          cat dist/SHA256SUMS.txt
+
+      - name: "Create the GitHub release"
+        uses: softprops/action-gh-release@v3
+        with:
+          name: "Medical AI Datasets ${{ github.ref_name }}"
+          body: |
+            Official release of the **Medical AI Datasets** catalog — a curated,
+            metadata-only catalog of medical imaging and clinical datasets for
+            artificial intelligence research.
+
+            **What is in this archive** — the full repository: the static catalog
+            site (the `Site/` tree), the dataset Markdown sources (`Dataset Sources/`),
+            the ReadTheDocs documentation source (`docs/`), the generation and
+            validation scripts (`scripts/`), and the governance set.
+
+            **Verify your download** — check the archive against the attached
+            `SHA256SUMS.txt` (`sha256sum -c SHA256SUMS.txt` on Linux/macOS).
+
+            **Citation** — the machine-readable entry is in
+            [`CITATION.cff`](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/CITATION.cff)
+            — GitHub's "Cite this repository" dialog renders it. When you use
+            any listed dataset, cite the dataset's original source first.
+          files: |
+            dist/*.zip
+            dist/SHA256SUMS.txt
+          generate_release_notes: true

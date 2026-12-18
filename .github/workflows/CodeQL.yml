@@ -1,0 +1,42 @@
+# CodeQL — the static security analysis workflow.
+#
+# The weekly scheduled scan matters more than the push-triggered one:
+# CodeQL's query packs update continuously, and the schedule re-scans the
+# codebase against queries that did not exist when the code was pushed.
+# Code scanning on every PR surfaces findings while the author is still
+# in context. The permissions stay minimal: contents read for the
+# checkout, security-events write for the SARIF upload.
+name: CodeQL
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+  schedule:
+    # Weekly scan (Sundays 03:45 UTC) catches new query packs.
+    - cron: "45 3 * * 0"
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  analyze:
+    name: "Analyze (python and javascript)"
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: "Initialize CodeQL"
+        uses: github/codeql-action/init@v4
+        with:
+          languages: python, javascript-typescript
+          queries: security-extended
+
+      - name: "Perform CodeQL Analysis"
+        uses: github/codeql-action/analyze@v4
+        with:
+          category: "/language:python"

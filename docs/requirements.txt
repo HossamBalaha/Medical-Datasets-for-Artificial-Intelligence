@@ -1,0 +1,13 @@
+# The docs are built with Sphinx and the Furo theme, with MyST parsing the
+# plain-Markdown pages and sphinxcontrib-mermaid rendering the ```mermaid
+# fenced blocks as diagrams — see docs/conf.py for the build configuration
+# (myst_fence_as_directive = ["mermaid"]) and .readthedocs.yaml for the
+# ReadTheDocs wiring. Pinned for reproducible builds.
+# The mermaid pin must stay >= 1.0 (2.1.1 verified warning-free with
+# Sphinx 9.1.1): the 0.9.x line still imports ExtensionError from
+# sphinx.util, which Sphinx 9.0 removed — a 0.9.x pin fails the build at
+# extension load time.
+sphinx==9.1.1
+furo==2025.12.19
+myst-parser==5.2.0
+sphinxcontrib-mermaid==2.1.1

@@ -1,0 +1,106 @@
+# Continuous integration for the repository.
+#
+# WHAT HAPPENS (the whole flow, end to end):
+#
+#   1. TRIGGER — every push to `main` and every pull request, plus the
+#      manual escape hatch (Actions → "CI" → Run workflow). The branch
+#      list matches the repository's actual default branch; a workflow
+#      that never runs looks exactly like a green repository.
+#   2. GOVERNANCE — CheckRepo.py verifies the required files exist, every
+#      workflow parses as YAML, no bytecode is tracked, and no
+#      placeholder text leaked into the governance set.
+#   3. REGENERATION — the generated surfaces (the catalog data and the
+#      dataset pages) are rebuilt into a temporary tree and diffed
+#      against the committed copies, so a hand-edited generated file can
+#      never drift from its source.
+#   4. SITE — CheckSite.py validates the whole site bundle: the
+#      entrypoint, every referenced asset, every dataset page link, and
+#      the sitemap's coverage.
+#   5. DOCS — the Sphinx documentation builds with warnings as errors.
+#
+# Every job is timeout-capped so a stalled lane settles as a named
+# failure instead of burning the runner's full window.
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: "read"
+
+jobs:
+  checks:
+    name: "Governance, regeneration, and site checks"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: "Run the repository governance check"
+        run: python scripts/CheckRepo.py
+
+      - name: "Verify the generated surfaces are fresh"
+        run: |
+          # Rebuild the catalog data (with its script-tag twin), the dataset pages, and the coverage figure into a scratch tree.
+          python scripts/ExtractDatasetCatalog.py --source-root "Dataset Sources" --output /tmp/check/datasets.json
+          python scripts/BuildDatasetPages.py --source-root "Dataset Sources" --catalog /tmp/check/datasets.json --output /tmp/check/pages
+          python -m pip install -q matplotlib
+          python scripts/MakeCoverageFigure.py --catalog /tmp/check/datasets.json --output /tmp/check/coverage-chart.png
+          python scripts/MakeDocBadges.py --output-dir /tmp/check/badges
+          # Compare the regenerated catalog data against the committed copy.
+          diff -q /tmp/check/datasets.json Site/Assets/Data/datasets.json || { echo "::error::Site/Assets/Data/datasets.json is stale — run scripts/ExtractDatasetCatalog.py and commit the result"; exit 1; }
+          # Compare the regenerated script-tag twin against the committed copy.
+          diff -q /tmp/check/CatalogData.js Site/Assets/Data/CatalogData.js || { echo "::error::Site/Assets/Data/CatalogData.js is stale — run scripts/ExtractDatasetCatalog.py and commit the result"; exit 1; }
+          # Compare the regenerated coverage counts sidecar against the committed copy.
+          diff -q /tmp/check/coverage-counts.json docs/_static/coverage-counts.json || { echo "::error::docs/_static/coverage-counts.json is stale — run scripts/MakeCoverageFigure.py and commit the result"; exit 1; }
+          # Compare the regenerated badge suite against the committed copies.
+          diff -r /tmp/check/badges docs/_static/badges || { echo "::error::the badge suite is stale — run scripts/MakeDocBadges.py and commit the result"; exit 1; }
+          # Compare every regenerated dataset page against the committed copy.
+          python - <<'PY'
+          import sys
+          from pathlib import Path
+          # Collect the regenerated and the committed page trees.
+          regenerated = {path.name: path.read_text(encoding="utf-8") for path in sorted(Path("/tmp/check/pages").glob("*.html"))}
+          committed = {path.name: path.read_text(encoding="utf-8") for path in sorted(Path("Site/Datasets").glob("*.html"))}
+          # Report any drift in either direction.
+          stale = [name for name in regenerated if (name not in committed or committed[name] != regenerated[name])]
+          missing = [name for name in committed if (name not in regenerated)]
+          if (stale or missing):
+            print("::error::the generated dataset pages are stale — run scripts/BuildDatasetPages.py and commit the result")
+            print("stale pages: %s" % (", ".join(stale[:5])))
+            print("missing pages: %s" % (", ".join(missing[:5])))
+            sys.exit(1)
+          print("Regenerated surfaces match the committed tree (%d dataset pages)." % (len(regenerated)))
+          PY
+
+      - name: "Run the site validation gate"
+        run: python scripts/CheckSite.py --site-root Site
+
+  docs:
+    name: "Documentation build"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: "Checkout repository"
+        uses: actions/checkout@v7
+
+      - name: "Set up Python"
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: "Install the pinned documentation toolchain"
+        run: pip install -r docs/requirements.txt
+
+      - name: "Build the documentation with warnings as errors"
+        run: sphinx-build -W -b html docs docs/_build/html

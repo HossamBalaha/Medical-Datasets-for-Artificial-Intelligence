@@ -1,0 +1,51 @@
+# Stale — the tracker-hygiene workflow.
+#
+# The 60/14 policy: issues that see no activity for 60 days are marked
+# stale and closed after 14 more days of silence; pull requests are only
+# ever MARKED, never auto-closed (`days-before-pr-close: -1`) because
+# closing someone's in-progress work silently deletes the review context.
+# The exemption set is a policy: pinned, security, and roadmap entries
+# never go stale, and `dependencies` PRs wait for the Dependabot review
+# lane by design.
+name: Stale
+
+on:
+  schedule:
+    # Run once a day at 03:30 UTC (off-peak for most time zones).
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  # Only what the stale action needs: label and close issues/PRs.
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/stale@v10
+        with:
+          days-before-stale: 60
+          days-before-close: 14
+          stale-issue-message: >
+            This issue has been automatically marked as stale because it has
+            not had any activity in the last 60 days. It will be closed in
+            14 days if no further activity occurs. Comment on this issue or
+            remove the "stale" label to keep it open — or, if it is already
+            resolved, close it with a note about the fix for future readers.
+          stale-pr-message: >
+            This pull request has been automatically marked as stale because
+            it has not had any activity in the last 60 days. Comment here to
+            keep it alive, or close it if the work is abandoned.
+          close-issue-message: >
+            Closing this issue due to inactivity. If the problem still exists
+            on the latest release, please reopen it with the updated details.
+          exempt-issue-labels: "pinned,security,roadmap"
+          exempt-pr-labels: "pinned,security,roadmap,dependencies"
+          exempt-all-assignees: true
+          stale-issue-label: "stale"
+          stale-pr-label: "stale"
+          # Issues are auto-closed; PRs are only marked, never auto-closed.
+          days-before-pr-close: -1
