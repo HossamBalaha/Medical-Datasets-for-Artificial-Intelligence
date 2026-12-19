@@ -23,7 +23,7 @@ from pathlib import Path
 
 
 # Directory names that must never ride along in a release archive.
-EXCLUDED_DIRECTORY_NAMES = (".git", ".idea", ".vscode", "__pycache__", "node_modules", ".pytest_cache", ".venv", "venv", "target", "agents", "dist", "docs/_build")
+EXCLUDED_DIRECTORY_NAMES = (".git", ".idea", ".vscode", "__pycache__", "node_modules", ".pytest_cache", ".venv", "venv", "target", "agents", "Agents", "dist", "docs/_build")
 # File-name patterns that must never ride along in a release archive.
 EXCLUDED_FILE_SUFFIXES = (".pyc", ".pyo", ".log", ".tmp", ".DS_Store", ".class")
 # Root-level files that are session-local rather than releasable content.
