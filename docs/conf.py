@@ -9,24 +9,11 @@ project = "Medical AI Datasets"
 author = "Hossam Magdy Balaha"
 copyright = "© Hossam Magdy Balaha — CC-BY-NC-4.0"
 
-# The version is NOT typed by hand — it is read from the repository's single
-# source of truth (CITATION.cff, the same file the release tag gate verifies
-# against). ReadTheDocs builds the docs from the pushed branch/tag, so a
-# release build automatically shows that release's version here; a stale
-# hand-typed number can never drift from the shipped release again.
-import re
-from pathlib import Path
-
-try:
-    citationText = (Path(__file__).resolve().parent.parent / "CITATION.cff").read_text(encoding="utf-8")
-    versionMatch = re.search(r"^version:\s*\"?([0-9]+\.[0-9]+\.[0-9]+)\"?", citationText, re.MULTILINE)
-    packageVersion = versionMatch.group(1) if versionMatch else ""
-except Exception:
-    packageVersion = ""
-
-# The short X.Y version and the full version, including alpha/beta/rc tags.
-version = packageVersion or "1.0.0"
-release = packageVersion or "1.0.0"
+# The documentation prints no version number anywhere: the project publishes one
+# continuously maintained catalog, so the docs build carries neither a hand-typed
+# nor a derived version string, and no page substitution exposes one.
+version = ""
+release = ""
 
 # -- General configuration ---------------------------------------------------
 
@@ -49,16 +36,6 @@ myst_fence_as_directive = ["mermaid"]
 
 # Anchor links for the first three heading levels.
 myst_heading_anchors = 3
-
-# The substitution extension lets every page reference the version read
-# from CITATION.cff above as {{ catalogVersion }}.
-myst_enable_extensions = ["substitution"]
-
-# The version surfaced to every page as {{ catalogVersion }}.
-# Single source of truth: CITATION.cff — the same file `release` above reads.
-myst_substitutions = {
-    "catalogVersion": packageVersion or "1.0.0",
-}
 
 # -- Options for HTML output -------------------------------------------------
 

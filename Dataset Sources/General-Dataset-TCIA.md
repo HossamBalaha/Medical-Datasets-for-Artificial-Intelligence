@@ -6,7 +6,7 @@
 |-------------------------|-------------------------------------------------------------------------|
 | **📛 Title**            | General Dataset (TCIA Histopathology Patches)                           |
 | **🔗 Source**           | https://www.kaggle.com/datasets/giancarlocuticchia/general-dataset-tcia |
-| **🩺 Target Organ**     | Multi-organ (Blood, Bone, Brain, Breast, Colon, Esophagus, Kidney, Lung, Ovary, Pancreas, Prostate, Skin, Uterus) |
+| **🎀 Target Organ**     | Multi-organ (Blood, Bone, Brain, Breast, Colon, Esophagus, Kidney, Lung, Ovary, Pancreas, Prostate, Skin, Uterus) |
 | **📅 Last Accessed**    | September 11, 2026                                                      |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🔍 Super-Resolution                      |
 | **📐 Image Size**       | HR: 2000–2276 px; LR_bicubic/X4: 500–569 px                             |

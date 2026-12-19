@@ -7,7 +7,7 @@
 |-------------------------|-----------------------------------------------------------------|
 | **📛 Title**            | Monkeypox Detection Dataset, 2025                               |
 | **🔗 Source**           | https://www.kaggle.com/datasets/drsaeedmohsen/monkeypox-dataset |
-| **🖼️ Target Organ**    | Skin                                                            |
+| **🩹 Target Organ**    | Skin                                                            |
 | **📅 Last Accessed**    | August 05, 2026                                                 |
 | **🎯 Supported Tasks**  | 🏷️ Binary Classification                                       |
 | **📐 Image Size**       | Variable                                                        |

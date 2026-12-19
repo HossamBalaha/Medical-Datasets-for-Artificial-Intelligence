@@ -2,19 +2,19 @@
 
 ```{admonition} TL;DR
 :class: tip
-A curated, metadata-only catalog of **107 medical imaging and clinical datasets** for AI research — each with its anatomy, modality, tasks, class structure, formats, provenance, and BibTeX citation. Use these pages to learn the catalog; use the [site](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/) to search it. This documentation covers release {{ catalogVersion }}.
+A curated, metadata-only catalog of **243 medical imaging and clinical datasets** for AI research — each with its anatomy, modality, tasks, class structure, formats, provenance, and BibTeX citation. Use these pages to learn the catalog; use the [site](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/) to search it. This documentation covers the current catalog.
 ```
 
-<!-- The badge suite — generated locally by scripts/MakeDocBadges.py from the catalog data and the release version, so every number is counted, never typed. -->
-<div class="badge-row" role="img" aria-label="The catalog at a glance: 107 datasets, 22 modalities, 27 anatomies, 19 task types, 20 source hosts, 100 BibTeX citations, 107 dataset pages, release v0.2.0, CC BY-NC 4.0, Sphinx plus Furo docs.">
-  <img src="_static/badges/datasets.svg" alt="107 datasets" loading="lazy">
-  <img src="_static/badges/modalities.svg" alt="22 modalities" loading="lazy">
-  <img src="_static/badges/anatomies.svg" alt="27 anatomies" loading="lazy">
+<!-- The badge suite — generated locally by scripts/MakeDocBadges.py from the catalog data and the catalog date, so every number is counted, never typed. -->
+<div class="badge-row" role="img" aria-label="The catalog at a glance: 243 datasets, 26 modalities, 33 anatomies, 19 task types, 67 source hosts, 231 BibTeX citations, 243 dataset pages, catalog updated 2026-12-18, CC BY-NC 4.0, Sphinx plus Furo docs.">
+  <img src="_static/badges/datasets.svg" alt="243 datasets" loading="lazy">
+  <img src="_static/badges/modalities.svg" alt="26 modalities" loading="lazy">
+  <img src="_static/badges/anatomies.svg" alt="33 anatomies" loading="lazy">
   <img src="_static/badges/task-types.svg" alt="19 task types" loading="lazy">
-  <img src="_static/badges/source-hosts.svg" alt="20 source hosts" loading="lazy">
-  <img src="_static/badges/citations.svg" alt="100 BibTeX citations" loading="lazy">
-  <img src="_static/badges/dataset-pages.svg" alt="107 dataset pages" loading="lazy">
-  <img src="_static/badges/release.svg" alt="Release v0.2.0" loading="lazy">
+  <img src="_static/badges/source-hosts.svg" alt="67 source hosts" loading="lazy">
+  <img src="_static/badges/citations.svg" alt="231 BibTeX citations" loading="lazy">
+  <img src="_static/badges/dataset-pages.svg" alt="243 dataset pages" loading="lazy">
+  <img src="_static/badges/updated.svg" alt="Catalog updated 2026-12-18" loading="lazy">
   <img src="_static/badges/license.svg" alt="CC BY-NC 4.0" loading="lazy">
   <img src="_static/badges/docs.svg" alt="Sphinx plus Furo documentation" loading="lazy">
 </div>
@@ -39,30 +39,36 @@ Every number on this page is counted from the catalog data by `scripts/MakeCover
 
 | Facet | Count |
 | --- | --- |
-| 🗂️ Datasets | 107 |
-| 📡 Modalities | 22 |
-| 🫀 Anatomies and organs | 27 |
+| 🗂️ Datasets | 243 |
+| 📡 Modalities | 26 |
+| 🫀 Anatomies and organs | 33 |
 | 🎯 Task types | 19 |
-| 🔗 Source hosts | 20 |
+| 🔗 Source hosts | 67 |
 | 📚 BibTeX citations carried | 100 |
-| 📄 Standalone dataset pages | 107 |
+| 📄 Standalone dataset pages | 243 |
 
 ```{figure} _static/coverage-chart.png
-:alt: A three-panel coverage profile: the full 22-value modality distribution and the full 19-value task-type distribution as ranked horizontal bar charts colored on a teal-to-blue medical ramp, plus a class-structure donut with the 107-dataset total in its center.
+:alt: A three-panel coverage profile: the full 26-value modality distribution and the full 19-value task-type distribution as ranked horizontal bar charts colored on a teal-to-blue medical ramp, plus a class-structure donut with the 243-dataset total in its center.
 :align: center
-The catalog's coverage profile, rendered at print quality in the site's medical palette — every value counted live from `datasets.json` by `scripts/MakeCoverageFigure.py`, and nothing typed by hand: the leading modalities are histopathology (26), X-ray (15), CT (13), and MRI (12); the leading task types are multiclass classification (41), segmentation (34), and binary classification (18); the class structure splits into multiclass (55), binary (38), and ordinal (8).
+The catalog's coverage profile, rendered at print quality in the site's medical palette — every value counted live from `datasets.json` by `scripts/MakeCoverageFigure.py`, and nothing typed by hand: the leading modalities are histopathology (37), X-ray (20), CT (51), and MRI (43); the leading task types are Segmentation (167), Multiclass Classification (42), and Binary Classification (20); the class structure splits into Binary (122), Multiclass (106), and Ordinal (9).
+```
+
+```{figure} _static/anatomy-chart.png
+:alt: A two-panel anatomy and source profile: the full 33-value anatomy and organ distribution and the top 16 source hosts as ranked horizontal bar charts on the same teal-to-blue medical ramp.
+:align: center
+The catalog's anatomy and source profile — the same counted-live discipline: the leading anatomies are Lungs (43), Brain (30), and Breast (19); the leading source hosts are kaggle.com (76), doi.org (33), and zenodo.org (27).
 ```
 
 ## 🧩 How the Pieces Fit
 
 ```{mermaid}
 flowchart LR
-  Sources["Dataset Sources/<br/>107 Markdown pages"] --> Extract["ExtractDatasetCatalog.py"]
+  Sources["Dataset Sources/<br/>243 Markdown pages"] --> Extract["ExtractDatasetCatalog.py"]
   Legacy["The legacy catalog table<br/>(reconciliation only)"] --> Extract
   Extract --> Data["Site/Assets/Data/datasets.json"]
   Sources --> Pages["BuildDatasetPages.py"]
   Data --> Pages
-  Pages --> Site["Site/Datasets/<br/>107 generated pages"]
+  Pages --> Site["Site/Datasets/<br/>243 generated pages"]
   Data --> App["Site/index.html<br/>the catalog application"]
   Site --> Deploy["GitHub Pages"]
   App --> Deploy
@@ -78,7 +84,6 @@ The chain is one-directional on purpose: the Markdown sources are the content of
 | The companion projects | The link |
 | --- | --- |
 | 🏗️ Advanced Vision Architecture Pipeline | [GitHub](https://github.com/HossamBalaha/Advanced-Vision-Architecture-Classification-and-Analysis-Pipeline) |
-| 💻 Praxam | [GitHub](https://github.com/HossamBalaha/Praxam) |
 | 🧰 HMB Helpers Package | [GitHub](https://github.com/HossamBalaha/HMB-Helpers-Package) |
 | 🌐 The author's portfolio and CV | [hossambalaha.github.io](https://hossambalaha.github.io/) |
 

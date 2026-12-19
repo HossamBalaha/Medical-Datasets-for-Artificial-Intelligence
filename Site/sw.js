@@ -1,12 +1,12 @@
 // sw.js — The offline service worker for the Medical AI Datasets catalog.
 // Network-first navigations (the fresh catalog when online, the cached shell when not),
 // cache-first for the static assets, and successful-responses-only caching so a transient
-// deploy error can never pin a stuck error page into the cache. The cache name carries
-// the version so every release gets a fresh cache namespace; the Pages deploy workflow
-// stamps this name with the release version and the commit sha.
+// deploy error can never pin a stuck error page into the cache. The cache name is a
+// fixed base; the Pages deploy workflow stamps it with the commit sha so every deploy
+// empties the previous deploy's shell from cache.
 
-// The cache name: version-prefixed so every release empties the stale shell.
-const CACHE_NAME = "medical-datasets-v0.2.0-r2";
+// The cache name: the deploy workflow stamps it with the commit sha.
+const CACHE_NAME = "medical-datasets";
 // The precache list: the site's real shell paths only, relative so the subpath deploy works.
 const PRECACHE_URLS = ["./", "./Assets/Css/App.css", "./Assets/Js/App.js", "./Assets/Js/Shared.js", "./Assets/Js/Page.js", "./Assets/Js/Theme.js", "./Assets/Js/FrameBuster.js", "./Assets/Data/datasets.json", "./Assets/logo.svg", "./Assets/Icons/favicon.ico", "./Assets/Icons/favicon-32x32.png", "./Assets/Icons/favicon-96x96.png", "./Assets/Icons/apple-touch-icon.png", "./site.webmanifest"];
 

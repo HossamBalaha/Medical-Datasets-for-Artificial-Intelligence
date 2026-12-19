@@ -9,7 +9,7 @@ healthy tissue, April 2018. URL https://doi.org/10.5281/zenodo.1214456.
 |-------------------------|--------------------------------------------------------------------|
 | **📛 Title**            | NCT-CRC-HE-100K: Colorectal Cancer Histology Patches               |
 | **🔗 Source**           | https://doi.org/10.5281/zenodo.1214456                             |
-| **🦴 Target Organ**     | Colorectal / Colon                                                 |
+| **🩺 Target Organ**     | Colorectal / Colon                                                 |
 | **📅 Last Accessed**    | April 11, 2026                                                     |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🔍 Content-Based Retrieval          |
 | **📐 Image Size**       | 224 × 224 pixels @ 0.5 µm/pixel (fixed)                            |

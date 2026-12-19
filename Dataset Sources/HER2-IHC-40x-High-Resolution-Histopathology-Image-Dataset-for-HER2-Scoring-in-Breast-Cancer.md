@@ -11,7 +11,7 @@
 |-------------------------|----------------------------------------------------------------------------------------------|
 | **📛 Title**            | HER2-IHC-40x: High-Resolution Histopathology Image Dataset for HER2 Scoring in Breast Cancer |
 | **🔗 Source**           | https://doi.org/10.5281/zenodo.15179608                                                      |
-| **🫀 Target Organ**     | Breast                                                                                       |
+| **🎀 Target Organ**     | Breast                                                                                       |
 | **📅 Last Accessed**    | May 08, 2026                                                                                 |
 | **🎯 Supported Tasks**  | 🏷️ Ordinal Classification (HER2 IHC Scoring)                                                |
 | **📐 Image Size**       | 1024 × 1024 pixels (fixed patch size)                                                        |

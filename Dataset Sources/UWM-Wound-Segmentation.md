@@ -9,7 +9,7 @@ Yu, Z. (2020). Fully Automatic Wound Segmentation with Deep Convolutional Neural
 |-------------------------|--------------------------------------------------------|
 | **📛 Title**            | UWM Wound Segmentation                                 |
 | **🔗 Source**           | https://github.com/uwm-bigdata/wound-segmentation/     |
-| **🖼️ Target Organ**    | Skin                                                   |
+| **🩹 Target Organ**    | Skin                                                   |
 | **📅 Last Accessed**    | August 14, 2026                                        |
 | **🎯 Supported Tasks**  | 🎭 Semantic Segmentation                               |
 | **📐 Image Size**       | Variable (cropped and zero-padded natural images)      |

@@ -1,7 +1,7 @@
 {
   "name": "Medical AI Datasets — a curated catalog for AI research",
   "short_name": "Medical AI",
-  "description": "A curated catalog of 107 medical imaging and clinical datasets — search, filter, and export task-specific data for artificial intelligence research.",
+  "description": "A curated catalog of 243 medical imaging and clinical datasets — search, filter, and export task-specific data for artificial intelligence research.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

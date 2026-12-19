@@ -7,7 +7,7 @@
 |-------------------------|--------------------------------------------------------------------------------------------|
 | **📛 Title**            | Multi-Cancer Dataset (Ovarian, Skin, Breast, Lung)                                         |
 | **🔗 Source**           | https://www.kaggle.com/datasets/namanfakirde/multi-cancer-dataset-ovarian-skin-breast-skin |
-| **🫁 Target Organ**     | Ovarian, Skin, Breast, Lung                                                                |
+| **🎀 Target Organ**     | Ovarian, Skin, Breast, Lung                                                                |
 | **📅 Last Accessed**    | August 27, 2026                                                                            |
 | **🎯 Supported Tasks**  | 🏷️ Binary & Multi-class Classification                                                    |
 | **📐 Image Size**       | Variable (Depends on source dataset)                                                       |

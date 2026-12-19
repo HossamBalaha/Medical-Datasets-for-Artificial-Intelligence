@@ -7,7 +7,7 @@
 |-------------------------|-------------------------------------------------------------------------------------------------------|
 | **📛 Title**            | TCGA-BRCA: Multi-Modal Fusion Dataset                                                                 |
 | **🔗 Source**           | https://www.kaggle.com/datasets/sepehreslamimoghadam/breast-cancer-vision-and-genomic-fusion-ml-ready |
-| **🫁 Target Organ**     | Breast                                                                                                |
+| **🎀 Target Organ**     | Breast                                                                                                |
 | **📅 Last Accessed**    | August 27, 2026                                                                                       |
 | **🎯 Supported Tasks**  | 🔄 Multimodal Fusion, 📈 Survival Prediction, 🏷️ Molecular Subtyping                                 |
 | **📐 Image Size**       | Variable (MRI volumes, High-res SVS pathology patches)                                                |

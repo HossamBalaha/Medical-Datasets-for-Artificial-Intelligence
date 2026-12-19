@@ -77,12 +77,12 @@ LEGEND_SIZE = 9.5
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
-def readReleaseVersion():
-  """Read the release version from CITATION.cff, the repository's single version source."""
+def readCatalogDate():
+  """Read the catalog date from CITATION.cff (the project publishes without version numbers)."""
   try:
     citationText = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
     for (line) in (citationText.split("\n")):
-      if (line.startswith("version:")):
+      if (line.startswith("date-released:")):
         return line.split(":", 1)[1].strip().strip('"')
   except Exception:
     pass
@@ -110,11 +110,21 @@ def countDistributions(records):
   for (record) in (records):
     label = record.get("ClassType") or "Other"
     classCounts[label] = classCounts.get(label, 0) + 1
+  anatomyCounts = {}
+  for (record) in (records):
+    label = sanitizeLabel(record["Anatomy"]["Label"] or "Unspecified")
+    anatomyCounts[label] = anatomyCounts.get(label, 0) + 1
+  hostCounts = {}
+  for (record) in (records):
+    label = sanitizeLabel(record["SourceHost"] or "unspecified")
+    hostCounts[label] = hostCounts.get(label, 0) + 1
   # Sort every distribution by count, descending.
   modalities = sorted(modalityCounts.items(), key=lambda entry: entry[1], reverse=True)
   tasks = sorted(taskCounts.items(), key=lambda entry: entry[1], reverse=True)
   classes = sorted(classCounts.items(), key=lambda entry: entry[1], reverse=True)
-  return (modalities, tasks, classes)
+  anatomies = sorted(anatomyCounts.items(), key=lambda entry: entry[1], reverse=True)
+  hosts = sorted(hostCounts.items(), key=lambda entry: entry[1], reverse=True)
+  return (modalities, tasks, classes, anatomies, hosts)
 
 
 def styleBars(axis, names, values, total, colorMap):
@@ -151,7 +161,7 @@ def styleBars(axis, names, values, total, colorMap):
 def buildFigure(records):
   """Build the three-panel coverage figure and return it with its axes, ready to save."""
   total = len(records)
-  (modalities, tasks, classes) = countDistributions(records)
+  (modalities, tasks, classes, anatomies, hosts) = countDistributions(records)
   # Register the fonts so every label renders.
   for (fontPath) in (FONT_PATHS):
     try:
@@ -205,9 +215,9 @@ def buildFigure(records):
   labelEdge = min((label.get_window_extent(renderer).x0 for label in modalityAxis.get_yticklabels()), default=0.0)
   headerX = min(max(labelEdge / figure.bbox.width, 0.0), 1.0)
   figure.text(headerX, 0.982, "Medical AI Datasets — Coverage Profile", fontsize=SUPTITLE_SIZE, fontweight="bold", color=INK_COLOR, ha="left", va="top")
-  releaseVersion = readReleaseVersion()
-  versionLabel = ("release v%s · " % (releaseVersion)) if (releaseVersion) else ""
-  figure.text(headerX, 0.935, "%s counted live from datasets.json — %d datasets, %d modalities, %d task types, %d class structures" % (versionLabel, total, len(modalities), len(tasks), len(classes)), fontsize=SUBTITLE_SIZE, color=MUTED_COLOR, ha="left", va="top")
+  catalogDate = readCatalogDate()
+  dateLabel = ("catalog dated %s · " % (catalogDate)) if (catalogDate) else ""
+  figure.text(headerX, 0.935, "%s counted live from datasets.json — %d datasets, %d modalities, %d task types, %d class structures" % (dateLabel, total, len(modalities), len(tasks), len(classes)), fontsize=SUBTITLE_SIZE, color=MUTED_COLOR, ha="left", va="top")
   # The axes the audit walks: the three panels plus the legend row.
   axes = {"modality": modalityAxis, "task": taskAxis, "class": classAxis, "legend": legendAxis}
   info = {"total": total, "modalities": len(modalities), "tasks": len(tasks), "classes": len(classes), "headerX": headerX}
@@ -240,14 +250,43 @@ def main():
   figure.savefig(outputPath, dpi=200, facecolor="white")
   plt.close(figure)
   # Re-count the distributions for the sidecar (the figure builder owns the
-  # figure; the sidecar owns the plain counts).
-  (modalities, tasks, classes) = countDistributions(records)
+  # figures; the sidecar owns the plain counts).
+  (modalities, tasks, classes, anatomies, hosts) = countDistributions(records)
+  # Build and write the second figure: the anatomy and source-host profile,
+  # two ranked bar panels in the same house style as the coverage chart.
+  # The magnitude ramp shared by both panels (the same ramp buildFigure uses).
+  colorMap = LinearSegmentedColormap.from_list("medical", [RAMP_START, RAMP_END])
+  anatomyFigure = plt.figure(figsize=(13.0, 9.2), constrained_layout=True)
+  anatomyFigure.get_layout_engine().set(rect=HEADER_RECT)
+  anatomyFigure.set_constrained_layout_pads(**LAYOUT_PADS)
+  anatomyGrid = anatomyFigure.add_gridspec(1, 2, width_ratios=[1.12, 1.0])
+  anatomyAxis = anatomyFigure.add_subplot(anatomyGrid[0, 0])
+  hostAxis = anatomyFigure.add_subplot(anatomyGrid[0, 1])
+  styleBars(anatomyAxis, [name for (name, count) in (reversed(anatomies))], [count for (name, count) in (reversed(anatomies))], info["total"], colorMap)
+  anatomyAxis.set_title("Datasets by anatomy and organ (all %d)" % (len(anatomies)), fontsize=TITLE_SIZE, fontweight="bold", color=INK_COLOR, pad=10, loc="left")
+  styleBars(hostAxis, [name for (name, count) in (reversed(hosts[:16]))], [count for (name, count) in (reversed(hosts[:16]))], info["total"], colorMap)
+  hostAxis.set_title("Top 16 source hosts (of %d)" % (len(hosts)), fontsize=TITLE_SIZE, fontweight="bold", color=INK_COLOR, pad=10, loc="left")
+  anatomyFigure.canvas.draw()
+  renderer2 = anatomyFigure.canvas.get_renderer()
+  labelEdge2 = min((label.get_window_extent(renderer2).x0 for label in anatomyAxis.get_yticklabels()), default=0.0)
+  headerX2 = min(max(labelEdge2 / anatomyFigure.bbox.width, 0.0), 1.0)
+  anatomyFigure.text(headerX2, 0.985, "Medical AI Datasets — Anatomy and Source Profile", fontsize=SUPTITLE_SIZE, fontweight="bold", color=INK_COLOR, ha="left", va="top")
+  catalogDate = readCatalogDate()
+  dateLabel = ("catalog dated %s · " % (catalogDate)) if (catalogDate) else ""
+  anatomyFigure.text(headerX2, 0.938, "%s counted live from datasets.json — %d anatomies, %d source hosts" % (dateLabel, len(anatomies), len(hosts)), fontsize=SUBTITLE_SIZE, color=MUTED_COLOR, ha="left", va="top")
+  anatomyOutputPath = outputPath.parent / "anatomy-chart.png"
+  anatomyFigure.savefig(anatomyOutputPath, dpi=200, facecolor="white")
+  plt.close(anatomyFigure)
+  print("Anatomy figure written: %s" % (anatomyOutputPath))
+
   # Write the deterministic counts sidecar CI diffs against (pixel bytes vary across renderer versions; counts do not).
   sidecar = {
     "Datasets": info["total"],
     "Modalities": {name: count for (name, count) in (modalities)},
     "TaskTypes": {name: count for (name, count) in (tasks)},
     "ClassStructure": {name: count for (name, count) in (classes)},
+    "Anatomies": {name: count for (name, count) in (anatomies)},
+    "SourceHosts": {name: count for (name, count) in (hosts)},
   }
   sidecarPath = outputPath.parent / "coverage-counts.json"
   sidecarPath.write_text(json.dumps(sidecar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

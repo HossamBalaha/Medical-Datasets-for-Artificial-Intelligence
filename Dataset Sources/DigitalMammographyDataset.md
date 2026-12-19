@@ -8,7 +8,7 @@ for Breast Cancer Diagnosis Research (DMID) [Data set]. Figshare.
 |-------------------------|-------------------------------------------------------------------------|
 | **📛 Title**            | Digital Mammography Dataset for Breast Cancer Diagnosis Research (DMID) |
 | **🔗 Source**           | https://doi.org/10.6084/m9.figshare.24522883                            |
-| **🫀 Target Organ**     | Breast                                                                  |
+| **🎀 Target Organ**     | Breast                                                                  |
 | **📅 Last Accessed**    | August 05, 2026                                                         |
 | **🎯 Supported Tasks**  | 🏷️ Classification,  Segmentation                                       |
 | **📐 Image Size**       | Variable (High-resolution DICOM and TIFF formats)                       |

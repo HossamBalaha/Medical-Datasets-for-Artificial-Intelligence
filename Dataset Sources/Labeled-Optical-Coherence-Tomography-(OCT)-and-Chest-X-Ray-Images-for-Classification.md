@@ -8,7 +8,7 @@ Diagnoses and Treatable Diseases by Image-Based Deep Learning. *Cell*, 172(5), 1
 |-------------------------|--------------------------------------------------------------------------------------|
 | **📛 Title**            | Labeled Optical Coherence Tomography (OCT) and Chest X-Ray Images for Classification |
 | **🔗 Source**           | https://data.mendeley.com/datasets/rscbjbr9sj/2                                      |
-| **👁️🫁 Target Organ**  | Eye (Retina) / Lungs (Chest)                                                         |
+| **👁️ Target Organ**  | Eye (Retina) / Lungs (Chest)                                                         |
 | **📅 Last Accessed**    | June 24, 2026                                                                        |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                        |
 | **📐 Image Size**       | Variable (OCT and Chest X-rays)                                                      |

@@ -8,7 +8,7 @@ Histopathological Images Analysis. Kaggle.
 |-------------------------|-------------------------------------------------------------------|
 | **📛 Title**            | NuSeC and MiDeSeC: Nuclei & Mitosis Segmentation/Classification   |
 | **🔗 Source**           | https://www.kaggle.com/datasets/sonianmty/nusec-and-midesec       |
-| **🫁 Target Organ**     | Breast                                                            |
+| **🎀 Target Organ**     | Breast                                                            |
 | **📅 Last Accessed**    | August 27, 2026                                                   |
 | **🎯 Supported Tasks**  | 🎭 Instance Segmentation, 📍 Object Detection, 🏷️ Classification |
 | **📐 Image Size**       | Variable (High-resolution .bmp / .jpg)                            |

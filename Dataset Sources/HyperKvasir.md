@@ -8,7 +8,7 @@ gastrointestinal endoscopy. Scientific Data.
 |-------------------------|------------------------------------------------------------------|
 | **📛 Title**            | HyperKvasir: Gastrointestinal Endoscopy Dataset                  |
 | **🔗 Source**           | https://datasets.simula.no/hyper-kvasir/                         |
-| **🫁 Target Organ**     | Gastrointestinal Tract                                           |
+| **🩺 Target Organ**     | Gastrointestinal Tract                                           |
 | **📅 Last Accessed**    | August 27, 2026                                                  |
 | **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation, 📍 Object Detection         |
 | **📐 Image Size**       | Variable (High-resolution endoscopic frames)                     |

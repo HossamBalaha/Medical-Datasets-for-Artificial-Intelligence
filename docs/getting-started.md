@@ -12,8 +12,20 @@ Open the [catalog](https://HossamBalaha.github.io/Medical-Datasets-for-Artificia
 | 1️⃣ | Open the catalog and read the stats strip — the live counts and the modality distribution tell you what the catalog covers. | [The catalog](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/) |
 | 2️⃣ | Type your organ or modality in the search field — `histopathology`, `brain`, `kaggle` — the results and the highlight update as you type. | The toolbar's search field |
 | 3️⃣ | Click two or three facet chips — for example **Segmentation** under Tasks and **MRI** under Modalities — chips combine with AND across groups. | The facet panel |
-| 4️⃣ | Click a dataset's name to open its detail modal; **Open the full page** loads the standalone page with the metadata tables, usage notes, and preprocessing pipeline. | The table row |
+| 4️⃣ | Click a dataset's name to open its detail modal; **Open the full page** loads the standalone page with the metadata tables, usage notes, and preprocessing pipeline. | The card (the default layout) or the table row — the 🃏/📋 toggle in the toolbar switches between them |
 | 5️⃣ | Copy what you need: the **Cite** button copies the BibTeX, the **Copy** button the source link, and the **Export ▾** menu the filtered catalog as CSV, JSON, or Markdown. | The row actions and the toolbar |
+
+The same journey as a diagram — every step happens in the browser, with nothing sent anywhere:
+
+```{mermaid}
+flowchart LR
+  Open["📂 Open the catalog"] --> Search["🔍 Type a term<br/>(debounced at 150 ms)"]
+  Search --> Facets["🎛️ Click facet chips<br/>(AND across groups, OR within one)"]
+  Facets --> Inspect{"🃏 Card grid or<br/>📋 table?"}
+  Inspect --> Modal["🪟 The detail modal"]
+  Modal --> Page["📄 Open the full page<br/>metadata · notes · pipeline"]
+  Page --> Export["⬇️ Export CSV / JSON / Markdown<br/>or copy the BibTeX"]
+```
 
 ## 🖥️ The Three Surfaces
 
@@ -50,7 +62,7 @@ Open the [catalog](https://HossamBalaha.github.io/Medical-Datasets-for-Artificia
 | --- | --- | --- |
 | 🦴 The catalog shows the skeleton forever | The data file could not be fetched (an offline first visit, or a network block) | The page offers a **Retry** button; check the connection and reload. |
 | 📏 The table looks cramped / too dense | The density setting | Open Settings → Appearance → **Layout density** → Comfortable; also check the text size row on the same tab. |
-| 🔢 A facet chip count does not change when other filters are active | The chips show each value's catalog share, not the post-filter count (a documented decision) | Read the "N of 107 datasets" counter for the live result count; see [KNOWN-ISSUES.md](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/KNOWN-ISSUES.md). |
+| 🔢 A facet chip count does not change when other filters are active | The chips show each value's catalog share, not the post-filter count (a documented decision) | Read the "N of 243 datasets" counter for the live result count; see [KNOWN-ISSUES.md](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/KNOWN-ISSUES.md). |
 | 📴 The offline catalog misses a dataset page | Pages cache on first visit; an unvisited page is not offline-available | Open the pages you need while online, or export the catalog as CSV/JSON. |
 | 🔗 An old bookmark 404s | The site moved from the Jekyll addresses to the generated pages | The 404 page's **Back to the catalog** link recovers in one click; the search finds the dataset by name. |
-| 🔄 Everything looks wrong after a deploy | The browser served the previous release's cached shell | A reload fetches the new service worker; the next reload serves the fresh cache (the cache name carries the version). |
+| 🔄 Everything looks wrong after a deploy | The browser served the previous release's cached shell | A reload fetches the new service worker; the next reload serves the fresh cache (the deploy stamps the cache name with the commit). |

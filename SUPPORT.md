@@ -28,3 +28,7 @@ Where to get help with the Medical AI Datasets catalog.
 | Security reports | Acknowledged within a week; fixes ship in the next release after confirmation. |
 
 The Stale policy closes an inactive issue after 60 days of silence — with a close message that states the reopen protocol, so nothing is lost by the clock.
+
+## Saying Thanks
+
+The catalog is free and stays free. If it saved you time, an entirely optional — never required — way to say thanks is a coffee through [Buy Me A Coffee](https://www.buymeacoffee.com/hossammbalaha); the site footer carries a phone-scannable QR for the same page (click it to enlarge).

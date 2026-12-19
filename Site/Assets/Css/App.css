@@ -408,6 +408,204 @@
   --Translucency: 1;
 }
 
+/* Hospital White: the crisp white-and-steel coloring of a hospital corridor. */
+[data-theme="hospital-white"] {
+  --BackgroundColor: #f6f9fb;
+  --SurfaceColor: #ffffff;
+  --SurfaceRaisedColor: #ffffff;
+  --SurfaceMutedColor: #edf3f7;
+  --BorderColor: #d4dfe8;
+  --BorderStrongColor: #a9bfd0;
+  --TextColor: #16323f;
+  --SubtleTextColor: #4f6b7d;
+  --FaintTextColor: #7b96a7;
+  --AccentColor: #0369a1;
+  --AccentHoverColor: #075985;
+  --AccentContrastColor: #ffffff;
+  --BrandGradient: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
+  --HeaderBackground: rgba(255, 255, 255, 0.96);
+  --TableHeaderBackground: linear-gradient(135deg, #0369a1 0%, #0f766e 100%);
+  --TableHeaderColor: #ffffff;
+  --RowEvenBackground: #f2f7fa;
+  --RowHoverBackground: #e6eff5;
+  --SuccessColor: #2f9e44;
+  --DangerColor: #d63939;
+  --WarningColor: #d97706;
+  --InfoColor: #0369a1;
+  --HighlightColor: #fff3bf;
+  --Shadow: 0 10px 30px rgba(16, 42, 67, 0.12);
+  --ShadowSmall: 0 2px 8px rgba(16, 42, 67, 0.08);
+  --FocusRing: 0 0 0 3px rgba(3, 105, 161, 0.45);
+  --SkeletonBase: #e3ebf1;
+  --SkeletonShine: #f3f8fb;
+  --Translucency: 0.96;
+}
+
+/* Clinic Mint: the soft mint-green coloring of an outpatient clinic. */
+[data-theme="clinic-mint"] {
+  --BackgroundColor: #f2f9f5;
+  --SurfaceColor: #ffffff;
+  --SurfaceRaisedColor: #fefffe;
+  --SurfaceMutedColor: #e5f3ec;
+  --BorderColor: #d3e8dc;
+  --BorderStrongColor: #a8cfbc;
+  --TextColor: #173128;
+  --SubtleTextColor: #4a6b5c;
+  --FaintTextColor: #779c8b;
+  --AccentColor: #0a7a52;
+  --AccentHoverColor: #0a6e4c;
+  --AccentContrastColor: #ffffff;
+  --BrandGradient: linear-gradient(135deg, #10b981 0%, #0d9488 100%);
+  --HeaderBackground: rgba(255, 255, 255, 0.95);
+  --TableHeaderBackground: linear-gradient(135deg, #0b7d58 0%, #0e7490 100%);
+  --TableHeaderColor: #ffffff;
+  --RowEvenBackground: #f0f8f3;
+  --RowHoverBackground: #e2f2e9;
+  --SuccessColor: #2f9e44;
+  --DangerColor: #d63939;
+  --WarningColor: #b45309;
+  --InfoColor: #0d8a5f;
+  --HighlightColor: #f5f0b0;
+  --Shadow: 0 10px 30px rgba(14, 49, 40, 0.12);
+  --ShadowSmall: 0 2px 8px rgba(14, 49, 40, 0.08);
+  --FocusRing: 0 0 0 3px rgba(13, 138, 95, 0.45);
+  --SkeletonBase: #e3f0e8;
+  --SkeletonShine: #f0f8f3;
+  --Translucency: 0.95;
+}
+
+/* Breast Care Pink: the pink-ribbon coloring of a breast care clinic. */
+[data-theme="breast-care-pink"] {
+  --BackgroundColor: #fdf4f8;
+  --SurfaceColor: #ffffff;
+  --SurfaceRaisedColor: #fffdfe;
+  --SurfaceMutedColor: #f9e6ef;
+  --BorderColor: #eed3e0;
+  --BorderStrongColor: #d5a8c0;
+  --TextColor: #3b1f2d;
+  --SubtleTextColor: #7a5266;
+  --FaintTextColor: #a67f92;
+  --AccentColor: #be185d;
+  --AccentHoverColor: #9d174d;
+  --AccentContrastColor: #ffffff;
+  --BrandGradient: linear-gradient(135deg, #ec4899 0%, #be185d 100%);
+  --HeaderBackground: rgba(255, 253, 254, 0.95);
+  --TableHeaderBackground: linear-gradient(135deg, #db2777 0%, #be185d 100%);
+  --TableHeaderColor: #ffffff;
+  --RowEvenBackground: #fdf0f6;
+  --RowHoverBackground: #fae3ee;
+  --SuccessColor: #2f9e44;
+  --DangerColor: #d63939;
+  --WarningColor: #b45309;
+  --InfoColor: #be185d;
+  --HighlightColor: #fff3bf;
+  --Shadow: 0 10px 30px rgba(59, 31, 45, 0.12);
+  --ShadowSmall: 0 2px 8px rgba(59, 31, 45, 0.08);
+  --FocusRing: 0 0 0 3px rgba(190, 24, 93, 0.4);
+  --SkeletonBase: #f4e2eb;
+  --SkeletonShine: #fdf4f8;
+  --Translucency: 0.95;
+}
+
+/* Pediatric Ward: the soft blue-violet pastels of a children's clinic. */
+[data-theme="pediatric-ward"] {
+  --BackgroundColor: #f5f7ff;
+  --SurfaceColor: #ffffff;
+  --SurfaceRaisedColor: #fefeff;
+  --SurfaceMutedColor: #eaeffe;
+  --BorderColor: #d9dff5;
+  --BorderStrongColor: #b3c0ea;
+  --TextColor: #232a4d;
+  --SubtleTextColor: #565f85;
+  --FaintTextColor: #828ab0;
+  --AccentColor: #6d5bd0;
+  --AccentHoverColor: #5946b8;
+  --AccentContrastColor: #ffffff;
+  --BrandGradient: linear-gradient(135deg, #818cf8 0%, #38bdf8 100%);
+  --HeaderBackground: rgba(255, 255, 255, 0.95);
+  --TableHeaderBackground: linear-gradient(135deg, #6d5bd0 0%, #2563eb 100%);
+  --TableHeaderColor: #ffffff;
+  --RowEvenBackground: #f2f5ff;
+  --RowHoverBackground: #e9eeff;
+  --SuccessColor: #16a34a;
+  --DangerColor: #e11d48;
+  --WarningColor: #d97706;
+  --InfoColor: #4f6ef7;
+  --HighlightColor: #fff3bf;
+  --Shadow: 0 10px 30px rgba(35, 42, 77, 0.12);
+  --ShadowSmall: 0 2px 8px rgba(35, 42, 77, 0.08);
+  --FocusRing: 0 0 0 3px rgba(109, 91, 208, 0.4);
+  --SkeletonBase: #e4e9fb;
+  --SkeletonShine: #f5f7ff;
+  --Translucency: 0.95;
+}
+
+/* Oncology Ward: the deep plum night of an oncology clinic. */
+[data-theme="oncology-night"] {
+  --BackgroundColor: #1c0f22;
+  --SurfaceColor: #26152e;
+  --SurfaceRaisedColor: #301a3a;
+  --SurfaceMutedColor: #2b1633;
+  --BorderColor: #3d2347;
+  --BorderStrongColor: #5a3568;
+  --TextColor: #f2e9f6;
+  --SubtleTextColor: #c9b3d4;
+  --FaintTextColor: #9d87a8;
+  --AccentColor: #c084fc;
+  --AccentHoverColor: #d8b4fe;
+  --AccentContrastColor: #1c0f22;
+  --BrandGradient: linear-gradient(135deg, #9333ea 0%, #c084fc 100%);
+  --HeaderBackground: rgba(28, 15, 34, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #7e22ce 0%, #9333ea 100%);
+  --TableHeaderColor: #f2e9f6;
+  --RowEvenBackground: #221329;
+  --RowHoverBackground: #2e1a37;
+  --SuccessColor: #4ade80;
+  --DangerColor: #fb7185;
+  --WarningColor: #fbbf24;
+  --InfoColor: #a78bfa;
+  --HighlightColor: #4a2d57;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --FocusRing: 0 0 0 3px rgba(192, 132, 252, 0.45);
+  --SkeletonBase: #2b1633;
+  --SkeletonShine: #362040;
+  --Translucency: 0.94;
+}
+
+/* Emergency Bay: the deep red night of an emergency department. */
+[data-theme="emergency-bay"] {
+  --BackgroundColor: #20090c;
+  --SurfaceColor: #2b0e12;
+  --SurfaceRaisedColor: #361316;
+  --SurfaceMutedColor: #2f0f13;
+  --BorderColor: #451a1f;
+  --BorderStrongColor: #63272d;
+  --TextColor: #f7ecec;
+  --SubtleTextColor: #d1acac;
+  --FaintTextColor: #a37f7f;
+  --AccentColor: #ef4444;
+  --AccentHoverColor: #f87171;
+  --AccentContrastColor: #20090c;
+  --BrandGradient: linear-gradient(135deg, #dc2626 0%, #f59e0b 100%);
+  --HeaderBackground: rgba(32, 9, 12, 0.94);
+  --TableHeaderBackground: linear-gradient(135deg, #b91c1c 0%, #b8450a 100%);
+  --TableHeaderColor: #f7ecec;
+  --RowEvenBackground: #250b0e;
+  --RowHoverBackground: #301113;
+  --SuccessColor: #4ade80;
+  --DangerColor: #f87171;
+  --WarningColor: #fbbf24;
+  --InfoColor: #fb923c;
+  --HighlightColor: #5c2a20;
+  --Shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --ShadowSmall: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --FocusRing: 0 0 0 3px rgba(239, 68, 68, 0.45);
+  --SkeletonBase: #2f0f13;
+  --SkeletonShine: #3a1519;
+  --Translucency: 0.94;
+}
+
 /* ============================================================================
    2. The base layer
    ========================================================================== */
@@ -455,7 +653,7 @@
 }
 
 /* The left- and right-aligned variants anchor to their trigger's edge. */
-.modal-card.header-popover-left { left: 0; max-width: 280px; }
+.modal-card.header-popover-left { left: 0; width: max-content; max-width: min(360px, 92vw); }
 .modal-card.header-popover-right { right: 0; max-width: 260px; }
 
 /* The menu options stack full-width inside their popover. */
@@ -472,6 +670,110 @@
 .flex-spacer { flex: 1; }
 
 /* The about content column stacks its cards with its own vertical rhythm. */
+
+/* The enlarged QR viewer: the centered, phone-scannable card. */
+.support-qr-card {
+  max-width: 460px;
+  width: calc(100vw - 2rem);
+}
+
+.support-qr-body {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.support-qr-line {
+  margin: 0;
+  max-width: 38ch;
+}
+
+.support-qr-image {
+  width: 240px;
+  height: 240px;
+  max-width: 70vw;
+  background: #ffffff;
+  border: 1px solid var(--BorderColor);
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.support-qr-caption {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--SubtleTextColor);
+}
+
+/* The About view's contact list: one row per channel, the label left, the
+   link right, a hairline between the rows. */
+.contact-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--BorderColor);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.contact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  background: var(--SurfaceColor);
+}
+
+.contact-row + .contact-row {
+  border-top: 1px solid var(--BorderColor);
+}
+
+.contact-row-label {
+  font-weight: 600;
+}
+
+.contact-row-link {
+  color: var(--AccentColor);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contact-row-link:hover,
+.contact-row-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* The About view's support card: the actions and the QR thumb sit together. */
+.support-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.support-qr-thumb {
+  border: 1px solid var(--BorderColor);
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 3px;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.support-qr-thumb img {
+  display: block;
+  width: 84px;
+  height: 84px;
+}
+
+.support-qr-thumb:hover,
+.support-qr-thumb:focus-visible {
+  transform: scale(1.05);
+  border-color: var(--AccentColor);
+  box-shadow: var(--ShadowSmall);
+}
 .about-content-stack {
   display: flex;
   flex-direction: column;
@@ -1038,7 +1340,7 @@ html.NoStickyHeader .toolbar {
 
 .hero-subtitle {
   margin-top: 0.4rem;
-  max-width: 46rem;
+  width: 100%;
   font-size: clamp(0.9rem, 2vw, 1.02rem);
   color: rgba(255, 255, 255, 0.88);
 }
@@ -1855,6 +2157,7 @@ mark {
   align-items: center;
   justify-content: center;
   gap: 0.3rem;
+  margin-top: 1.25rem;
   padding: 0.85rem 1rem;
   border-top: 1px solid var(--BorderColor);
 }
@@ -1917,13 +2220,15 @@ mark {
 }
 
 .card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
   border-color: var(--AccentColor);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
 }
 
 .card-header {
   display: flex;
   align-items: flex-start;
+  flex-wrap: wrap;
   gap: 0.55rem;
 }
 
@@ -1974,6 +2279,82 @@ mark {
   border-top: 1px dashed var(--BorderColor);
   font-size: 0.8rem;
   color: var(--FaintTextColor);
+}
+
+/* The source-status badge a no-longer-available dataset carries in the card header. */
+.card .availability-badge {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+/* ============================================================================
+   10b. The availability (source-status) indicators
+   ========================================================================== */
+
+/* The compact badge the catalog renders beside a dataset whose source is gone. */
+.availability-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--WarningColor);
+  background: color-mix(in srgb, var(--WarningColor) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--WarningColor) 35%, transparent);
+  border-radius: 999px;
+  padding: 0.14rem 0.55rem;
+  white-space: nowrap;
+}
+
+/* The banner the detail modal and the dataset pages render for the same state. */
+.availability-notice,
+.page-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6rem;
+  background: color-mix(in srgb, var(--WarningColor) 10%, var(--SurfaceColor));
+  border: 1px solid color-mix(in srgb, var(--WarningColor) 38%, transparent);
+  border-left: 4px solid var(--WarningColor);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--TextColor);
+}
+
+/* The banner's lead icon never shrinks under long notes. */
+.page-notice-icon {
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+/* The banner's text body: the strong lead on its own centered line, the
+   verification detail beneath it. */
+.page-notice-body {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.12rem;
+}
+
+.page-notice-title {
+  font-size: 0.95rem;
+}
+
+.page-notice-detail {
+  font-size: 0.84rem;
+  color: var(--SubtleTextColor);
+}
+
+/* The banner's lead-in reads as its own sentence. */
+.page-notice-body strong {
+  color: var(--WarningColor);
 }
 
 /* ============================================================================
@@ -2052,6 +2433,20 @@ mark {
   border-radius: 12px;
 }
 
+/* The skeleton card mirrors the card view's shape so the cards-first load holds its layout. */
+.skeleton-card {
+  height: 148px;
+  border-radius: 14px;
+  border: 1px solid var(--BorderColor);
+}
+
+/* The skeleton card grid reuses the card grid's own columns. */
+.skeleton-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.85rem;
+}
+
 /* ============================================================================
    12. The empty state card (with its action slot)
    ========================================================================== */
@@ -2122,7 +2517,7 @@ mark {
   border-radius: 16px;
   box-shadow: var(--Shadow);
   width: 100%;
-  max-width: 760px;
+  max-width: 860px;
   max-height: min(86vh, 900px);
   display: flex;
   flex-direction: column;
@@ -2148,13 +2543,23 @@ mark {
   white-space: nowrap;
 }
 
-/* The scrollable modal body. */
+/* The scrollable modal body. The explicit min-height keeps the flex child
+   shrinkable (so the footer buttons can never be pushed out of reach) and the
+   overscroll containment keeps the wheel from escaping to the locked page. */
 .modal-body {
   padding: 1.05rem;
   overflow-y: auto;
+  min-height: 0;
+  flex: 1 1 auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
+}
+
+/* A modal body child never widens the body sideways (the flex min-width trap). */
+.modal-body > * {
+  min-width: 0;
 }
 
 /* The modal footer actions. */
@@ -2203,8 +2608,6 @@ mark {
   font-size: 0.78rem;
   white-space: pre-wrap;
   word-break: break-word;
-  max-height: 220px;
-  overflow-y: auto;
   position: relative;
 }
 
@@ -2766,7 +3169,7 @@ mark {
 /* The back-to-top button: appears only after the MAIN page scrolls past 300px. */
 .back-to-top {
   position: fixed;
-  bottom: 1.1rem;
+  bottom: 4.5rem;
   right: 1.1rem;
   width: 44px;
   height: 44px;
@@ -2905,6 +3308,31 @@ mark {
 
 @keyframes coffee-shine {
   to { transform: translateX(130%); }
+}
+
+.support-qr-btn {
+  border: 1px solid var(--BorderColor);
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 2px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.support-qr-btn img {
+  display: block;
+  width: 34px;
+  height: 34px;
+}
+
+.support-qr-btn:hover,
+.support-qr-btn:focus-visible {
+  transform: scale(1.08);
+  border-color: var(--AccentColor);
+  box-shadow: var(--ShadowSmall);
 }
 
 .support-chip:hover {
@@ -3082,6 +3510,8 @@ mark {
   border-radius: 16px;
   padding: 1.15rem 1.3rem;
   box-shadow: var(--ShadowSmall);
+  /* A column-flex child refuses to shrink below its widest table's min-content without this; the scroll wrapper inside needs the room to clip. */
+  min-width: 0;
 }
 
 .page-section h3 {
@@ -3137,6 +3567,12 @@ mark {
 /* The section-level metadata tables reuse the meta-table styling. */
 .page-section .meta-table {
   margin: 0.55rem 0;
+}
+
+/* A bare linkified URL inside a paragraph or a list item breaks anywhere so the section never stretches the page on a phone. */
+.page-section p,
+.page-section li {
+  overflow-wrap: anywhere;
 }
 
 /* The page action row (copy citation, open source). */
@@ -3311,4 +3747,371 @@ mark {
   .page-breadcrumb {
     display: none;
   }
+}
+
+
+/* The more-views trigger: it reads as a sibling of the Cards/Table toggle and
+   opens the app's own themed popover, so every clinic theme applies to it. */
+.view-menu-btn {
+  border: 1px solid var(--BorderStrongColor);
+  border-radius: 10px;
+  background: var(--SurfaceColor);
+  color: var(--SubtleTextColor);
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.view-menu-btn.is-active {
+  background: var(--BrandGradient);
+  color: #ffffff;
+}
+
+.view-menu-btn:focus-visible {
+  outline: 2px solid var(--AccentColor);
+  outline-offset: 2px;
+}
+
+/* The compact list: one dense row per dataset, every facet one glance away. */
+.compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.3rem 0 0.7rem;
+}
+
+.compact-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.9fr) minmax(0, 1.5fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--BorderColor);
+  border-radius: 10px;
+  background: var(--SurfaceColor);
+  color: var(--TextColor);
+  text-decoration: none;
+  min-width: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.compact-row:hover,
+.compact-row:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--AccentColor);
+}
+
+.compact-name {
+  font-weight: 700;
+  font-size: 0.92rem;
+  flex: 1 1 25%;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact-name a,
+.compact-row .compact-name {
+  color: inherit;
+}
+
+.compact-meta {
+  flex: 1 1 25%;
+  min-width: 0;
+  font-size: 0.82rem;
+  color: var(--SubtleTextColor);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact-tasks {
+  flex: 1 1 22%;
+  min-width: 0;
+  font-size: 0.8rem;
+  color: var(--SubtleTextColor);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.compact-host {
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  color: var(--SubtleTextColor);
+}
+
+.compact-flag {
+  flex: 0 0 auto;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--WarningColor);
+  background: color-mix(in srgb, var(--WarningColor) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--WarningColor) 35%, transparent);
+  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+  white-space: nowrap;
+}
+
+/* The compact list's loading skeleton mirrors the loaded rows' shape. */
+.compact-list .skeleton-compact-row {
+  height: 2.4rem;
+  border-radius: 10px;
+}
+
+/* The mini card grid: the same cards, smaller and denser. */
+.card-grid.is-mini {
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 0.55rem;
+}
+
+.card-grid.is-mini .card {
+  padding: 0.55rem 0.65rem;
+  gap: 0.35rem;
+  border-radius: 11px;
+}
+
+.card-grid.is-mini .card-icon {
+  font-size: 1rem;
+}
+
+.card-grid.is-mini .card-title {
+  font-size: 0.88rem;
+}
+
+.card-grid.is-mini .card-meta {
+  gap: 0.3rem;
+}
+
+.card-grid.is-mini .meta-chip {
+  font-size: 0.68rem;
+  padding: 0.1rem 0.45rem;
+}
+
+.card-grid.is-mini .card-footer {
+  font-size: 0.7rem;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+}
+
+/* The compact row's end cell: the source host and the availability flag share
+   the final track so flagged and live rows keep identical column edges. */
+.compact-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* The host ellipsizes inside its fixed track so long hosts never shift the
+   shared column edges (the flag never shrinks). */
+.compact-host {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.compact-flag {
+  flex: 0 0 auto;
+}
+
+/* The hero's decorative glow: a soft, slow pulse behind the banner content.
+   The transparency-reduced accessibility switch removes it. */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 65%;
+  width: 480px;
+  height: 480px;
+  max-width: 140vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 70%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: HeroPulse 9s ease-in-out infinite alternate;
+}
+
+.hero-inner {
+  position: relative;
+}
+
+@keyframes HeroPulse {
+  from { opacity: 0.35; transform: translate(-50%, -50%) scale(0.85); }
+  to { opacity: 0.75; transform: translate(-50%, -50%) scale(1.15); }
+}
+
+html.A11yReduceTransparency .hero::before {
+  display: none;
+}
+
+/* The A–Z index: the compact list becomes the letters' host, and each letter
+   carries its own compact rows under a heading. */
+.compact-list.is-indexed {
+  display: block;
+}
+
+.compact-list.is-indexed .compact-list {
+  border-top: 0;
+  margin-top: 0;
+}
+
+/* The grouped card views: the card grid becomes the groups' host, and each
+   group carries its own card grid under a sticky heading. */
+.card-grid.is-grouped {
+  display: block;
+}
+
+.card-group {
+  margin-bottom: 1.1rem;
+}
+
+.card-group-title {
+  margin: 0 0 0.55rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--TextColor);
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+
+.card-group-count {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--SubtleTextColor);
+  background: var(--SurfaceMutedColor);
+  border: 1px solid var(--BorderColor);
+  border-radius: 999px;
+  padding: 0.05rem 0.5rem;
+}
+
+/* On narrow screens the compact rows stack their segments instead of
+   squeezing them out. */
+@media (max-width: 900px) {
+  .compact-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.2rem;
+  }
+
+  .compact-end {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .compact-name,
+  .compact-meta,
+  .compact-tasks {
+    white-space: normal;
+  }
+}
+
+
+/* ============================================================================
+   22. The motion layer
+   Entrance staggers, the modal pop, the hero rise, and press micro-effects.
+   The reduce-motion guards (section 3) cover every rule in here.
+   ========================================================================== */
+
+@keyframes RiseIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes PopIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* The catalog surfaces rise in with a short stagger. */
+.card,
+.compact-row,
+.card-group {
+  animation: RiseIn 0.32s ease backwards;
+}
+
+.card:nth-child(2), .compact-row:nth-child(2),
+.data-table tbody tr:nth-child(2) { animation-delay: 0.02s; }
+.card:nth-child(3), .compact-row:nth-child(3),
+.data-table tbody tr:nth-child(3) { animation-delay: 0.04s; }
+.card:nth-child(4), .compact-row:nth-child(4),
+.data-table tbody tr:nth-child(4) { animation-delay: 0.06s; }
+.card:nth-child(5), .compact-row:nth-child(5),
+.data-table tbody tr:nth-child(5) { animation-delay: 0.08s; }
+.card:nth-child(6), .compact-row:nth-child(6),
+.data-table tbody tr:nth-child(6) { animation-delay: 0.1s; }
+.card:nth-child(7), .compact-row:nth-child(7),
+.data-table tbody tr:nth-child(7) { animation-delay: 0.12s; }
+.card:nth-child(8), .compact-row:nth-child(8),
+.data-table tbody tr:nth-child(8) { animation-delay: 0.14s; }
+.card:nth-child(n+9), .compact-row:nth-child(n+9),
+.data-table tbody tr:nth-child(n+9) { animation-delay: 0.16s; }
+
+.data-table tbody tr {
+  animation: RiseIn 0.3s ease backwards;
+}
+
+/* The stat cards rise in behind the catalog. */
+.stat-card {
+  animation: RiseIn 0.4s ease backwards;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--AccentColor);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+}
+
+.stat-card:nth-child(2) { animation-delay: 0.05s; }
+.stat-card:nth-child(3) { animation-delay: 0.1s; }
+.stat-card:nth-child(4) { animation-delay: 0.15s; }
+.stat-card:nth-child(5) { animation-delay: 0.2s; }
+.stat-card:nth-child(6) { animation-delay: 0.25s; }
+
+/* The hero rises on arrival. */
+.hero-title,
+.hero-subtitle {
+  animation: RiseIn 0.5s ease both;
+}
+
+.hero-subtitle {
+  animation-delay: 0.1s;
+}
+
+/* The dataset pages' sections reveal as they enter the viewport; PageReveal.js
+   arms the data-reveal attribute only when motion is welcome, so readers
+   without JavaScript or with motion reduced see every section at once. */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+[data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+/* The modal card pops in. */
+.modal-card {
+  animation: PopIn 0.24s cubic-bezier(0.32, 0.72, 0.35, 1) both;
+}
+
+/* The press micro-interaction. */
+.btn:active,
+.page-btn:active,
+.view-toggle button:active,
+.view-menu-btn:active {
+  transform: scale(0.96);
 }

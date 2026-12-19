@@ -7,7 +7,7 @@
 |-------------------------|-----------------------------------------------------------------------------------------|
 | **📛 Title**            | Multimodal Biomedical EHR & Pathology Fusion                                            |
 | **🔗 Source**           | https://www.kaggle.com/datasets/aksel588/multimodal-biomedical-ehr-and-pathology-fusion |
-| **🫁 Target Organ**     | Multi-organ / Precision Oncology                                                        |
+| **🧬 Target Organ**     | Multi-organ / Precision Oncology                                                        |
 | **📅 Last Accessed**    | August 27, 2026                                                                         |
 | **🎯 Supported Tasks**  | 🔄 Multimodal Fusion, 📈 Survival Analysis, 🏷️ Treatment Response Classification       |
 | **📐 Image Size**       | 2048 × 2048 pixels (Pathology patches)                                                  |

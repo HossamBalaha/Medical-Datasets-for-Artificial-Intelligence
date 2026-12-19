@@ -23,6 +23,15 @@ from urllib.parse import quote
 DEFAULT_SITE_ORIGIN = "https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence"
 
 
+def FormatAvailabilityDetail(note):
+  # The record's note leads with the redundant "No longer available -" phrase,
+  # which the banner's strong line replaces, so it is stripped here.
+  import re as _re
+  stripped = _re.sub(r"^no longer available\s*[\u2014-]\s*", "", str(note), flags=_re.IGNORECASE)
+  remainder = (stripped or note).strip()
+  return remainder[:1].upper() + remainder[1:]
+
+
 def EscapeHtml(value):
   """Escape a raw string for safe HTML interpolation."""
   # Replace every HTML-significant character with its entity.
@@ -81,6 +90,9 @@ def RenderTable(rows):
   html = '<table class="meta-table"><thead><tr>' + "".join("<th scope=\"col\">" + RenderInline(cell) + "</th>" for cell in headerCells) + "</tr></thead><tbody>"
   # Compose the body rows with a bold label column rendered as row headers.
   for row in (rows[1:]):
+    # The availability row renders as the page's warning banner instead of a table row.
+    if (row and re.sub(r"[^\w/&\s-]", "", row[0]).strip() == "Availability"):
+      continue
     # Pad short rows so the columns stay aligned.
     row = row + [""] * (len(headerCells) - len(row))
     html += "<tr>"
@@ -93,8 +105,8 @@ def RenderTable(rows):
     html += "</tr>"
   # Close the table.
   html += "</tbody></table>"
-  # Return the rendered table.
-  return html
+  # Return the rendered table inside the shared scroll wrapper, so a long source URL scrolls inside its row instead of stretching the page on a phone.
+  return '<div class="table-scroll-wrap">' + html + "</div>"
 
 
 def RenderMarkdownBody(pageText):
@@ -287,6 +299,11 @@ def ComposePageHtml(record, bodySections, pageTitle, studyLine, siteOrigin, cata
   sectionsHtml = "".join('<section class="page-section"><h2 id="section-%d">%s</h2>%s</section>' % (sectionIndex, EscapeHtml(sectionTitle or "Details"), sectionBody) for (sectionIndex, (sectionTitle, sectionBody)) in enumerate(bodySections))
   # The study paragraph renders above the sections when present.
   studyHtml = ('<p class="page-study">' + studyLine + "</p>") if (studyLine) else ""
+  # The availability banner renders under the title when the record carries a source-status note.
+  availabilityHtml = ""
+  if (record.get("AvailabilityNote")):
+    availabilityDetail = FormatAvailabilityDetail(record["AvailabilityNote"])
+    availabilityHtml = ('<div class="page-notice page-notice-warning" role="note"><span class="page-notice-icon" aria-hidden="true">⚠️</span><div class="page-notice-body"><strong class="page-notice-title">Source no longer available</strong><span class="page-notice-detail">' + EscapeHtml(availabilityDetail) + ("." if (availabilityDetail and availabilityDetail[-1] not in ".!?") else "") + " The entry is kept for reference and research provenance.</span></div></div>")
   # The page actions row.
   actionsHtml = (
     '<div class="page-actions">'
@@ -364,6 +381,7 @@ def ComposePageHtml(record, bodySections, pageTitle, studyLine, siteOrigin, cata
   <link rel="stylesheet" href="../Assets/Css/App.css">
   <script src="../Assets/Js/Shared.js" defer></script>
   <script src="../Assets/Js/Page.js" defer></script>
+  <script src="../Assets/Js/PageReveal.js" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -389,6 +407,7 @@ def ComposePageHtml(record, bodySections, pageTitle, studyLine, siteOrigin, cata
       <div class="page-title-block">
         <h1 id="DatasetTitle">__PAGE_TITLE__</h1>
         __STUDY__
+        __AVAILABILITY__
         __ACTIONS__
       </div>
       __SECTIONS__
@@ -422,6 +441,7 @@ def ComposePageHtml(record, bodySections, pageTitle, studyLine, siteOrigin, cata
   html = html.replace("__OG_IMAGE__", EscapeHtml(siteOrigin.rstrip("/") + "/Assets/Icons/og-image.png"))
   html = html.replace("__BREADCRUMB_NAME__", EscapeHtml(record.get("CatalogName", record["Slug"])))
   html = html.replace("__STUDY__", studyHtml)
+  html = html.replace("__AVAILABILITY__", availabilityHtml)
   html = html.replace("__ACTIONS__", actionsHtml)
   html = html.replace("__SECTIONS__", sectionsHtml)
   html = html.replace("__CATALOG_COUNT__", str(catalogCount))

@@ -26,7 +26,7 @@ const AppState = {
   "Query": "",
   "Facets": { "Tasks": [], "Modalities": [], "Anatomy": [], "ClassTypes": [], "Hosts": [] },
   "Sort": "name-asc",
-  "Layout": "table",
+  "Layout": "cards",
   "Page": 1,
   "PageSize": 15,
   "Columns": LoadColumnVisibility(),
@@ -87,7 +87,7 @@ function NormalizeRecords(rawRecords) {
     item.ModalityIcon = (item.Modality && item.Modality.Icon) || "";
     item.AccessedDate = ParseAccessedDate(item.LastAccessed);
     // Precompute the lowercase haystack the search scans.
-    item.SearchHaystack = [item.CatalogName, item.Title, item.AnatomyLabel, item.AnatomyTitle, item.ModalityLabel, item.ModalityTitle, (item.Tasks || []).join(" "), item.ClassType, item.Classes, item.SourceHost, item.Slug].filter(Boolean).join(" ").toLowerCase();
+    item.SearchHaystack = [item.CatalogName, item.Title, item.AnatomyLabel, item.AnatomyTitle, item.ModalityLabel, item.ModalityTitle, (item.Tasks || []).join(" "), item.ClassType, item.Classes, item.SourceHost, item.Slug, item.AvailabilityNote].filter(Boolean).join(" ").toLowerCase();
     // Return the normalized item.
     return item;
   });
@@ -203,7 +203,7 @@ function WriteUrlState() {
   if (AppState.Sort !== "name-asc") {
     parts.push("sort=" + AppState.Sort);
   }
-  if (AppState.Layout !== "table") {
+  if (AppState.Layout !== "cards") {
     parts.push("view=" + AppState.Layout);
   }
   if (AppState.Page > 1) {
@@ -269,6 +269,32 @@ function ReadUrlState() {
   AppState.FocusedDataset = params.get("d");
 }
 
+// Animate the stat strip's numbers from zero to their values.
+function AnimateStatsCountUp() {
+  // Stand down when the motion is unwanted.
+  if (document.documentElement.classList.contains("A11yReduceMotion") || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return;
+  }
+  // Animate every numeric stat value with an eased count.
+  document.querySelectorAll(".stat-value[data-count]").forEach((element) => {
+    const target = parseInt(element.getAttribute("data-count"), 10);
+    if (!Number.isFinite(target) || target <= 0) {
+      return;
+    }
+    const startedAt = performance.now();
+    const duration = 700;
+    const step = (now) => {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      element.textContent = FormatNumber(Math.round(target * eased));
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    };
+    requestAnimationFrame(step);
+  });
+}
+
 // Count the active filter values (query term plus every selected facet chip).
 function CountActiveFilters() {
   // Sum the query and every facet selection.
@@ -323,8 +349,10 @@ function RenderStats() {
     { "Value": taskCounts.length, "Label": "Task Types" },
     { "Value": hostCounts.length, "Label": "Source Hosts" }
   ];
-  // Render the stat cards.
-  statsStrip.innerHTML = statCards.map((stat) => '<div class="stat-card"><span class="stat-value num">' + FormatNumber(stat.Value) + '</span><span class="stat-label">' + EscapeHtml(stat.Label) + "</span></div>").join("");
+  // Render the stat cards (the value carries its count for the count-up).
+  statsStrip.innerHTML = statCards.map((stat) => '<div class="stat-card"><span class="stat-value num" data-count="' + stat.Value + '">' + FormatNumber(stat.Value) + '</span><span class="stat-label">' + EscapeHtml(stat.Label) + "</span></div>").join("");
+  // Animate the numbers from zero unless the reader prefers reduced motion.
+  AnimateStatsCountUp();
   // Compose the distribution segment palette from the accent hue rotations.
   const palette = ["#0e7490", "#0891b2", "#14b8a6", "#2563eb", "#3b82f6", "#6366f1", "#8b5cf6", "#d946ef", "#db2777", "#ea580c", "#d97706", "#10b981"];
   // Keep the top seven modalities and group the tail into Other.
@@ -379,6 +407,16 @@ function RenderTaskBadges(item) {
   return '<div class="task-badges">' + badges.join("") + "</div>";
 }
 
+// Build the source-status badge for a record whose source is no longer available.
+function RenderAvailabilityBadge(item) {
+  // Records without an availability note render nothing.
+  if (!item.AvailabilityNote) {
+    return "";
+  }
+  // The badge carries the full note as its tooltip.
+  return '<span class="availability-badge" title="' + EscapeHtml(item.AvailabilityNote) + '">⚠️ No longer available</span>';
+}
+
 // Render one table row for a record.
 function RenderTableRow(item, index) {
   // Precompute the highlight-aware name cell content.
@@ -393,7 +431,7 @@ function RenderTableRow(item, index) {
   if (AppState.Columns.Index) {
     cells.push('<td class="num">' + (index + 1) + "</td>");
   }
-  cells.push('<td><span class="dataset-name-cell">' + iconHtml + '<a class="dataset-link" href="#d=' + encodeURIComponent(item.Slug) + '" data-slug="' + EscapeHtml(item.Slug) + '" title="Open the ' + EscapeHtml(item.CatalogName) + ' details"' + srLabel + '">' + nameHtml + "</a></span></td>");
+  cells.push('<td><span class="dataset-name-cell">' + iconHtml + '<a class="dataset-link" href="#d=' + encodeURIComponent(item.Slug) + '" data-slug="' + EscapeHtml(item.Slug) + '" title="Open the ' + EscapeHtml(item.CatalogName) + ' details"' + srLabel + '">' + nameHtml + "</a>" + RenderAvailabilityBadge(item) + "</span></td>");
   if (AppState.Columns.Anatomy) {
     cells.push('<td><span class="abbr-chip" title="' + EscapeHtml(item.AnatomyTitle || item.AnatomyLabel) + '">' + (showIcons ? EscapeHtml(item.AnatomyIcon) + " " : "") + EscapeHtml(item.AnatomyLabel) + "</span></td>");
   }
@@ -487,7 +525,7 @@ function RenderCard(item) {
   const showIcons = AppSettings.ShowEmojiIcons !== false;
   const target = AppSettings.OpenInNewTab !== false ? ' target="_blank" rel="noopener noreferrer"' : "";
   return '<article class="card">' +
-    '<div class="card-header">' + (showIcons ? '<span class="card-icon" aria-hidden="true">' + EscapeHtml(item.CatalogIcon || "") + "</span>" : "") + '<h3 class="card-title"><a href="#d=' + encodeURIComponent(item.Slug) + '" data-slug="' + EscapeHtml(item.Slug) + '">' + HighlightText(EscapeHtml(item.CatalogName), AppSettings.HighlightMatches !== false ? AppState.Query : "") + "</a></h3></div>" +
+    '<div class="card-header">' + (showIcons ? '<span class="card-icon" aria-hidden="true">' + EscapeHtml(item.CatalogIcon || "") + "</span>" : "") + '<h3 class="card-title"><a href="#d=' + encodeURIComponent(item.Slug) + '" data-slug="' + EscapeHtml(item.Slug) + '">' + HighlightText(EscapeHtml(item.CatalogName), AppSettings.HighlightMatches !== false ? AppState.Query : "") + "</a></h3>" + RenderAvailabilityBadge(item) + "</div>" +
     '<div class="card-meta">' +
     '<span class="meta-chip" title="' + EscapeHtml(item.AnatomyTitle) + '">' + (showIcons ? EscapeHtml(item.AnatomyIcon) + " " : "") + EscapeHtml(item.AnatomyLabel) + "</span>" +
     '<span class="meta-chip" title="' + EscapeHtml(item.ModalityTitle) + '">' + (showIcons ? EscapeHtml(item.ModalityIcon) + " " : "") + EscapeHtml(item.ModalityLabel) + "</span>" +
@@ -512,6 +550,133 @@ function RenderCards(filtered) {
   document.getElementById("EmptyState").hidden = filtered.length > 0;
   // Render the pagination bar.
   RenderPagination(filtered.length);
+}
+
+// Render the compact list: one dense row per dataset.
+function RenderCompactList(filtered) {
+  // Resolve the list container.
+  const list = document.getElementById("CompactList");
+  if (!list) {
+    return;
+  }
+  // Render the page slice as rows.
+  const page = ComputePage(filtered);
+  const showIcons = AppSettings.ShowEmojiIcons !== false;
+  list.innerHTML = page.map((item) => BuildCompactRow(item, showIcons, AppSettings.HighlightMatches !== false ? AppState.Query : "")).join("");
+  // Show or hide the empty state.
+  document.getElementById("EmptyState").hidden = filtered.length > 0;
+  // Render the pagination bar.
+  RenderPagination(filtered.length);
+}
+
+// Build one compact row (the compact list and the A–Z index share it).
+function BuildCompactRow(item, showIcons, query) {
+  // Compose the leading tasks label.
+  const tasks = item.Tasks || [];
+  const taskText = tasks.slice(0, 2).map(EscapeHtml).join(", ") + (tasks.length > 2 ? " +" + (tasks.length - 2) : "");
+  return '<a class="compact-row" href="#d=' + encodeURIComponent(item.Slug) + '" data-slug="' + EscapeHtml(item.Slug) + '">' +
+    '<span class="compact-name">' + HighlightText(EscapeHtml(item.CatalogName), query) + "</span>" +
+    '<span class="compact-meta">' + (showIcons ? EscapeHtml(item.AnatomyIcon) + " " : "") + EscapeHtml(item.AnatomyLabel) + " · " + (showIcons ? EscapeHtml(item.ModalityIcon) + " " : "") + EscapeHtml(item.ModalityLabel) + "</span>" +
+    '<span class="compact-tasks">🎯 ' + EscapeHtml(taskText) + "</span>" +
+    '<span class="compact-end"><span class="compact-host">🔗 ' + EscapeHtml(item.SourceHost) + "</span>" +
+    (item.AvailabilityNote ? '<span class="compact-flag" title="' + EscapeHtml(item.AvailabilityNote) + '">⚠️ No longer available</span>' : "") +
+    "</span></a>";
+}
+
+// Render the A–Z index: the page slice grouped under first-letter headings.
+function RenderIndexList(filtered) {
+  // Resolve the list container.
+  const list = document.getElementById("CompactList");
+  if (!list) {
+    return;
+  }
+  // Group the page slice by the catalog name's first letter.
+  const page = ComputePage(filtered);
+  const showIcons = AppSettings.ShowEmojiIcons !== false;
+  const query = AppSettings.HighlightMatches !== false ? AppState.Query : "";
+  const groups = new Map();
+  for (const item of page) {
+    const letter = (item.CatalogName || "?").trim().charAt(0).toUpperCase();
+    if (!groups.has(letter)) {
+      groups.set(letter, []);
+    }
+    groups.get(letter).push(item);
+  }
+  // Render every letter as a heading plus its own compact rows.
+  list.innerHTML = Array.from(groups.entries()).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([letter, items]) =>
+    '<section class="card-group"><h4 class="card-group-title">' + EscapeHtml(letter) + ' <span class="card-group-count num">' + items.length + (items.length === 1 ? " dataset" : " datasets") + "</span></h4>" +
+    '<div class="compact-list">' + items.map((item) => BuildCompactRow(item, showIcons, query)).join("") + "</div></section>"
+  ).join("");
+  // Show or hide the empty state.
+  document.getElementById("EmptyState").hidden = filtered.length > 0;
+  // Render the pagination bar.
+  RenderPagination(filtered.length);
+}
+
+// Render the grouped card grids: the page slice grouped by organ or by task.
+function RenderGroupedCards(filtered, mode) {
+  // Resolve the grid container.
+  const grid = document.getElementById("CardGrid");
+  if (!grid) {
+    return;
+  }
+  // Group the page slice by the requested key, keeping the filter's order
+  // inside every group and the groups in first-appearance order.
+  const page = ComputePage(filtered);
+  const groups = new Map();
+  for (const item of page) {
+    let key;
+    let icon;
+    if (mode === "organ") {
+      key = item.AnatomyLabel || "Other";
+      icon = item.AnatomyIcon || "🫀";
+    } else if (mode === "host") {
+      key = item.SourceHost || "Other hosts";
+      icon = "🏢";
+    } else {
+      key = (item.Tasks && item.Tasks.length ? item.Tasks[0] : "Other tasks");
+      icon = "🎯";
+    }
+    if (!groups.has(key)) {
+      groups.set(key, { "icon": icon, "items": [] });
+    }
+    groups.get(key).items.push(item);
+  }
+  // The host groups read largest-first; the organ and task groups keep the
+  // filter's first-appearance order.
+  const entries = Array.from(groups.entries());
+  if (mode === "host") {
+    entries.sort((a, b) => (b[1].items.length - a[1].items.length) || (a[0] < b[0] ? -1 : 1));
+  }
+  // Render every group as a heading plus its own card grid.
+  grid.innerHTML = entries.map(([title, group]) =>
+    '<section class="card-group"><h4 class="card-group-title">' + EscapeHtml(group.icon + " " + title) + ' <span class="card-group-count num">' + group.items.length + (group.items.length === 1 ? " dataset" : " datasets") + "</span></h4>" +
+    '<div class="card-grid">' + group.items.map((item) => RenderCard(item)).join("") + "</div></section>"
+  ).join("");
+  // Show or hide the empty state.
+  document.getElementById("EmptyState").hidden = filtered.length > 0;
+  // Render the pagination bar.
+  RenderPagination(filtered.length);
+}
+
+// Render the compact list's loading skeleton.
+function RenderCompactSkeleton() {
+  // Resolve the list container.
+  const list = document.getElementById("CompactList");
+  if (!list) {
+    return;
+  }
+  // Mount the placeholder rows that match the loaded list's shape.
+  list.innerHTML = Array.from({ "length": 15 }, () => '<div class="skeleton skeleton-compact-row" role="status" aria-label="Loading datasets"></div>').join("");
+}
+
+// Format the availability detail: the record's note already leads with the
+// redundant "No longer available -" phrase, which the banner's strong line
+// replaces, so it is stripped and the remainder is capitalized.
+function FormatAvailabilityDetail(note) {
+  const stripped = String(note).replace(/^no longer available\s*[—-]\s*/i, "");
+  const remainder = (stripped || note).trim();
+  return remainder.charAt(0).toUpperCase() + remainder.slice(1);
 }
 
 // Render the pagination bar for a result count.
@@ -581,22 +746,56 @@ function RefreshResults() {
   if (AppState.Page > pageCount) {
     AppState.Page = pageCount;
   }
-  // Render the active layout.
-  if (AppState.Layout === "cards") {
-    document.getElementById("TableContainer").hidden = true;
-    document.getElementById("CardGrid").hidden = false;
+  // Render the active layout: the cards, the mini grid, and the two grouped
+  // grids share the card grid; the compact list renders its own rows; the
+  // table stays the table.
+  const grid = document.getElementById("CardGrid");
+  const compact = document.getElementById("CompactList");
+  const table = document.getElementById("TableContainer");
+  grid.classList.toggle("is-mini", AppState.Layout === "mini");
+  grid.classList.toggle("is-grouped", AppState.Layout === "organ" || AppState.Layout === "task" || AppState.Layout === "host");
+  compact.classList.toggle("is-indexed", AppState.Layout === "az");
+  if (AppState.Layout === "cards" || AppState.Layout === "mini") {
+    table.hidden = true;
+    compact.hidden = true;
+    grid.hidden = false;
     RenderCards(filtered);
+  } else if (AppState.Layout === "organ" || AppState.Layout === "task" || AppState.Layout === "host") {
+    table.hidden = true;
+    compact.hidden = true;
+    grid.hidden = false;
+    RenderGroupedCards(filtered, AppState.Layout);
+  } else if (AppState.Layout === "compact") {
+    table.hidden = true;
+    grid.hidden = true;
+    compact.hidden = false;
+    RenderCompactList(filtered);
+  } else if (AppState.Layout === "az") {
+    table.hidden = true;
+    grid.hidden = true;
+    compact.hidden = false;
+    RenderIndexList(filtered);
   } else {
-    document.getElementById("TableContainer").hidden = false;
-    document.getElementById("CardGrid").hidden = true;
+    grid.hidden = true;
+    compact.hidden = true;
+    table.hidden = false;
     RenderTable(filtered);
   }
-  // Update the view toggle buttons.
+  // Update the view toggle buttons and the more-views trigger together.
   document.querySelectorAll(".view-toggle button").forEach((button) => {
     const isActive = button.getAttribute("data-layout") === AppState.Layout;
     button.classList.toggle("is-active", isActive);
     button.setAttribute("aria-pressed", String(isActive));
   });
+  SyncViewMenuButton();
+  // The Visible-columns control belongs to the table view alone.
+  const columnsButton = document.getElementById("ColumnsButton");
+  if (columnsButton) {
+    columnsButton.hidden = AppState.Layout !== "table";
+    if (AppState.Layout !== "table") {
+      CloseColumnsMenu();
+    }
+  }
   // Write the shareable URL state.
   WriteUrlState();
 }
@@ -670,7 +869,7 @@ function RenderSettingsTab(tabId, searchQuery) {
   if (tabId === "About") {
     content.innerHTML =
       '<section class="settings-section"><div class="settings-section-title">About this catalog</div>' +
-      '<div class="settings-row"><div class="settings-row-label"><span class="settings-row-name">Medical AI Datasets</span><span class="settings-row-hint">Version ' + SiteMeta.Version + " · " + FormatNumber(AppData.length) + " datasets · " + FormatNumber(ComputeFacetCounts("ModalityLabel").length) + " modalities · " + FormatNumber(ComputeFacetCounts("SourceHost").length) + ' source hosts</span></div></div>' +
+      '<div class="settings-row"><div class="settings-row-label"><span class="settings-row-name">Medical AI Datasets</span><span class="settings-row-hint">' + FormatNumber(AppData.length) + " datasets · " + FormatNumber(ComputeFacetCounts("ModalityLabel").length) + " modalities · " + FormatNumber(ComputeFacetCounts("SourceHost").length) + ' source hosts</span></div></div>' +
       '<div class="settings-row"><div class="settings-row-label"><span class="settings-row-name">Documentation</span><span class="settings-row-hint">The full guide lives on ReadTheDocs.</span></div><div class="settings-row-control"><a class="btn" href="' + SiteMeta.DocsUrl + '" target="_blank" rel="noopener noreferrer">Open the guide</a></div></div>' +
       '<div class="settings-row"><div class="settings-row-label"><span class="settings-row-name">License</span><span class="settings-row-hint">' + EscapeHtml(SiteMeta.LicenseName) + ' — see the repository for the terms.</span></div><div class="settings-row-control"><a class="btn" href="' + SiteMeta.LicenseUrl + '" target="_blank" rel="noopener noreferrer">Read the license</a></div></div>' +
       "</section>" +
@@ -970,17 +1169,21 @@ function OpenDetailModal(slug) {
     ["Train / test split", item.TrainTestSplit],
     ["Demographics", item.Demographics],
     ["Last accessed", item.LastAccessed],
+    ["Availability", item.AvailabilityNote],
     ["Source note", item.SourceNote]
   ];
   // Render the metadata table with only the rows that carry values.
   const metaTable = '<table class="meta-table"><tbody>' + metaRows.filter((row) => row[1]).map((row) => "<tr><th scope=\"row\">" + row[0] + "</th><td>" + EscapeHtml(row[1]) + "</td></tr>").join("") + "</tbody></table>";
   // Compose the study line when the record carries one.
   const studyLine = item.Study ? '<p class="page-study">' + EscapeHtml(item.Study) + "</p>" : "";
+  // Compose the availability banner when the record carries a source-status
+  // note: the strong lead on its own line, the verification detail beneath.
+  const availabilityNotice = item.AvailabilityNote ? '<div class="availability-notice" role="note"><span class="page-notice-icon" aria-hidden="true">⚠️</span><div class="page-notice-body"><strong class="page-notice-title">Source no longer available</strong><span class="page-notice-detail">' + EscapeHtml(FormatAvailabilityDetail(item.AvailabilityNote)) + (/[.!?]$/.test(FormatAvailabilityDetail(item.AvailabilityNote)) ? "" : ".") + " The entry is kept for reference and research provenance.</span></div></div>" : "";
   // Compose the citation block with its copy affordance.
   const citationBlock = item.Bibtex ? '<div class="settings-section-title citation-title">Citation (BibTeX)</div><pre class="citation-block" id="DetailBibtex">' + EscapeHtml(item.Bibtex) + "</pre>" : "";
   // Mount the modal content.
   title.textContent = (item.CatalogIcon ? item.CatalogIcon + " " : "") + item.CatalogName;
-  body.innerHTML = studyLine + metaTable + citationBlock;
+  body.innerHTML = studyLine + availabilityNotice + metaTable + citationBlock;
   // Compose the footer actions.
   const footer = document.getElementById("DetailFooter");
   const target = AppSettings.OpenInNewTab !== false ? ' target="_blank" rel="noopener noreferrer"' : "";
@@ -1002,6 +1205,31 @@ function OpenDetailModal(slug) {
   // Record the focused dataset in the URL state.
   AppState.FocusedDataset = slug;
   WriteUrlState();
+}
+
+// Open the support QR viewer (the footer thumb and the About view share it).
+function OpenSupportQr() {
+  // Reveal the backdrop.
+  const backdrop = document.getElementById("SupportQrBackdrop");
+  if (backdrop) {
+    backdrop.hidden = false;
+    backdrop.setAttribute("aria-hidden", "false");
+  }
+  // Move the focus to the close affordance so keyboard readers land inside.
+  const close = document.getElementById("SupportQrClose");
+  if (close) {
+    close.focus();
+  }
+}
+
+// Close the support QR viewer.
+function CloseSupportQr() {
+  // Hide the backdrop.
+  const backdrop = document.getElementById("SupportQrBackdrop");
+  if (backdrop) {
+    backdrop.hidden = true;
+    backdrop.setAttribute("aria-hidden", "true");
+  }
 }
 
 // Close the dataset detail modal.
@@ -1247,7 +1475,7 @@ function ExportJson() {
     return;
   }
   // Download the JSON file with its metadata envelope.
-  DownloadJsonFile("medical-ai-datasets.json", { "Catalog": "Medical AI Datasets", "Version": SiteMeta.Version, "ExportedAt": new Date().toISOString(), "Count": rows.length, "Datasets": rows });
+  DownloadJsonFile("medical-ai-datasets.json", { "Catalog": "Medical AI Datasets", "ExportedAt": new Date().toISOString(), "Count": rows.length, "Datasets": rows });
   ShowToast("JSON exported (" + rows.length + " datasets).");
 }
 
@@ -1313,11 +1541,27 @@ function RenderAboutView() {
   if (!content) {
     return;
   }
-  // Compose the author card.
+  // Compose the author card (the prose; the channels live in the contact card).
   const authorCard =
     '<section class="about-card"><h2>👤 About the author</h2>' +
     "<p>" + EscapeHtml(SiteMeta.AuthorName) + " is a Ph.D. candidate and graduate teaching assistant in the Bioengineering Department at the University of Louisville, and an assistant lecturer in the Computer Engineering and Control Systems Department at Mansoura University. His research covers medical image analysis, deep learning, and computer vision, with 50+ journal papers, a U.S. patent, and best-student-paper recognition at ICPR 2024.</p>" +
-    '<div class="author-links"><a href="' + SiteMeta.AuthorUrl + '" target="_blank" rel="noopener noreferrer">🌐 Website and CV</a><a href="https://github.com/HossamBalaha" target="_blank" rel="noopener noreferrer">🐙 GitHub</a><a href="https://scholar.google.com/citations?user=S_EDE0QAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">🎓 Google Scholar</a><a href="https://orcid.org/0000-0002-0686-4411" target="_blank" rel="noopener noreferrer">🆔 ORCID</a><a href="https://www.researchgate.net/profile/Hossam_Balaha2" target="_blank" rel="noopener noreferrer">🧪 ResearchGate</a></div></section>';
+    "<p>Degrees, appointments, publications, and citation metrics change over time — the up-to-date CV is always at <a href=\"" + SiteMeta.AuthorUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\">hossambalaha.github.io</a>.</p></section>";
+  // Compose the contact card: one row per channel.
+  const contactChannels = [
+    { "Icon": "🌐", "Label": "Website / CV", "Url": SiteMeta.AuthorUrl, "Value": "hossambalaha.github.io" },
+    { "Icon": "📧", "Label": "Email", "Url": "mailto:h3ossam@gmail.com", "Value": "h3ossam@gmail.com" },
+    { "Icon": "🐙", "Label": "GitHub", "Url": "https://github.com/HossamBalaha", "Value": "github.com/HossamBalaha" },
+    { "Icon": "🎓", "Label": "Google Scholar", "Url": "https://scholar.google.com/citations?user=S_EDE0QAAAAJ&hl=en", "Value": "scholar.google.com" },
+    { "Icon": "🆔", "Label": "ORCID", "Url": "https://orcid.org/0000-0002-0686-4411", "Value": "orcid.org/0000-0002-0686-4411" },
+    { "Icon": "🧪", "Label": "ResearchGate", "Url": "https://www.researchgate.net/profile/Hossam_Balaha2", "Value": "researchgate.net/profile/Hossam_Balaha2" },
+    { "Icon": "💼", "Label": "LinkedIn", "Url": "https://www.linkedin.com/in/hossam-magdy-balaha", "Value": "linkedin.com/in/hossam-magdy-balaha" }
+  ];
+  const contactCard =
+    '<section class="about-card"><h2>📬 Contact</h2>' +
+    "<p>Questions, corrections, licensing discussions, and collaboration proposals all reach the maintainer through the channels below.</p>" +
+    '<div class="contact-list">' + contactChannels.map((channel) =>
+      '<div class="contact-row"><span class="contact-row-label">' + channel.Icon + " " + EscapeHtml(channel.Label) + '</span><a class="contact-row-link" href="' + channel.Url + '" target="_blank" rel="noopener noreferrer">' + EscapeHtml(channel.Value) + "</a></div>"
+    ).join("") + "</div></section>";
   // Compose the featured projects table.
   const projectsTable =
     '<section class="about-card"><h2>🚀 Featured projects</h2>' +
@@ -1325,17 +1569,23 @@ function RenderAboutView() {
     '<div class="table-scroll-wrap"><table class="featured-table"><thead><tr><th scope="col">Project</th><th scope="col">What it does</th></tr></thead><tbody>' +
     FeaturedProjects.map((project) => "<tr><td><a href=\"" + project.Url + '" target="_blank" rel="noopener noreferrer">' + EscapeHtml(project.Name) + "</a></td><td>" + EscapeHtml(project.Pitch) + "</td></tr>").join("") +
     "</tbody></table></div></section>";
-  // Compose the support card.
+  // Compose the support card with the scannable QR thumb.
   const supportCard =
     '<section class="about-card"><h2>☕ Support this project</h2>' +
-    "<p>This catalog is maintained as free, open research metadata. If it saved you time, you can support the author's work through Buy Me A Coffee — every coffee funds more curated datasets and tools.</p>" +
-    '<div class="page-actions"><a class="btn btn-primary" href="' + SiteMeta.FundingUrl + '" target="_blank" rel="noopener noreferrer">☕ Buy a coffee</a><button type="button" class="btn" id="CopyFundingLink" data-url="' + SiteMeta.FundingUrl + '">📋 Copy the support link</button></div></section>';
+    "<p>This catalog is maintained as free, open research metadata — it is free and stays free. If it saved you time, you can say thanks through Buy Me A Coffee; every coffee funds more curated datasets and tools.</p>" +
+    '<div class="support-card-row"><div class="page-actions"><a class="btn btn-primary" href="' + SiteMeta.FundingUrl + '" target="_blank" rel="noopener noreferrer">☕ Buy a coffee</a><button type="button" class="btn" id="CopyFundingLink" data-url="' + SiteMeta.FundingUrl + '">📋 Copy the support link</button></div>' +
+    '<button type="button" class="support-qr-thumb" id="AboutQrThumb" aria-label="Open the enlarged support QR — scan it with a phone camera" title="Click to enlarge — scan with a phone camera"><img src="Assets/support/qr-code.png" alt="A QR code that opens the Buy Me A Coffee support page — click to enlarge" width="84" height="84" loading="lazy"></button></div></section>';
   // Mount the about content.
-  content.innerHTML = authorCard + projectsTable + supportCard;
+  content.innerHTML = authorCard + contactCard + projectsTable + supportCard;
   // Wire the copy affordance.
   const copyButton = document.getElementById("CopyFundingLink");
   if (copyButton) {
     copyButton.addEventListener("click", (event) => CopyToClipboard(event.currentTarget.getAttribute("data-url"), "Support link copied."));
+  }
+  // Wire the QR thumb to the enlarged viewer.
+  const qrThumb = document.getElementById("AboutQrThumb");
+  if (qrThumb) {
+    qrThumb.addEventListener("click", () => OpenSupportQr());
   }
 }
 
@@ -1363,6 +1613,17 @@ function RenderTableSkeleton() {
   }
 }
 
+// Render the card grid skeleton for the loading state.
+function RenderCardsSkeleton() {
+  // Resolve the grid container.
+  const grid = document.getElementById("CardGrid");
+  if (!grid) {
+    return;
+  }
+  // Mount the placeholder cards that match the loaded card grid's shape.
+  grid.innerHTML = Array.from({ "length": 15 }, () => '<div class="skeleton skeleton-card" role="status" aria-label="Loading datasets"></div>').join("");
+}
+
 // Render the stats skeleton while the data loads.
 function RenderStatsSkeleton() {
   // Mount the stat placeholders with the same shape as the real strip.
@@ -1379,9 +1640,15 @@ function RenderStatsSkeleton() {
 
 // Load the dataset catalog with its skeleton and the 300 ms minimum hold.
 function LoadCatalogData() {
-  // Render the loading skeletons immediately.
+  // Render the loading skeletons immediately, matching the layout the catalog opens with.
   RenderStatsSkeleton();
-  RenderTableSkeleton();
+  if (AppState.Layout === "table") {
+    RenderTableSkeleton();
+  } else if (AppState.Layout === "compact" || AppState.Layout === "az") {
+    RenderCompactSkeleton();
+  } else {
+    RenderCardsSkeleton();
+  }
   // Record the load start for the minimum-hold rule.
   const startedAt = performance.now();
   // The embedded script-tag payload is the primary source: it works on file:// origins where browsers block fetch.
@@ -1504,6 +1771,14 @@ function WireHeader() {
   // The theme quick menu and the back-to-top affordance come from Shared.js.
   WireThemeMenu();
   WireBackToTop();
+  // The brand block: on the catalog page the "./" link would only reload the
+  // same document, so it smoothly scrolls the catalog back to the top instead.
+  document.querySelectorAll("a.brand").forEach((brand) => {
+    brand.addEventListener("click", (event) => {
+      event.preventDefault();
+      window.scrollTo({ "top": 0, "behavior": "smooth" });
+    });
+  });
   // The mobile navigation.
   document.getElementById("MobileNavToggle").addEventListener("click", () => ToggleMobileNav());
   document.getElementById("MobileNavClose").addEventListener("click", () => ToggleMobileNav(false));
@@ -1578,6 +1853,23 @@ function WireCatalog() {
       RefreshResults();
     });
   });
+  // The more-views popover carries the additional layouts.
+  const viewMenuButton = document.getElementById("ViewMenuButton");
+  if (viewMenuButton) {
+    viewMenuButton.addEventListener("click", () => ToggleViewMenu());
+  }
+  const viewMenu = document.getElementById("ViewMenu");
+  if (viewMenu) {
+    viewMenu.addEventListener("click", (event) => {
+      const option = event.target.closest("[data-layout-option]");
+      if (!option) {
+        return;
+      }
+      CloseViewMenu();
+      AppState.Layout = option.getAttribute("data-layout-option");
+      RefreshResults();
+    });
+  }
   // The sort select.
   document.getElementById("SortSelect").addEventListener("change", (event) => {
     AppState.Sort = event.target.value;
@@ -1667,7 +1959,7 @@ function WireCatalog() {
   });
   // The dataset link clicks open the detail modal.
   document.getElementById("ResultsRegion").addEventListener("click", (event) => {
-    const link = event.target.closest("a.dataset-link, .card-title a[data-slug]");
+    const link = event.target.closest("a.dataset-link, .card-title a[data-slug], a.compact-row[data-slug]");
     if (link) {
       event.preventDefault();
       OpenDetailModal(link.getAttribute("data-slug"));
@@ -1688,6 +1980,27 @@ function WireCatalog() {
       }
     }
   });
+  // The support QR viewer's affordances.
+  const supportQrButton = document.getElementById("SupportQrButton");
+  if (supportQrButton) {
+    supportQrButton.addEventListener("click", () => OpenSupportQr());
+  }
+  const supportQrClose = document.getElementById("SupportQrClose");
+  if (supportQrClose) {
+    supportQrClose.addEventListener("click", CloseSupportQr);
+  }
+  const supportQrBackdrop = document.getElementById("SupportQrBackdrop");
+  if (supportQrBackdrop) {
+    supportQrBackdrop.addEventListener("click", (event) => {
+      if (event.target === supportQrBackdrop) {
+        CloseSupportQr();
+      }
+    });
+  }
+  const supportQrCopy = document.getElementById("SupportQrCopy");
+  if (supportQrCopy) {
+    supportQrCopy.addEventListener("click", (event) => CopyToClipboard(event.currentTarget.getAttribute("data-url"), "Support link copied."));
+  }
   // The detail modal close affordances.
   document.getElementById("DetailClose").addEventListener("click", CloseDetailModal);
   document.getElementById("DetailBackdrop").addEventListener("click", (event) => {
@@ -1704,6 +2017,73 @@ function WireCatalog() {
       location.reload();
     }
   });
+}
+
+// The additional layouts the more-views popover carries.
+const MoreLayouts = [
+  { "Value": "mini", "Label": "🖼️ Mini cards" },
+  { "Value": "compact", "Label": "🧾 Compact list" },
+  { "Value": "organ", "Label": "🫀 Grouped by organ" },
+  { "Value": "task", "Label": "🎯 Grouped by task" },
+  { "Value": "host", "Label": "🏢 Grouped by host" },
+  { "Value": "az", "Label": "🔤 A–Z index" }
+];
+
+// Sync the more-views trigger with the active layout.
+function SyncViewMenuButton() {
+  // Resolve the trigger.
+  const trigger = document.getElementById("ViewMenuButton");
+  if (!trigger) {
+    return;
+  }
+  // The active additional layout names the trigger; otherwise it names itself.
+  const active = MoreLayouts.find((layout) => layout.Value === AppState.Layout);
+  trigger.textContent = (active ? active.Label : "➕ More views") + " ▾";
+  trigger.classList.toggle("is-active", Boolean(active));
+}
+
+// Toggle the more-views popover.
+function ToggleViewMenu() {
+  // Resolve the menu.
+  const menu = document.getElementById("ViewMenu");
+  if (!menu) {
+    return;
+  }
+  // Populate the layout options once when opening.
+  if (menu.hidden) {
+    menu.innerHTML = "<div class=\"palette-group-title\">More layouts</div>" + MoreLayouts.map((layout) =>
+      "<button type=\"button\" class=\"btn menu-option\" data-layout-option=\"" + layout.Value + "\" title=\"Switch to " + layout.Label.replace(/^[^ ]+ /, "") + "\">" +
+      (AppState.Layout === layout.Value ? "✅ " : "") + layout.Label +
+      "</button>"
+    ).join("");
+    menu.hidden = false;
+    const firstOption = menu.querySelector("button");
+    if (firstOption) {
+      firstOption.focus();
+    }
+  } else {
+    CloseViewMenu();
+  }
+  // Sync the trigger's expanded state.
+  const trigger = document.getElementById("ViewMenuButton");
+  if (trigger) {
+    trigger.setAttribute("aria-expanded", String(!menu.hidden));
+  }
+}
+
+// Close the more-views popover.
+function CloseViewMenu() {
+  // Hide the menu.
+  const menu = document.getElementById("ViewMenu");
+  if (menu && !menu.hidden) {
+    menu.hidden = true;
+    menu.innerHTML = "";
+  }
+  // Restore the trigger's collapsed state.
+  const trigger = document.getElementById("ViewMenuButton");
+  if (trigger) {
+    trigger.setAttribute("aria-expanded", "false");
+  }
 }
 
 // Toggle the column visibility popover.
@@ -1842,6 +2222,11 @@ function WireGlobalKeys() {
     if (exportMenu && !exportMenu.hidden && !event.target.closest("#ExportMenu") && !event.target.closest("#ExportButton")) {
       CloseExportMenu();
     }
+    // Close the more-views menu when the click lands outside it.
+    const viewMenu = document.getElementById("ViewMenu");
+    if (viewMenu && !viewMenu.hidden && !event.target.closest("#ViewMenu") && !event.target.closest("#ViewMenuButton")) {
+      CloseViewMenu();
+    }
   });
 }
 
@@ -1861,6 +2246,14 @@ function InitializeApp() {
   document.getElementById("SearchInput").value = AppState.Query;
   document.getElementById("SortSelect").value = AppState.Sort;
   document.getElementById("PageSizeSelect").value = String(AppState.PageSize);
+  // Apply the layout choice up front so the matching skeleton shows before the data arrives.
+  document.getElementById("TableContainer").hidden = AppState.Layout !== "table";
+  document.getElementById("CardGrid").hidden = !(AppState.Layout === "cards" || AppState.Layout === "mini");
+  document.getElementById("CardGrid").classList.toggle("is-mini", AppState.Layout === "mini");
+  const compactContainer = document.getElementById("CompactList");
+  if (compactContainer) {
+    compactContainer.hidden = AppState.Layout !== "compact";
+  }
   // Wire every surface (the theme menu and back-to-top come from Shared.js).
   WireHeader();
   WireCatalog();

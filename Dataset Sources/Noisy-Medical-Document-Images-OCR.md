@@ -7,7 +7,7 @@
 |-------------------------|-----------------------------------------------------------------------------|
 | **📛 Title**            | Noisy Medical Document Images (OCR)                                         |
 | **🔗 Source**           | https://www.kaggle.com/datasets/devp1866/noisy-medical-document-images-ocr  |
-| **📋 Target Organ**     | N/A (Clinical Documents)                                                    |
+| **📄 Target Organ**     | N/A (Clinical Documents)                                                    |
 | **📅 Last Accessed**    | November 10, 2026                                                           |
 | **🎯 Supported Tasks**  | 🏷️ Classification, 🔍 OCR, Named Entity Recognition (NER), Table Extraction |
 | **📐 Image Size**       | High-resolution JPG (variable)                                              |

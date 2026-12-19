@@ -8,7 +8,7 @@ Classification and Adenoma Dysplasia Grading. IEEE ICIP.
 |-------------------------|------------------------------------------------------------------------|
 | **📛 Title**            | UNITOPATHO: Colorectal Polyps Classification and Adenoma Dysplasia     |
 | **🔗 Source**           | https://ieee-dataport.org/open-access/unitopatho                       |
-| **🫁 Target Organ**     | Colorectal / Colon                                                     |
+| **🩺 Target Organ**     | Colorectal / Colon                                                     |
 | **📅 Last Accessed**    | August 27, 2026                                                        |
 | **🎯 Supported Tasks**  | 🏷️ Multi-class Classification, 📊 Dysplasia Grading                   |
 | **📐 Image Size**       | Variable (Patches extracted at 800 and 7000 µm/px resolutions)         |

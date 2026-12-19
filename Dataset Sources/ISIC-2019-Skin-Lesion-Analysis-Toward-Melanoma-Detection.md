@@ -8,7 +8,7 @@ Hernández-Pérez, C., et al. (2024)...
 |-------------------------|-------------------------------------------------------------------------|
 | **📛 Title**            | ISIC 2019: Skin Lesion Analysis Toward Melanoma Detection |
 | **🔗 Source**           | https://challenge.isic-archive.com/data/#2019                           |
-| **🖼️ Target Organ**    | Skin |
+| **🩹 Target Organ**    | Skin |
 | **📅 Last Accessed**    | June 30, 2026 |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification |
 | **📐 Image Size**       | Variable (dermoscopic and clinical images)                              |

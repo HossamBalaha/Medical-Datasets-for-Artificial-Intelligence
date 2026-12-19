@@ -10,7 +10,7 @@
 |-------------------------|------------------------------------------------------------------------------------|
 | **📛 Title**            | Strong histopathological relevance patches for MSI vs. MSS classification          |
 | **🔗 Source**           | https://doi.org/10.5281/zenodo.3692380                                             |
-| **🦴 Target Organ**     | Colorectal / Gastrointestinal                                                      |
+| **🩺 Target Organ**     | Colorectal / Gastrointestinal                                                      |
 | **📅 Last Accessed**    | May 08, 2026                                                                       |
 | **🎯 Supported Tasks**  | 🏷️ Binary Classification (Microsatellite Instability Detection)                   |
 | **📐 Image Size**       | Variable (histopathological patches; standardization recommended)                  |

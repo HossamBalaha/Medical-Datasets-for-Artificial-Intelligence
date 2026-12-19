@@ -7,7 +7,7 @@
 |-------------------------|--------------------------------------------------------------------|
 | **📛 Title**            | Chest CT Segmentation                                              |
 | **🔗 Source**           | https://www.kaggle.com/datasets/polomarco/chest-ct-segmentation    |
-| **🫁🫀 Target Organ**   | Lungs / Heart / Trachea                                            |
+| **🫁 Target Organ**   | Lungs / Heart / Trachea                                            |
 | **📅 Last Accessed**    | September 11, 2026                                                 |
 | **🎯 Supported Tasks**  | 🎭 Semantic Segmentation                                           |
 | **📐 Image Size**       | Variable (slice width/height individual to each tensor ID)         |

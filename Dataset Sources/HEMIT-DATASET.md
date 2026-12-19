@@ -8,7 +8,7 @@ Pix2pix Generator. arXiv.
 |-------------------------|----------------------------------------------------------------|
 | **📛 Title**            | HEMIT: H&E to Multiplex-immunohistochemistry Image Translation |
 | **🔗 Source**           | https://data.mendeley.com/datasets/3gx53zm49d/1                |
-| **🫁 Target Organ**     | Colorectal / Colon                                             |
+| **🩺 Target Organ**     | Colorectal / Colon                                             |
 | **📅 Last Accessed**    | August 27, 2026                                                |
 | **🎯 Supported Tasks**  | 🔄 Image-to-Image Translation (Stain Translation)              |
 | **📐 Image Size**       | 1024 × 1024 pixels                                             |

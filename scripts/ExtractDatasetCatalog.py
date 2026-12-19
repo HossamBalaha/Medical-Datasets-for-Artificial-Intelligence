@@ -31,6 +31,7 @@ METADATA_KEYS = {
   "Data Format": "DataFormat",
   "Demographics": "Demographics",
   "Train/Test Split": "TrainTestSplit",
+  "Availability": "AvailabilityNote",
 }
 # The composition-table rows parsed from each Markdown source, keyed by the label text after the emoji.
 COMPOSITION_KEYS = {

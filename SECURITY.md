@@ -1,11 +1,14 @@
 # Security Policy
 
-## Supported Versions
+## Supported Builds
 
-| Version | Supported |
+The project publishes one continuously maintained catalog — there are no version
+lines to support or retire.
+
+| Build | Supported |
 | --- | --- |
-| 0.2.x | ✅ Yes — the current release line. |
-| < 0.2.0 | ❌ The 0.1.0 site; update to the current release. |
+| The current `main` branch and its Pages deployment | ✅ Yes — the only build that receives fixes. |
+| Any previously downloaded copy | ⚠️ No — pull the latest copy; the site's footer license line and `CITATION.cff`'s `date-released` identify the current catalog. |
 
 ## Reporting a Vulnerability
 

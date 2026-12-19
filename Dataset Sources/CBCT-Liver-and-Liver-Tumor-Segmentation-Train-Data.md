@@ -8,7 +8,7 @@ Segmentation And Style Transfer. *Eurographics Workshop on Visual Computing for 
 |-------------------------|---------------------------------------------------------------------------------------------------------|
 | **📛 Title**            | CBCT Liver and Liver Tumor Segmentation Train Data (CBCTLiTS)                                           |
 | **🔗 Source**           | https://www.kaggle.com/datasets/maximiliantschuchnig/cbct-liver-and-liver-tumor-segmentation-train-data |
-| **🫀 Target Organ**     | Liver                                                                                                   |
+| **🩺 Target Organ**     | Liver                                                                                                   |
 | **📅 Last Accessed**    | November 10, 2026                                                                                       |
 | **🎯 Supported Tasks**  | 🎭 3D Semantic Segmentation, 🔄 Style Transfer                                                          |
 | **📐 Image Size**       | Variable 3D volumes (multiple resolution levels)                                                        |

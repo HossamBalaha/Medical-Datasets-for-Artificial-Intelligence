@@ -7,7 +7,7 @@
 |-------------------------|-------------------------------------------------------------------|
 | **📛 Title**            | HER2-SISH40x: Expert-Annotated Breast Cancer Data                 |
 | **🔗 Source**           | https://www.kaggle.com/datasets/zakaurrehmanmmu/her2-sish-dataset |
-| **🫀 Target Organ**     | Breast                                                            |
+| **🎀 Target Organ**     | Breast                                                            |
 | **📅 Last Accessed**    | October 03, 2026                                                  |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                     |
 | **📐 Image Size**       | Variable (high-resolution patches)                                |

@@ -13,7 +13,7 @@ The settings dialog (the ⚙️ header button, or the palette's **Open settings*
 
 | The setting | The control | The options | The default |
 | --- | --- | --- | --- |
-| 🎨 Interface theme | The theme swatch grid (12 swatches) | Clinical Light, Clinical Dark, Clinic Paper, Night Ward, Scrub Green, Radiology Dark, ICU Frost, Anesthesia, Telemetry Neon, Vitals Amber, Chart Paper, Ink Contrast | Clinical Light |
+| 🎨 Interface theme | The theme swatch grid (18 swatches) | Clinical Light, Clinical Dark, Clinic Paper, Night Ward, Scrub Green, Radiology Dark, ICU Frost, Anesthesia, Telemetry Neon, Vitals Amber, Chart Paper, Ink Contrast, Hospital White, Clinic Mint, Breast Care Pink, Pediatric Ward, Oncology Ward, Emergency Bay | Clinical Light |
 | 🖥️ Follow system | A button beside the swatches | Follow the OS color scheme | Off (Clinical Light) |
 | 🔠 Text size | A select | 90%, 100%, 110%, 125%, 130% | 100% |
 | 📏 Layout density | A select | Comfortable, Compact | Comfortable |
@@ -38,11 +38,19 @@ The twelve switches of the accessibility suite — they stack freely, apply befo
 | 🔢 Aligned numbers | A switch | Off |
 | 🔊 Screen reader descriptions | A switch | Off |
 
+## 🗂️ The Table and Data Tab```{mermaid}
+flowchart LR
+  Open["⚙️ Open Settings"] --> Change["🖱️ Change any control<br/>(a draft — nothing saved yet)"]
+  Change --> Apply["✅ Apply — the draft persists<br/>to this browser's localStorage"]
+  Change --> Discard["❌ Close — the draft is dropped"]
+  Apply --> Carry["📤 Export / Import / Reset<br/>from the About tab"]
+```
+
 ## 🗂️ The Table and Data Tab
 
 | The setting | The control | The options | The default |
 | --- | --- | --- | --- |
-| 🖼️ Default view | A select | Table, Cards | Table |
+| 🖼️ Default view | A select | Cards, Mini cards, Compact list, Grouped by organ, Grouped by task, Grouped by host, A–Z index, Table | Cards |
 | 📄 Rows per page | A select | 15, 25, 50, 100, All | 15 |
 | ↕️ Default sort | A select | Name A→Z, Name Z→A, Last accessed newest/oldest first, Anatomy A→Z, Modality A→Z | Name A→Z |
 | 📌 Sticky table header | A switch | On / Off | On |
@@ -72,7 +80,7 @@ The static keyboard reference — the same table the `?` shortcut opens.
 
 ## ℹ️ The About Tab
 
-The project card (the version, the live dataset and host counts, the license, the documentation link) and the settings-storage controls: **Export** downloads the preferences as JSON, **Import** loads a previously exported file (merging only known keys), and **Reset** restores every default. The "Stored locally" indicator states the storage model: the preferences persist in this browser's `localStorage` only — nothing is sent anywhere.
+The project card (the live dataset and host counts, the license, the documentation link) and the settings-storage controls: **Export** downloads the preferences as JSON, **Import** loads a previously exported file (merging only known keys), and **Reset** restores every default. The "Stored locally" indicator states the storage model: the preferences persist in this browser's `localStorage` only — nothing is sent anywhere.
 
 ## 🗃️ What Lives Where
 

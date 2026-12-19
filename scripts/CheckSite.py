@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The site validation gate for the static catalog.
 
-Encodes the Pages-kit lessons: fail the deploy loudly instead of shipping a broken page. The gate verifies the entrypoint exists, every referenced local asset resolves, every catalog record has its generated page and every page its record, the sitemap covers every page, no mixed-content http references ride along, the service worker carries its versioned cache name, and the webmanifest's icons all exist.
+Encodes the Pages-kit lessons: fail the deploy loudly instead of shipping a broken page. The gate verifies the entrypoint exists, every referenced local asset resolves, every catalog record has its generated page and every page its record, the sitemap covers every page, no mixed-content http references ride along, the service worker carries its cache-name line in the expected shape, and the webmanifest's icons all exist.
 
 Usage:
 
@@ -144,12 +144,13 @@ def main():
   failures.extend(mixedContent)
   print("[check] https-only references: %s" % ("FAIL (%d)" % (len(mixedContent)) if (mixedContent) else "ok"))
 
-  # CHECK 7 — the service worker carries its versioned cache name.
+  # CHECK 7 — the service worker carries its cache-name line in the expected shape
+  # (the versionless base the Pages deploy stamps with the commit sha).
   swPath = siteRoot / "sw.js"
   if (swPath.is_file()):
     swText = swPath.read_text(encoding="utf-8")
-    if (not re.search(r'const CACHE_NAME = "medical-datasets-v[0-9]+\.[0-9]+\.[0-9]+', swText)):
-      failures.append("sw.js carries no versioned cache name")
+    if (not re.search(r'^const CACHE_NAME = "medical-datasets";$', swText, re.MULTILINE)):
+      failures.append("sw.js carries no cache-name line in the expected shape")
     print("[check] service worker cache name: %s" % ("FAIL" if (any("sw.js" in failure for failure in failures)) else "ok"))
 
   # CHECK 8 — the webmanifest's icons all exist.

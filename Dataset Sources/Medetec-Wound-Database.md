@@ -7,7 +7,7 @@
 |-------------------------|--------------------------------------------------------------|
 | **📛 Title**            | Medetec Wound Database                                       |
 | **🔗 Source**           | https://www.medetec.co.uk/files/medetec-image-databases.html |
-| **🖼️ Target Organ**    | Skin                                                         |
+| **🩹 Target Organ**    | Skin                                                         |
 | **📅 Last Accessed**    | August 14, 2026                                              |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                |
 | **📐 Image Size**       | Variable (originally 35mm transparencies, digitized)         |

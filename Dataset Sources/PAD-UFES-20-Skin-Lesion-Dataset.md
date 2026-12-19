@@ -8,7 +8,7 @@ images collected from smartphones. Mendeley Data.
 |-------------------------|-------------------------------------------------|
 | **📛 Title**            | PAD-UFES-20: Skin Lesion Dataset                |
 | **🔗 Source**           | https://data.mendeley.com/datasets/zr7vgbcyr2/1 |
-| **🖼️ Target Organ**    | Skin                                            |
+| **🩹 Target Organ**    | Skin                                            |
 | **📅 Last Accessed**    | June 30, 2026                                   |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                   |
 | **📐 Image Size**       | Variable (smartphone cameras)                   |

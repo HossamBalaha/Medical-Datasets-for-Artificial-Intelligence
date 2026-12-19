@@ -1,6 +1,6 @@
 ### 🤰 HistoPoC Histopathology Dataset
 
-**Study**: Mahmood, T., et al. (2026). Computer-Aided Diagnosis in Spontaneous Abortion: A Histopathology Dataset.
+**Study**: Mahmood, T., et al. (2024). Computer-Aided Diagnosis in Spontaneous Abortion: A Histopathology Dataset and Benchmark for Products of Conception. Diagnostics, 14(24), 2877.
 Kaggle.
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
@@ -8,13 +8,14 @@ Kaggle.
 |-------------------------|--------------------------------------------------------------------------|
 | **📛 Title**            | HistoPoC: Histopathology Dataset for Spontaneous Abortion                |
 | **🔗 Source**           | https://www.kaggle.com/datasets/tahirlee/histopoc-histopathology-dataset |
-| **🫁 Target Organ**     | Uterus / Reproductive (Products of Conception)                           |
+| **🤰 Target Organ**     | Uterus / Reproductive (Products of Conception)                           |
 | **📅 Last Accessed**    | August 27, 2026                                                          |
 | **🎯 Supported Tasks**  | 🏷️ Multi-class Classification (Tissue Phenotyping)                      |
 | **📐 Image Size**       | Variable (Captured at 10× magnification)                                 |
 | **📁 Data Format**      | JPEG (.jpg)                                                              |
 | **👥 Demographics**     | ❌ Not included                                                           |
 | **🔄 Train/Test Split** | ✅ Provided (Train and Test folders included)                             |
+| **⚠️ Availability**    | No longer available — the source link returns a 404 (verified December 18, 2026) |
 
 #### 📊 Dataset Composition
 
@@ -38,6 +39,7 @@ Kaggle.
 
 - ✅ Believed to be the first publicly available dataset focusing specifically on tissue phenotyping in products of conception (POC) after spontaneous abortion.
 - ✅ Lightweight and well-structured, making it highly accessible for academic research and intelligent diagnostic system prototyping.
+- ⚠️ The source page is no longer available (verified December 18, 2026); the entry is kept for reference, and researchers should refer to the original Diagnostics (MDPI) publication or a verified mirror for access.
 - 🔐 License: CC BY-SA 4.0.
 
 #### ⚠️ Usage Considerations
@@ -61,12 +63,15 @@ Kaggle.
 If you use this dataset, please cite the original authors:
 
 ```bibtex
-@dataset{mahmood2026histopoc,
-  author = {Mahmood, Tahir and others},
-  title = {HistoPoC Histopathology Dataset},
-  year = {2026},
-  publisher = {Kaggle},
-  url = {https://www.kaggle.com/datasets/tahirlee/histopoc-histopathology-dataset}
+@article{mahmood2024histopoc,
+  author = {Mahmood, Tahir and Ullah, Zeeshan and Latif, Atif and Sultan, Binish Arif and others},
+  title = {Computer-Aided Diagnosis in Spontaneous Abortion: A Histopathology Dataset and Benchmark for Products of Conception},
+  year = {2024},
+  journal = {Diagnostics},
+  volume = {14},
+  number = {24},
+  pages = {2877},
+  doi = {10.3390/diagnostics14242877}
 }
 ```
 

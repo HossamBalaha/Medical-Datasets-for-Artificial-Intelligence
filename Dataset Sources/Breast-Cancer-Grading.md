@@ -8,7 +8,7 @@ GitHub.
 |-------------------------|--------------------------------------------------------|
 | **📛 Title**            | Breast Cancer Grading (Nuclei-related Features)        |
 | **🔗 Source**           | https://github.com/YANRUI121/Breast-cancer-grading     |
-| **🫁 Target Organ**     | Breast                                                 |
+| **🎀 Target Organ**     | Breast                                                 |
 | **📅 Last Accessed**    | August 27, 2026                                        |
 | **🎯 Supported Tasks**  | 🏷️ Multi-class Classification (Grading)               |
 | **📐 Image Size**       | Variable (Acquired at 20X and 40X magnification)       |

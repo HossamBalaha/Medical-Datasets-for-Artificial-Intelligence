@@ -17,7 +17,7 @@ Every record in `Site/Assets/Data/datasets.json` carries the fields below. The c
 | `CatalogIcon` 😀 | string | The dataset's emoji icon. | The legacy catalog table |
 | `Study` 📚 | string | The study or paper line the dataset derives from. | The page's `**Study**` line |
 | `SourceUrl` 🔗 | string | The authoritative source URL. | The metadata table, falling back to the legacy link |
-| `SourceNote` 📝 | string | A descriptive provenance note for the 61 entries whose source is a collection rather than a single URL. | The metadata table |
+| `SourceNote` 📝 | string | A descriptive provenance note for the 68 entries whose source is a collection rather than a single URL. | The metadata table |
 | `SourceHost` 🌐 | string | The source's host name (for example `kaggle.com`), used by the host facet. | Derived from `SourceUrl` |
 | `Anatomy` 🫀 | object | `{Icon, Label, Title}` — the organ's icon, its short label, and its full form (the tooltip text). | The legacy table |
 | `Modality` 📡 | object | `{Icon, Label, Title}` — the modality's icon, short label, and full description. | The legacy table |
@@ -32,9 +32,10 @@ Every record in `Site/Assets/Data/datasets.json` carries the fields below. The c
 | `DataFormat` 🗃️ | string | The file formats the dataset ships. | The metadata table |
 | `Demographics` 👥 | string | The demographics note. | The metadata table |
 | `TrainTestSplit` ✂️ | string | The split provision note. | The metadata table |
+| `AvailabilityNote` ⚠️ | string | The source-status note for the entries whose source page no longer resolves (present on 1 record) — rendered as the "No longer available" badge in the table and the cards and as the notice banner in the modal and the dataset page. | The metadata table's **Availability** row |
 | `TargetOrgan` 🫁 | string | The raw organ text from the source page. | The metadata table |
 | `ImagingModality` 🩻 | string | The raw modality text from the source page. | The composition table |
-| `Bibtex` 📚 | string | The BibTeX citation block (present on 100 of 107 records). | The page's `bibtex` fence |
+| `Bibtex` 📚 | string | The BibTeX citation block (present on 100 of 243 records). | The page's `bibtex` fence |
 
 ## 🧮 The Derived Fields
 
@@ -42,7 +43,7 @@ The application computes these once per record at load — they never persist in
 
 | The field | The derivation |
 | --- | --- |
-| `SearchHaystack` 🔍 | The lowercase join of the name, title, anatomy, modality, tasks, class type, classes, host, and slug — the multi-term search scans it. |
+| `SearchHaystack` 🔍 | The lowercase join of the name, title, anatomy, modality, tasks, class type, classes, host, slug, and availability note — the multi-term search scans it. |
 | `AccessedDate` ⏱️ | `LastAccessed` parsed to a timestamp for the access-date sorts. |
 | `AnatomyLabel`, `ModalityLabel` 🏷️ | The flat forms the facet groups and sorts read. |
 
@@ -90,3 +91,18 @@ flowchart TD
 ```
 
 The reconciliation matches every Markdown source against the legacy catalog table by its normalized slug; two legacy links that drifted from their file names (the CBCT liver and the rare-neurological entries) are corrected through an explicit alias table, and the site gate verifies that every record has its page and every page its record.
+
+The chain from source to site, end to end:
+
+```{mermaid}
+flowchart LR
+  Sources["🗂️ 243 Markdown sources<br/>Dataset Sources/"] --> Extract["⚙️ ExtractDatasetCatalog.py"]
+  Legacy["📜 LegacyCatalogTable.json"] --> Extract
+  Extract --> Data["📦 datasets.json + CatalogData.js"]
+  Data --> Pages["📄 BuildDatasetPages.py<br/>→ 243 standalone pages"]
+  Data --> App["🖥️ The catalog application"]
+  Pages --> Gate["✅ CheckSite.py<br/>record ↔ page parity"]
+  App --> Gate
+  Gate --> Deploy["🚀 The published site"]
+```
+

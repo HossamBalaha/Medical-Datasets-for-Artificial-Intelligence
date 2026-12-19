@@ -22,13 +22,25 @@ Every surface of the catalog explained: the seven table columns, the five facet 
 
 Facets combine with **AND across groups** and **OR within a group** — Segmentation + MRI shows every dataset that is both; MRI + CT shows datasets of either modality.
 
+How a raw source phrase becomes the facet chip you click — the canonicalizer folds synonyms (for example, both "Semantic Segmentation" and "Segmentation" unify into `Segmentation`), and the raw text always stays on the record:
+
+```{mermaid}
+flowchart LR
+  Raw["📝 The raw source text<br/>'🎭 Semantic Segmentation'"] --> Clean["🧹 The canonicalizer"]
+  Clean --> Facet["🎯 The facet value<br/>Segmentation"]
+  Facet --> Chip["🎛️ The facet chip<br/>with its live count"]
+  Facet --> Card["🃏 The card's task line"]
+  Facet --> Column["📋 The table's Task Types column"]
+```
+
+
 | The group | The values | The live counts |
 | --- | --- | --- |
-| **Tasks** 🎯 | 19 types — Multiclass Classification (41), Segmentation (34), Classification (25), Binary Classification (18), Localization (6), Ordinal Classification (5), Multi-label (3), Detection (3), and 11 more | The chip count is the value's share of all 107 datasets |
-| **Modalities** 📡 | 22 values — Histopathology (26), X-ray (15), CT Scan (13), MRI (12), Endoscopy (8), Fundus (7), and 16 more | Same |
-| **Anatomy and Organs** 🫀 | 27 values — Lungs (20), Breast (14), Brain (13), Gastrointestinal (9), and 23 more | Same |
-| **Class Structure** 🏷️ | 6 values — Multiclass (55), Binary (38), Ordinal (8), Multi-label (3), Other (2), Time-Series (1) | Same |
-| **Source Hosts** 🔗 | 20 values — kaggle.com (60), data.mendeley.com (9), doi.org (8), zenodo.org (6), github.com (4), and 15 more | Same |
+| **Tasks** 🎯 | 19 types — Multiclass Classification (42), Segmentation (167), Classification (26), Binary Classification (19), Localization (6), Ordinal Classification (5), Multi-label (3), Detection (3), and 11 more | The chip count is the value's share of all 243 datasets |
+| **Modalities** 📡 | 26 values — CT Scan (51), MRI (43), Histopathology (37), X-ray (20), Endoscopy (16), Fundus (11), and 20 more | Same |
+| **Anatomy and Organs** 🫀 | 33 values — Lungs (43), Brain (30), Breast (19), Gastrointestinal (15), and 29 more | Same |
+| **Class Structure** 🏷️ | 6 values — Binary (122), Multiclass (106), Ordinal (9), Multi-label (3), Other (2), Time-Series (1) | Same |
+| **Source Hosts** 🔗 | 67 values — kaggle.com (76), doi.org (33), zenodo.org (27), github.com (14), data.mendeley.com (11), and 62 more | Same |
 
 ## 🔍 The Search
 
@@ -48,15 +60,23 @@ Sorting is also available by clicking a column header (and `Enter` on a focused 
 
 | Layout | What it shows | When it fits |
 | --- | --- | --- |
-| **Table** 📋 | The dense comparison view with every column and the pager (25/50/100/All rows per page). | Comparing datasets side by side. |
-| **Cards** 🃏 | A responsive grid — the icon, the name, the anatomy/modality/class chips, the task badges, the access date, and the source host. | Exploring on a phone or a narrow window. |
+| **Cards** 🃏 (the default) | A responsive grid — the icon, the name, the anatomy/modality/class chips, the task badges, the access date, the source host, and the "No longer available" badge when a source page is gone. | Exploring on a phone or a narrow window. |
+| **Mini cards** 🖼️ | The same cards, smaller and denser — the grid reflows to narrower columns so more datasets sit in one glance. | Scanning many datasets at once on a wide screen. |
+| **Grouped by organ** 🫀 | The page's cards grouped under their anatomy's heading (🫀 Cardiovascular, 🧠 Nervous System, …), each group with its dataset count. | Surveying a field organ by organ. |
+| **Grouped by task** 🎯 | The page's cards grouped under their primary task's heading (✂️ Segmentation, 🔍 Classification, …). | Comparing datasets built for the same kind of work. |
+| **Grouped by host** 🏢 | The page's cards grouped under their source host's heading (zenodo.org, github.com, kaggle.com, …), the largest hosts first. | Seeing where the data actually lives before downloading. |
+| **A–Z index** 🔤 | The compact rows grouped under first-letter headings (A, B, C, …) — the catalog as a book index. | Looking a dataset up by name. |
+| **Compact list** 🧾 | One dense row per dataset — the name, the anatomy and modality, the leading tasks, the source host, and the availability flag — all on a single line (wrapping gracefully on narrow screens). | Working through the catalog quickly, one dataset per line. |
+| **Table** 📋 | The dense comparison view with every column and the pager (15/25/50/100/All rows per page). | Comparing datasets side by side. |
+
+The **Cards** and **Table** quick buttons stay side by side in the toolbar; the **Mini cards**, **Compact list**, **Grouped by organ**, **Grouped by task**, **Grouped by host**, and **A–Z index** layouts live in the ➕ more-views menu beside them — the app's own themed popover, so it follows every clinic theme. Every layout is shareable through the URL (`view=cards`, `view=mini`, `view=compact`, `view=organ`, `view=task`, `view=host`, `view=az`, `view=table`), settable as the default in Settings → Table and Data, and served by the same result pager — the pagination bar rides under whichever layout is active. The **Visible columns** control belongs to the table view alone and hides everywhere else.
 
 ## ⬇️ The Exports
 
 | The export | The format | What it carries |
 | --- | --- | --- |
 | **Export CSV** 📊 | UTF-8 CSV with a BOM, quoted fields, CRLF rows | The filtered datasets: name, anatomy, modality, tasks, class structure, class type, access date, source URL, source host, and the details-page URL. |
-| **Export JSON** 🧾 | A JSON envelope with the release version and the export timestamp | The same records as structured objects. |
+| **Export JSON** 🧾 | A JSON envelope with the export timestamp | The same records as structured objects. |
 | **Export Markdown** 📝 | A GitHub-style table | The filtered shortlist, ready to paste into a README or an issue. |
 | **Copy share link** 🔗 | The address bar's URL | The full filter state — opening it restores the exact view. |
 
@@ -66,7 +86,7 @@ Sorting is also available by clicking a column header (and `Enter` on a focused 
 
 ## 🪟 The Detail Modal
 
-Clicking a dataset's name opens the modal: the study line, the full metadata table (anatomy, modality, tasks, class structure, totals, image size, data format, split, demographics, access date), and the BibTeX block with its copy actions. The footer links the standalone page and the authoritative source; the modal closes on `Esc`, on the backdrop click, and on the ✖ button — and returns the focus to the row that opened it.
+Clicking a dataset's name opens the modal: the study line, the availability banner when the record carries one, the full metadata table (anatomy, modality, tasks, class structure, totals, image size, data format, split, demographics, access date, availability), and the BibTeX block with its copy actions. The footer links the standalone page and the authoritative source; the modal closes on `Esc`, on the backdrop click, and on the ✖ button — and returns the focus to the row that opened it.
 
 ## 📄 The Dataset Pages
 

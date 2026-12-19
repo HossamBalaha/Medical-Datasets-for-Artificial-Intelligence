@@ -8,7 +8,7 @@ Digital Pathology Dataset for Breast Cancer Diagnosis [Data set]. Zenodo.
 |-------------------------|-------------------------------------------------------|
 | **📛 Title**            | Digital Pathology Dataset for Breast Cancer Diagnosis |
 | **🔗 Source**           | https://zenodo.org/records/14131968                   |
-| **🫀 Target Organ**     | Breast                                                |
+| **🎀 Target Organ**     | Breast                                                |
 | **📅 Last Accessed**    | July 03, 2026                                         |
 | **🎯 Supported Tasks**  | 🎭 Segmentation (Tissue Region)                       |
 | **📐 Image Size**       | Variable (Whole Slide Images)                         |

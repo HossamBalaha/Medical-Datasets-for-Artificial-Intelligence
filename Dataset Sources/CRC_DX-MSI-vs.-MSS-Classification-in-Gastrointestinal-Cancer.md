@@ -9,7 +9,7 @@ samples [Data set]. Zenodo.
 |-------------------------|---------------------------------------------------------------------------------------------|
 | **📛 Title**            | Histological images for MSI vs. MSS classification in gastrointestinal cancer, FFPE samples |
 | **🔗 Source**           | https://doi.org/10.5281/zenodo.2530835                                                      |
-| **🦴 Target Organ**     | Colorectal / Gastric (Gastrointestinal)                                                     |
+| **🩺 Target Organ**     | Colorectal / Gastric (Gastrointestinal)                                                     |
 | **📅 Last Accessed**    | May 08, 2026                                                                                |
 | **🎯 Supported Tasks**  | 🏷️ Binary Classification (Microsatellite Status Prediction)                                |
 | **📐 Image Size**       | 224 × 224 pixels @ 0.5 µm/pixel (fixed, color-normalized)                                   |

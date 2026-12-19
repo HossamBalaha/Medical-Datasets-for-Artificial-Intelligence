@@ -9,7 +9,7 @@ Greece [Data set]. Zenodo.
 |-------------------------|--------------------------------------------------------------|
 | **📛 Title**            | Breast Carcinoma Histological Images (Agios Pavlos Hospital) |
 | **🔗 Source**           | https://zenodo.org/records/834910                            |
-| **🫀 Target Organ**     | Breast                                                       |
+| **🎀 Target Organ**     | Breast                                                       |
 | **📅 Last Accessed**    | July 03, 2026                                                |
 | **🎯 Supported Tasks**  | 🏷️ Ordinal Classification (Tumor Grading)                   |
 | **📐 Image Size**       | 1280 × 960 pixels                                            |

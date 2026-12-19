@@ -5,7 +5,7 @@ The README shows shields.io badges (standard on GitHub); the documentation
 cannot depend on a third-party badge service — every value must be counted
 from the repository's own data so the docs build stays offline-safe and
 tracker-free. This script counts the catalog from datasets.json, reads the
-version from CITATION.cff, and writes one self-contained SVG per badge into
+catalog date from CITATION.cff, and writes one self-contained SVG per badge into
 docs/_static/badges/. CI regenerates the suite and fails on any drift, so
 the badges can never contradict the data.
 
@@ -96,10 +96,10 @@ def main():
     catalogPath = REPO_ROOT / "Site" / "Assets" / "Data" / "datasets.json"
     catalog = json.loads(catalogPath.read_text(encoding="utf-8"))
     records = catalog["Datasets"]
-    # The version comes from the repository's single version source.
+    # The catalog date comes from the citation file (the badge stays dated, never numbered).
     citationText = (REPO_ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    versionLine = [line for line in citationText.split("\n") if line.startswith("version:")][0]
-    version = versionLine.split(":", 1)[1].strip().strip('"')
+    dateLine = [line for line in citationText.split("\n") if line.startswith("date-released:")][0]
+    catalogDate = dateLine.split(":", 1)[1].strip().strip('"')
 
     # Count the facet values from the records themselves.
     modalities = sorted(set((record["Modality"]["Label"]) for (record) in (records)))
@@ -121,13 +121,13 @@ def main():
         makeBadge("source hosts", str(len(hosts)), "#6366f1", outputDir, "source-hosts.svg"),
         makeBadge("BibTeX citations", str(len(citations)), "#db2777", outputDir, "citations.svg"),
         makeBadge("dataset pages", str(len(records)), "#10b981", outputDir, "dataset-pages.svg"),
-        makeBadge("release", "v" + version, "#475569", outputDir, "release.svg"),
+        makeBadge("catalog updated", catalogDate, "#475569", outputDir, "updated.svg"),
         makeBadge("license", "CC BY-NC 4.0", "#d97706", outputDir, "license.svg"),
         makeBadge("docs", "Sphinx + Furo", "#0284c7", outputDir, "docs.svg"),
     ]
 
     print("Counted %d datasets, %d modalities, %d anatomies, %d tasks, %d hosts, %d citations." % (len(records), len(modalities), len(anatomies), len(tasks), len(hosts), len(citations)))
-    print("Release: v%s" % (version))
+    print("Catalog updated: %s" % (catalogDate))
     print("Badges written to %s:" % (outputDir))
     for (badge) in (badges):
         print("  - %s" % (badge))

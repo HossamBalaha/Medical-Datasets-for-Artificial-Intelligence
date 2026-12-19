@@ -5,7 +5,7 @@ Packages the project tree into a dated, reproducible ZIP with a SHA-256 checksum
 
 Two runs of the same tree build byte-identical archives: the ZipInfo timestamps are fixed, the manifest carries no wall-clock lines, and the file order is deterministic.
 
-The output name follows the archive naming contract: `[ProjectName]_[TaskName]_YYYY-MM-DD_HHMM.zip`.
+The output name is stable and version-free: `[ProjectName]_[TaskName].zip` — a release always publishes under the same address, so readers can link it without chasing a timestamp.
 
 Usage (from the repository root):
 
@@ -18,7 +18,6 @@ Requires: nothing beyond the standard library.
 import argparse
 import hashlib
 import sys
-import time
 import zipfile
 from pathlib import Path
 
@@ -28,7 +27,7 @@ EXCLUDED_DIRECTORY_NAMES = (".git", ".idea", ".vscode", "__pycache__", "node_mod
 # File-name patterns that must never ride along in a release archive.
 EXCLUDED_FILE_SUFFIXES = (".pyc", ".pyo", ".log", ".tmp", ".DS_Store", ".class")
 # Root-level files that are session-local rather than releasable content.
-EXCLUDED_FILE_NAMES = (".env", "VERIFICATION_REPORT.md")
+EXCLUDED_FILE_NAMES = (".env",)
 
 
 def BuildExclusionPredicate():
@@ -70,12 +69,6 @@ def CollectArchiveFiles(repoRoot):
     relativePaths.append(relativePath)
   # Return the complete, sorted pack list.
   return relativePaths
-
-
-def ComputeTimestampToken():
-  """Format the current local time as the YYYY-MM-DD_HHMM naming token."""
-  # Read the current local time once.
-  return time.strftime("%Y-%m-%d_%H%M")
 
 
 def WriteDeterministicArchive(archivePath, repoRoot, relativePaths):
@@ -129,8 +122,8 @@ def main():
   if (not relativePaths):
     print("[FAIL] the archive pack list is empty")
     return 1
-  # Compose the archive name from the naming contract.
-  archiveName = "%s_%s_%s.zip" % (args.projectName, args.taskName, ComputeTimestampToken())
+  # Compose the stable, version-free archive name.
+  archiveName = "%s_%s.zip" % (args.projectName, args.taskName)
   archivePath = outputDirectory / archiveName
   # Write the deterministic archive.
   WriteDeterministicArchive(archivePath, repoRoot, relativePaths)

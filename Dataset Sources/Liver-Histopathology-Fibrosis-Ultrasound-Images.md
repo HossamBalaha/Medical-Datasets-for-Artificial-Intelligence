@@ -7,7 +7,7 @@
 |-------------------------|------------------------------------------------------------------------------------------------|
 | **📛 Title**            | Liver Histopathology (Fibrosis) Ultrasound Images                                              |
 | **🔗 Source**           | https://www.kaggle.com/datasets/vibhingupta028/liver-histopathology-fibrosis-ultrasound-images |
-| **🫁 Target Organ**     | Liver                                                                                          |
+| **🩺 Target Organ**     | Liver                                                                                          |
 | **📅 Last Accessed**    | August 27, 2026                                                                                |
 | **🎯 Supported Tasks**  | 🏷️ Multi-class Classification (Fibrosis Staging)                                              |
 | **📐 Image Size**       | Variable (High-Resolution Ultrasound)                                                          |
@@ -69,7 +69,7 @@ If you use this dataset, please cite:
   year={2023},
   volume={11},
   pages={9920-9930},
-  doi={10.1109/ACCESS.2023.3240000}
+  doi={10.1109/ACCESS.2023.3240216}
 }
 ```
 

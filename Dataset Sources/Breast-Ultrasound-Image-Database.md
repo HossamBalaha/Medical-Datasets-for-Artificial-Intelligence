@@ -9,7 +9,7 @@ lesion ultrasound image database: Applicable in artificial intelligence studies.
 |-------------------------|--------------------------------------------------------|
 | **📛 Title**            | Breast Ultrasound Image Database                       |
 | **🔗 Source**           | https://qamebi.com/breast-ultrasound-images-database/  |
-| **🫀 Target Organ**     | Breast                                                 |
+| **🎀 Target Organ**     | Breast                                                 |
 | **📅 Last Accessed**    | September 10, 2026                                     |
 | **🎯 Supported Tasks**  | 🏷️ Binary Classification, 🎭 Semantic Segmentation    |
 | **📐 Image Size**       | Variable (ultrasound acquisitions)                     |

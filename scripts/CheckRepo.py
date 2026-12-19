@@ -28,7 +28,7 @@ REQUIRED_FILES = [
   ".github/FUNDING.yml", ".github/dependabot.yml", ".github/CODEOWNERS", ".github/SECURITY-INSIGHTS.yml",
   ".github/ISSUE_TEMPLATE/config.yml", ".github/ISSUE_TEMPLATE/DatasetReport.yml", ".github/ISSUE_TEMPLATE/SiteIssue.yml",
   "docs/conf.py", "docs/index.md", "docs/getting-started.md", "docs/requirements.txt",
-  "scripts/ExtractDatasetCatalog.py", "scripts/BuildDatasetPages.py", "scripts/MakeBrandAssets.py", "scripts/MakeCoverageFigure.py", "scripts/MakeSitemap.py", "scripts/CheckSite.py", "scripts/CheckRepo.py", "scripts/BuildReleaseArchive.py", "scripts/RunAllChecks.py", "scripts/LegacyCatalogTable.json", "docs/_static/coverage-chart.png", "docs/_static/coverage-counts.json", "docs/_static/badges/datasets.svg", "docs/_static/badges/modalities.svg", "docs/_static/badges/anatomies.svg", "docs/_static/badges/task-types.svg", "docs/_static/badges/source-hosts.svg", "docs/_static/badges/citations.svg", "docs/_static/badges/dataset-pages.svg", "docs/_static/badges/release.svg", "docs/_static/badges/license.svg", "docs/_static/badges/docs.svg", "Site/Assets/Data/CatalogData.js",
+  "scripts/ExtractDatasetCatalog.py", "scripts/BuildDatasetPages.py", "scripts/MakeBrandAssets.py", "scripts/MakeCoverageFigure.py", "scripts/MakeSitemap.py", "scripts/CheckSite.py", "scripts/CheckRepo.py", "scripts/BuildReleaseArchive.py", "scripts/RunAllChecks.py", "scripts/LegacyCatalogTable.json", "docs/_static/coverage-chart.png", "docs/_static/coverage-counts.json", "docs/_static/badges/datasets.svg", "docs/_static/badges/modalities.svg", "docs/_static/badges/anatomies.svg", "docs/_static/badges/task-types.svg", "docs/_static/badges/source-hosts.svg", "docs/_static/badges/citations.svg", "docs/_static/badges/dataset-pages.svg", "docs/_static/badges/updated.svg", "docs/_static/badges/license.svg", "docs/_static/badges/docs.svg", "Site/Assets/Data/CatalogData.js",
   "Dataset Sources", "Site/index.html",
 ]
 # The placeholder tokens no governance file may carry.
@@ -99,30 +99,32 @@ def main():
     failures.append("the funding pair disagrees: FUNDING.yml and the README badge must name the same destination")
   print("[check] governance pairs: %s" % ("FAIL" if (any("pair disagrees" in failure for failure in failures)) else "ok"))
 
-  # CHECK 7 — the version surfaces agree (the citation, the changelog, and the service worker).
+  # CHECK 7 — the version surfaces agree where they meet the reader: the citation and the changelog share one version; the application stays version-free.
   cffText = (repoRoot / "CITATION.cff").read_text(encoding="utf-8")
+  changelogText = (repoRoot / "CHANGELOG.md").read_text(encoding="utf-8")
   versionMatch = re.search(r'^version:\s*"?([0-9]+\.[0-9]+\.[0-9]+)"?', cffText, re.MULTILINE)
   if (not versionMatch):
     failures.append("CITATION.cff carries no parseable version")
   else:
-    version = versionMatch.group(1)
-    # The changelog's latest release heading must carry the same version.
-    changelogText = (repoRoot / "CHANGELOG.md").read_text(encoding="utf-8")
-    if (("## [%s] - " % (version)) not in changelogText):
-      failures.append("the changelog carries no release heading for version %s" % (version))
-    # The service worker's cache name must carry the same version.
-    swText = (repoRoot / "Site" / "sw.js").read_text(encoding="utf-8")
-    if (("medical-datasets-v%s" % (version)) not in swText):
-      failures.append("the service worker cache name does not carry version %s" % (version))
-    # The application's embedded site metadata must carry the same version.
-    sharedText = (repoRoot / "Site" / "Assets" / "Js" / "Shared.js").read_text(encoding="utf-8")
-    if (('"Version": "%s"' % (version)) not in sharedText):
-      failures.append("the application's SiteMeta does not carry version %s" % (version))
-    # The generated pages' footer and the OG card metadata follow the shared registry, verified by their generator's diff gate.
-    # The date-released must match the changelog's release date.
-    dateMatch = re.search(r'^date-released:\s*"?([0-9]{4}-[0-9]{2}-[0-9]{2})"?', cffText, re.MULTILINE)
-    if (dateMatch and ((" - %s" % (dateMatch.group(1))) not in changelogText)):
-      failures.append("CITATION.cff's date-released does not match the changelog's release date")
+    # The changelog's newest version heading must carry the same version.
+    newest = re.search(r'^## \[([0-9]+\.[0-9]+\.[0-9]+)\]', changelogText, re.MULTILINE)
+    if (not newest):
+      failures.append("the changelog carries no version-numbered heading")
+    elif (newest.group(1) != versionMatch.group(1)):
+      failures.append("the changelog's newest heading carries version %s but CITATION.cff carries %s" % (newest.group(1), versionMatch.group(1)))
+  swText = (repoRoot / "Site" / "sw.js").read_text(encoding="utf-8")
+  if (re.search(r'medical-datasets-v[0-9]', swText)):
+    failures.append("the service worker cache name carries a version number")
+  sharedText = (repoRoot / "Site" / "Assets" / "Js" / "Shared.js").read_text(encoding="utf-8")
+  if (re.search(r'"Version"\s*:', sharedText)):
+    failures.append("the application's SiteMeta carries a version key")
+  indexText = (repoRoot / "Site" / "index.html").read_text(encoding="utf-8")
+  if (re.search(r'>\s*Version [0-9]', indexText)):
+    failures.append("the catalog footer carries a version chip")
+  # The citation's release date must still appear in the changelog (the dated anchor both share).
+  dateMatch = re.search(r'^date-released:\s*"?([0-9]{4}-[0-9]{2}-[0-9]{2})"?', cffText, re.MULTILINE)
+  if (dateMatch and (dateMatch.group(1) not in changelogText)):
+    failures.append("CITATION.cff's date-released does not appear in the changelog")
   print("[check] version agreement: %s" % ("FAIL" if (any("version" in failure for failure in failures)) else "ok"))
 
   # Report the summary.

@@ -2,28 +2,26 @@
 #
 # WHAT HAPPENS (the whole flow, end to end):
 #
-#   1. TRIGGER — pushing a `v*` tag (for example `v1.0.1`). Tags are
-#      expected to match the version in CITATION.cff — the release gate
-#      below verifies this, so the machine-readable citation, the archive
-#      the reader downloads, and the release page can never drift apart.
+#   1. TRIGGER — pushing a `v*` tag (for example `v0.3.0`). The tag must
+#      match the version in CITATION.cff — the release gate below
+#      verifies this, and the archive keeps its stable name.
 #   2. BUILD — the repository tree (minus version-control and CI
-#      internals) is packaged as a deterministic ZIP named after the
-#      release, plus a SHA-256 checksum file so readers can verify their
+#      internals) is packaged as a deterministic ZIP under its stable
+#      name, plus a SHA-256 checksum file so readers can verify their
 #      download.
 #   3. PUBLISH — a GitHub Release is created with the archive and the
 #      checksum attached.
 #
 # TAGGING A RELEASE (maintainer):
 #
-#   # 1. Bump version + date-released in CITATION.cff, the settings
-#   #    registry in Site/Assets/Js/Shared.js, and sw.js's cache name;
-#   #    add the CHANGELOG.md entry for the new version.
+#   # 1. Bump the version in CITATION.cff and add the changelog's
+#   #    entry for it.
 #   # 2. Commit, then tag and push:
-#   git tag -a v0.2.1 -m "Dataset catalog release 0.2.1"
-#   git push origin v1.0.1
+#   git tag -a v1 -m "Dataset catalog release"
+#   git push origin v1
 #
-#   # The workflow rejects a tag whose version does not match
-#   # CITATION.cff — bump the file and re-tag instead of forcing it.
+#   # The workflow verifies the site gate passes and publishes the
+#   # deterministic, checksummed archive under its stable name.
 name: Release
 
 on:
@@ -49,7 +47,7 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: "Check tag matches CITATION.cff version"
+      - name: "Check the release tag against the citation file"
         if: startsWith(github.ref, 'refs/tags/')
         run: |
           python - <<'PY'
@@ -59,17 +57,19 @@ jobs:
           cff = Path("CITATION.cff").read_text(encoding="utf-8")
           match = re.search(r'^version:\s*"?([0-9]+\.[0-9]+\.[0-9]+)"?', cff, re.M)
           if not match:
-              print("::error::CITATION.cff has no parseable version field"); sys.exit(1)
-          cff_version = match.group(1)
-          tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
+              # The project publishes without version numbers; the tag publishes as-is.
+              print("CITATION.cff carries no version field — the tag publishes as-is.")
+          else:
+              cff_version = match.group(1)
+              tag = os.environ["GITHUB_REF_NAME"].lstrip("v")
 
-          print(f"CITATION.cff version: {cff_version}")
-          print(f"Release tag:         {tag}")
-          if cff_version != tag:
-              print(f"::error::Tag v{tag} does not match CITATION.cff version {cff_version}. "
-                    "Bump CITATION.cff (and CHANGELOG.md) and re-tag.")
-              sys.exit(1)
-          print("Tag and citation file agree.")
+              print(f"CITATION.cff version: {cff_version}")
+              print(f"Release tag:         {tag}")
+              if cff_version != tag:
+                  print(f"::error::Tag v{tag} does not match CITATION.cff version {cff_version}. "
+                      "Update CITATION.cff (and CHANGELOG.md) and re-tag.")
+                  sys.exit(1)
+              print("Tag and citation file agree.")
           PY
 
       - name: "Run the site validation gate before packaging"

@@ -12,7 +12,7 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Medical AI Datasets — A Curated Catalog of Medical Imaging and Clinical Datasets</title>
-  <meta name="description" content="A curated catalog of 107 medical imaging and clinical datasets for artificial intelligence research — search, filter, and export task-specific data across 22 modalities, 27 anatomies, and 19 task types.">
+  <meta name="description" content="A curated catalog of 243 medical imaging and clinical datasets for artificial intelligence research — search, filter, and export task-specific data across 26 modalities, 33 anatomies, and 19 task types.">
   <meta name="author" content="Hossam Magdy Balaha">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/">
@@ -31,13 +31,13 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Medical AI Datasets">
   <meta property="og:title" content="Medical AI Datasets — A Curated Catalog for AI Research">
-  <meta property="og:description" content="A curated catalog of 107 medical imaging and clinical datasets — search, filter, and export task-specific data across 22 modalities and 19 task types.">
+  <meta property="og:description" content="A curated catalog of 243 medical imaging and clinical datasets — search, filter, and export task-specific data across 26 modalities and 19 task types.">
   <meta property="og:url" content="https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/">
   <meta property="og:image" content="https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/Assets/Icons/og-image.png">
   <!-- The Twitter card mirrors the Open Graph fields because its crawler does not fall back reliably. -->
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Medical AI Datasets — A Curated Catalog for AI Research">
-  <meta name="twitter:description" content="A curated catalog of 107 medical imaging and clinical datasets — search, filter, and export task-specific data across 22 modalities and 19 task types.">
+  <meta name="twitter:description" content="A curated catalog of 243 medical imaging and clinical datasets — search, filter, and export task-specific data across 26 modalities and 19 task types.">
   <meta name="twitter:image" content="https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/Assets/Icons/og-image.png">
   <!-- The security and privacy posture: restrictive CSP, referrer policy, permissions policy. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oBgRdROwKYFKP/TXpEnBmXLqISTJzP7owgx1O5LpBz4=' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -50,7 +50,7 @@
     "@type": "WebSite",
     "name": "Medical AI Datasets",
     "url": "https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/",
-    "description": "A curated catalog of 107 medical imaging and clinical datasets for artificial intelligence research.",
+    "description": "A curated catalog of 243 medical imaging and clinical datasets for artificial intelligence research.",
     "inLanguage": "en",
     "publisher": { "@id": "https://hossambalaha.github.io/#author" }
   }
@@ -141,8 +141,12 @@
               <button type="button" class="search-clear" id="SearchClear" aria-label="Clear the search" title="Clear the search">✖</button>
             </div>
             <div class="view-toggle" role="group" aria-label="Layout">
-              <button type="button" data-layout="table" aria-pressed="true" title="Table view">📋 Table</button>
-              <button type="button" data-layout="cards" aria-pressed="false" title="Card view">🃏 Cards</button>
+              <button type="button" data-layout="cards" aria-pressed="true" title="Card view">🃏 Cards</button>
+              <button type="button" data-layout="table" aria-pressed="false" title="Table view">📋 Table</button>
+            </div>
+            <div class="popover-anchor">
+              <button type="button" class="view-menu-btn" id="ViewMenuButton" aria-haspopup="true" aria-expanded="false" title="More layouts">➕ More views ▾</button>
+              <div class="modal-card header-popover header-popover-left" id="ViewMenu" role="dialog" aria-label="More layouts" hidden></div>
             </div>
           </div>
           <div class="toolbar-row toolbar-row-controls">
@@ -204,9 +208,10 @@
                 <tbody id="TableBody"></tbody>
               </table>
             </div>
-            <nav class="pagination-bar" id="PaginationBar" aria-label="Table pages"></nav>
           </div>
           <div class="card-grid" id="CardGrid" hidden></div>
+          <div class="compact-list" id="CompactList" hidden></div>
+          <nav class="pagination-bar" id="PaginationBar" aria-label="Result pages"></nav>
           <div class="table-container" id="EmptyState" hidden>
             <div class="empty-state">
               <span class="empty-icon" aria-hidden="true">🔍</span>
@@ -238,7 +243,7 @@
       </div>
     </div>
   </main>
-  <!-- The site footer: the four-column layout with the version, license, and support chip. -->
+  <!-- The site footer: the four-column layout with the license and support chip. -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-blurb">
@@ -276,15 +281,32 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-version" id="FooterVersion">Version 0.2.0</span>
-      <span>·</span>
       <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC 4.0</a>
       <span>·</span>
       <span>© 2026 Hossam Magdy Balaha</span>
       <span class="spacer"></span>
       <a class="support-chip" href="https://www.buymeacoffee.com/hossammbalaha" target="_blank" rel="noopener noreferrer" title="Support the project on Buy Me A Coffee"><span class="coffee-emoji" aria-hidden="true">☕</span> Support the project</a>
+      <button type="button" class="support-qr-btn" id="SupportQrButton" aria-label="Open the enlarged support QR — scan it with a phone camera" title="Click to enlarge — scan with a phone camera"><img src="Assets/support/qr-code.png" alt="A QR code that opens the Buy Me A Coffee support page — click to enlarge" width="40" height="40" loading="lazy"></button>
     </div>
   </footer>
+  <!-- The support QR viewer: the footer's thumb opens this enlarged, phone-scannable view. -->
+  <div class="modal-backdrop" id="SupportQrBackdrop" role="dialog" aria-modal="true" aria-labelledby="SupportQrTitle" aria-hidden="true" hidden>
+    <div class="modal-card support-qr-card">
+      <div class="modal-header">
+        <span class="modal-title" id="SupportQrTitle">☕ Support the project</span>
+        <button type="button" class="icon-btn" id="SupportQrClose" aria-label="Close the support QR" title="Close">✖</button>
+      </div>
+      <div class="modal-body support-qr-body">
+        <p class="support-qr-line">The catalog is free and stays free. If it saved you time, scan the code with a phone camera to say thanks with a coffee.</p>
+        <img class="support-qr-image" src="Assets/support/qr-code.png" alt="A QR code that opens the Buy Me A Coffee support page" width="240" height="240">
+        <p class="support-qr-caption">The code opens <span class="num">buymeacoffee.com/hossammbalaha</span> — or use the buttons below.</p>
+        <div class="page-actions">
+          <a class="btn btn-primary" href="https://www.buymeacoffee.com/hossammbalaha" target="_blank" rel="noopener noreferrer">☕ Buy a coffee</a>
+          <button type="button" class="btn" id="SupportQrCopy" data-url="https://www.buymeacoffee.com/hossammbalaha">📋 Copy the support link</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <!-- The dataset detail modal. -->
   <div class="modal-backdrop" id="DetailBackdrop" role="dialog" aria-modal="true" aria-labelledby="DetailTitle" aria-hidden="true" hidden>
     <div class="modal-card">

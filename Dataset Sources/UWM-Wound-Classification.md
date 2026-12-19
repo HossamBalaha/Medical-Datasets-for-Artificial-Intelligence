@@ -8,7 +8,7 @@ image and location analysis for wound classification: a deep learning approach. 
 |-------------------------|---------------------------------------------------------------------------------|
 | **📛 Title**            | Wound classification using images and locations                                 |
 | **🔗 Source**           | https://github.com/uwm-bigdata/wound-classification-using-images-and-locations/ |
-| **🖼️ Target Organ**    | Skin                                                                            |
+| **🩹 Target Organ**    | Skin                                                                            |
 | **📅 Last Accessed**    | August 14, 2026                                                                 |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                   |
 | **📐 Image Size**       | Variable (Width: 320-700px, Height: 240-525px)                                  |

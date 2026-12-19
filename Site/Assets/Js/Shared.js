@@ -14,7 +14,6 @@
 
 // The site metadata: the version comes from the single version source stamped at build time.
 const SiteMeta = {
-  "Version": "0.2.0",
   "RepositoryUrl": "https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence",
   "IssuesUrl": "https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/issues",
   "DocsUrl": "https://medical-datasets-for-artificial-intelligence.readthedocs.io/",
@@ -40,13 +39,18 @@ const ThemeRegistry = [
   { "Id": "cyberpunk", "Name": "Telemetry Neon", "Kind": "dark", "Swatch": "linear-gradient(135deg, #020817 0%, #22d3ee 100%)" },
   { "Id": "retro-arcade", "Name": "Vitals Amber", "Kind": "dark", "Swatch": "linear-gradient(135deg, #171106 0%, #f59e0b 100%)" },
   { "Id": "high-contrast-light", "Name": "Chart Paper", "Kind": "light", "Swatch": "linear-gradient(135deg, #ffffff 0%, #0000cc 100%)" },
-  { "Id": "high-contrast-dark", "Name": "Ink Contrast", "Kind": "dark", "Swatch": "linear-gradient(135deg, #000000 0%, #8ab4ff 100%)" }
+  { "Id": "high-contrast-dark", "Name": "Ink Contrast", "Kind": "dark", "Swatch": "linear-gradient(135deg, #000000 0%, #8ab4ff 100%)" },
+  { "Id": "hospital-white", "Name": "Hospital White", "Kind": "light", "Swatch": "linear-gradient(135deg, #ffffff 0%, #0f766e 100%)" },
+  { "Id": "clinic-mint", "Name": "Clinic Mint", "Kind": "light", "Swatch": "linear-gradient(135deg, #e8f8f2 0%, #0d9488 100%)" },
+  { "Id": "breast-care-pink", "Name": "Breast Care Pink", "Kind": "light", "Swatch": "linear-gradient(135deg, #fde9f1 0%, #db2777 100%)" },
+  { "Id": "pediatric-ward", "Name": "Pediatric Ward", "Kind": "light", "Swatch": "linear-gradient(135deg, #eef4ff 0%, #7c3aed 100%)" },
+  { "Id": "oncology-night", "Name": "Oncology Ward", "Kind": "dark", "Swatch": "linear-gradient(135deg, #26102a 0%, #c084fc 100%)" },
+  { "Id": "emergency-bay", "Name": "Emergency Bay", "Kind": "dark", "Swatch": "linear-gradient(135deg, #2b0a0e 0%, #ef4444 100%)" }
 ];
 
 // The author's featured projects promoted inside the catalog's About view.
 const FeaturedProjects = [
   { "Name": "Advanced Vision Architecture Pipeline", "Url": "https://github.com/HossamBalaha/Advanced-Vision-Architecture-Classification-and-Analysis-Pipeline", "Pitch": "A production-grade PyTorch pipeline covering 30+ vision architectures (ViTs, CNNs, KANs, hybrids) with an explainable-AI suite." },
-  { "Name": "Praxam", "Url": "https://github.com/HossamBalaha/Praxam", "Pitch": "A browser and desktop polyglot IDE for Python and 29+ languages, with streaming execution, figure capture, and DataFrame previews." },
   { "Name": "HMB Helpers Package", "Url": "https://github.com/HossamBalaha/HMB-Helpers-Package", "Pitch": "Tested Python utility modules that speed up research in computer vision, deep learning, and text analytics (PyTorch and TensorFlow)." },
   { "Name": "AnatoLab", "Url": "https://github.com/HossamBalaha/AnatoLab", "Pitch": "An anatomy and physiology study environment with real-body 3D, live labs, quiz modes, and a classroom, for browser and desktop." },
   { "Name": "HViT Medical", "Url": "https://github.com/HossamBalaha/HViT-Medical", "Pitch": "The code for the HViT medical imaging paper — hierarchical vision transformers with explainability for clinical images." },
@@ -84,7 +88,7 @@ const SettingsSchema = [
   { "Id": "A11yLargeTargets", "Tab": "Accessibility", "Name": "Large click targets", "Hint": "Grow every interactive control to at least 44 pixels, easier to tap and click.", "Control": "switch", "Default": false },
   { "Id": "A11yAlignedNumbers", "Tab": "Accessibility", "Name": "Aligned numbers", "Hint": "Align the numeric columns with tabular figures for easier comparison.", "Control": "switch", "Default": false },
   { "Id": "A11yScreenReaderMode", "Tab": "Accessibility", "Name": "Screen reader descriptions", "Hint": "Add extra helper descriptions to the controls for assistive technology.", "Control": "switch", "Default": false },
-  { "Id": "DefaultView", "Tab": "Table and Data", "Name": "Default view", "Hint": "The layout the catalog opens with — the table or the cards.", "Control": "select", "Options": [{ "Value": "table", "Label": "Table (default)" }, { "Value": "cards", "Label": "Cards" }], "Default": "table" },
+  { "Id": "DefaultView", "Tab": "Table and Data", "Name": "Default view", "Hint": "The layout the catalog opens with — the card grid, the mini grid, the compact list, the organ or task groups, or the table.", "Control": "select", "Options": [{ "Value": "cards", "Label": "Cards (default)" }, { "Value": "mini", "Label": "Mini cards" }, { "Value": "compact", "Label": "Compact list" }, { "Value": "organ", "Label": "Grouped by organ" }, { "Value": "task", "Label": "Grouped by task" }, { "Value": "host", "Label": "Grouped by host" }, { "Value": "az", "Label": "A–Z index" }, { "Value": "table", "Label": "Table" }], "Default": "cards" },
   { "Id": "PageSize", "Tab": "Table and Data", "Name": "Rows per page", "Hint": "How many datasets one table page shows (15 by default).", "Control": "select", "Options": [{ "Value": "15", "Label": "15 rows" }, { "Value": "25", "Label": "25 rows" }, { "Value": "50", "Label": "50 rows" }, { "Value": "100", "Label": "100 rows" }, { "Value": "1000", "Label": "All rows" }], "Default": "15" },
   { "Id": "DefaultSort", "Tab": "Table and Data", "Name": "Default sort", "Hint": "The ordering applied when the catalog loads.", "Control": "select", "Options": [{ "Value": "name-asc", "Label": "Name, A to Z" }, { "Value": "name-desc", "Label": "Name, Z to A" }, { "Value": "accessed-desc", "Label": "Last accessed, newest first" }, { "Value": "accessed-asc", "Label": "Last accessed, oldest first" }, { "Value": "organ-asc", "Label": "Anatomy, A to Z" }, { "Value": "modality-asc", "Label": "Modality, A to Z" }], "Default": "name-asc" },
   { "Id": "StickyHeader", "Tab": "Table and Data", "Name": "Sticky table header", "Hint": "Keep the column headers visible while the table scrolls.", "Control": "switch", "Default": true },

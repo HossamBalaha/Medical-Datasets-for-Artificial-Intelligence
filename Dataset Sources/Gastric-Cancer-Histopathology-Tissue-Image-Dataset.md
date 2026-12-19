@@ -7,7 +7,7 @@
 |-------------------------|-------------------------------------------------------------------------------------------|
 | **📛 Title**            | Gastric Cancer Histopathology Tissue Image Dataset (GCHTID)                               |
 | **🔗 Source**           | https://www.kaggle.com/datasets/orvile/gastric-cancer-histopathology-tissue-image-dataset |
-| **🫁 Target Organ**     | Stomach / Gastric                                                                         |
+| **🩺 Target Organ**     | Stomach / Gastric                                                                         |
 | **📅 Last Accessed**    | August 27, 2026                                                                           |
 | **🎯 Supported Tasks**  | 🏷️ Multi-class Tissue Classification                                                     |
 | **📐 Image Size**       | 224 × 224 pixels                                                                          |

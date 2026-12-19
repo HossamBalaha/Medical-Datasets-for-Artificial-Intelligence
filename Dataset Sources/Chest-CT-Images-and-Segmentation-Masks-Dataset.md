@@ -7,7 +7,7 @@
 |-------------------------|-------------------------------------------------------------------------------------------|
 | **📛 Title**            | Chest CT Images and Segmentation Masks Dataset                                            |
 | **🔗 Source**           | https://www.kaggle.com/datasets/rahult1999/chest-ct-images-and-segmentation-masks-dataset |
-| **🫁🫀 Target Organ**   | Lungs / Heart (Cardiac/Chest region)                                                      |
+| **🫁 Target Organ**   | Lungs / Heart (Cardiac/Chest region)                                                      |
 | **📅 Last Accessed**    | September 11, 2026                                                                        |
 | **🎯 Supported Tasks**  | 🎭 Semantic Segmentation                                                                  |
 | **📐 Image Size**       | Variable (CT slices)                                                                      |

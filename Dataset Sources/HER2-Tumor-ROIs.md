@@ -9,7 +9,7 @@ treatment response in HER2+ breast cancer. *Modern Pathology*, 35(1), 44–51.
 |-------------------------|------------------------------------------------------------------|
 | **📛 Title**            | HER2 tumor ROIs                                                  |
 | **🔗 Source**           | https://www.cancerimagingarchive.net/collection/her2-tumor-rois/ |
-| **🫀 Target Organ**     | Breast                                                           |
+| **🎀 Target Organ**     | Breast                                                           |
 | **📅 Last Accessed**    | October 03, 2026                                                 |
 | **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation (ROI)                        |
 | **📐 Image Size**       | Variable (Whole Slide Images, 20x magnification)                 |

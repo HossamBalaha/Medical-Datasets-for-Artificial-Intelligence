@@ -9,7 +9,7 @@ CRC-HGD-v1: A Histopathological Image Dataset for Grading Colorectal Cancer. *Me
 |-------------------------|-----------------------------------------------------------------|
 | **📛 Title**            | CRC-HGD-v1: Colorectal Cancer Histopathological Grading Dataset |
 | **🔗 Source**           | https://data.mendeley.com/datasets/yfp5sfj47m/2                 |
-| **🦴 Target Organ**     | Colorectal / Colon                                              |
+| **🩺 Target Organ**     | Colorectal / Colon                                              |
 | **📅 Last Accessed**    | April 11, 2026                                                  |
 | **🎯 Supported Tasks**  | 🏷️ Classification (Ordinal Grading)                            |
 | **📐 Image Size**       | Variable (multi-magnification: 4x, 10x, 20x, 40x)               |

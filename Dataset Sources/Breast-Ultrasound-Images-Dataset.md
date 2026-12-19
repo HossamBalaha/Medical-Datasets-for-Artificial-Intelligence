@@ -8,7 +8,7 @@
 |-------------------------|-----------------------------------------------------------------------------|
 | **📛 Title**            | Breast Ultrasound Images Dataset (BUSI)                                     |
 | **🔗 Source**           | https://www.kaggle.com/datasets/aryashah2k/breast-ultrasound-images-dataset |
-| **🫀 Target Organ**     | Breast                                                                      |
+| **🎀 Target Organ**     | Breast                                                                      |
 | **📅 Last Accessed**    | September 11, 2026                                                          |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🎭 Segmentation, 📍 Detection                |
 | **📐 Image Size**       | ~500 × 500 pixels (average)                                                 |

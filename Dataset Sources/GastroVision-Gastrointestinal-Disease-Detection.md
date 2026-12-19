@@ -9,7 +9,7 @@ Dataset. Kaggle.
 |-------------------------|----------------------------------------------------------------------------------------|
 | **📛 Title**            | GastroVision: Gastrointestinal Disease Detection                                       |
 | **🔗 Source**           | https://www.kaggle.com/datasets/orvile/gastrovision-gastrointestinal-disease-detection |
-| **🦴 Target Organ**     | Gastrointestinal Tract (Esophagus, Stomach, Small Bowel, Colon, Rectum)                |
+| **🩺 Target Organ**     | Gastrointestinal Tract (Esophagus, Stomach, Small Bowel, Colon, Rectum)                |
 | **📅 Last Accessed**    | May 08, 2026                                                                           |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                          |
 | **📐 Image Size**       | Variable (endoscopy frames; standardization recommended)                               |

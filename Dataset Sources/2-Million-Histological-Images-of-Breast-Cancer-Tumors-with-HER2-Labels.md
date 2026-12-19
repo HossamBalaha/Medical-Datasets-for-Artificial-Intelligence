@@ -8,7 +8,7 @@ histological images of breast cancer tumors with her2 labels [Data set]. Zenodo.
 |-------------------------|------------------------------------------------------------------------|
 | **📛 Title**            | 2 Million Histological Images of Breast Cancer Tumors with HER2 Labels |
 | **🔗 Source**           | https://zenodo.org/records/8383580                                     |
-| **🫀 Target Organ**     | Breast                                                                 |
+| **🎀 Target Organ**     | Breast                                                                 |
 | **📅 Last Accessed**    | July 03, 2026                                                          |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification (HER2 Status)                            |
 | **📐 Image Size**       | 256 × 256 pixels (at 0.5 µm/pixel)                                     |

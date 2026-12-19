@@ -8,7 +8,7 @@ for urinary tract infections. RODARE.
 |-------------------------|-------------------------------------------------------------------------|
 | **📛 Title**            | Clinical Urine Microscopy for Urinary Tract Infections |
 | **🔗 Source**           | https://rodare.hzdr.de/record/2473                                      |
-| **🧪 Target Organ**    | Urine / Cellular |
+| **🧫 Target Organ**    | Urine / Cellular |
 | **📅 Last Accessed**    | June 30, 2026 |
 | **🎯 Supported Tasks**  | 🎭 Semantic Segmentation (Binary & Multi-class)                         |
 | **📐 Image Size**       | 1392 × 1040 pixels (fixed)                                              |

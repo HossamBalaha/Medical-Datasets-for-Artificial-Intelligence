@@ -8,7 +8,7 @@ Histopathological Image Classification. *IEEE Transactions on Biomedical Enginee
 |-------------------------|----------------------------------------------------------|
 | **📛 Title**            | BreakHis: Breast Cancer Histopathological Database       |
 | **🔗 Source**           | https://www.kaggle.com/datasets/ambarishganguly/breakhis |
-| **🫀 Target Organ**     | Breast                                                   |
+| **🎀 Target Organ**     | Breast                                                   |
 | **📅 Last Accessed**    | August 14, 2026                                          |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                            |
 | **📐 Image Size**       | 700 × 460 pixels                                         |

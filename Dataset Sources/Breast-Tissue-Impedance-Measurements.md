@@ -7,7 +7,7 @@
 |-------------------------|------------------------------------------------------------------------------------|
 | **📛 Title**            | Breast Tissue Impedance Measurements                                               |
 | **🔗 Source**           | https://www.kaggle.com/datasets/tarktunataalt/breast-tissue-impedance-measurements |
-| **🫀 Target Organ**     | Breast                                                                             |
+| **🎀 Target Organ**     | Breast                                                                             |
 | **📅 Last Accessed**    | October 06, 2026                                                                   |
 | **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🔍 Clustering                                       |
 | **📐 Image Size**       | N/A (Tabular multivariate data)                                                    |

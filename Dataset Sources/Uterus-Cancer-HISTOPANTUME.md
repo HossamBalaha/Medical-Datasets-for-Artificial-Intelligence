@@ -7,7 +7,7 @@
 |-------------------------|------------------------------------------------------------------|
 | **📛 Title**            | HISTOPANTUME Uterus Cancer Histopathology Subset                 |
 | **🔗 Source**           | https://www.kaggle.com/datasets/samihamuntahamahin/uterus-cancer |
-| **🫁 Target Organ**     | Uterus                                                           |
+| **🤰 Target Organ**     | Uterus                                                           |
 | **📅 Last Accessed**    | August 27, 2026                                                  |
 | **🎯 Supported Tasks**  | 🏷️ Binary Classification (Tumor vs. Non-Tumor)                  |
 | **📐 Image Size**       | 224 × 224 pixels                                                 |

@@ -60,14 +60,12 @@ jobs:
 
       - name: "Stamp the service worker cache with the commit sha"
         run: |
-          # The cache name carries the version plus the commit sha, so every deploy empties the stale shell.
-          # The committed line may also carry a local cache-bust suffix (-rN); the stamp strips it and keeps the base version.
-          STAMPED=$(grep -E '^const CACHE_NAME = "medical-datasets-v[0-9.]+(-r[0-9]+)?";$' Site/sw.js | head -1)
+          # The cache name gains the commit sha, so every deploy empties the stale shell.
+          STAMPED=$(grep -E '^const CACHE_NAME = "medical-datasets(-[0-9a-f]{7,40})?";$' Site/sw.js | head -1)
           if [ -z "$STAMPED" ]; then echo "::error::Site/sw.js carries no CACHE_NAME line in the expected shape"; exit 1; fi
-          BASE_VERSION=$(echo "$STAMPED" | grep -oE 'medical-datasets-v[0-9.]+' | head -1)
-          sed -E -i "s/^const CACHE_NAME = \"medical-datasets-v[0-9.]+(-r[0-9]+)?\";$/const CACHE_NAME = \"${BASE_VERSION}-${GITHUB_SHA::7}\";/" Site/sw.js
+          sed -E -i "s/^const CACHE_NAME = \"medical-datasets(-[0-9a-f]+)?\";$/const CACHE_NAME = \"medical-datasets-${GITHUB_SHA::7}\";/" Site/sw.js
           # Fail loudly when the stamp found no line to rewrite.
-          grep -q "${BASE_VERSION}-${GITHUB_SHA::7}" Site/sw.js || { echo "::error::the service-worker cache stamp did not apply"; exit 1; }
+          grep -q "medical-datasets-${GITHUB_SHA::7}" Site/sw.js || { echo "::error::the service-worker cache stamp did not apply"; exit 1; }
           echo "Service worker cache stamped for commit ${GITHUB_SHA::7}."
 
       - name: "Re-run the validation gate on the stamped tree"
