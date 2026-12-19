@@ -149,7 +149,7 @@ def main():
   swPath = siteRoot / "sw.js"
   if (swPath.is_file()):
     swText = swPath.read_text(encoding="utf-8")
-    if (not re.search(r'^const CACHE_NAME = "medical-datasets";$', swText, re.MULTILINE)):
+    if (not re.search(r'^const CACHE_NAME = "medical-datasets(-[0-9a-f]{7,40})?";$', swText, re.MULTILINE)):
       failures.append("sw.js carries no cache-name line in the expected shape")
     print("[check] service worker cache name: %s" % ("FAIL" if (any("sw.js" in failure for failure in failures)) else "ok"))
 
