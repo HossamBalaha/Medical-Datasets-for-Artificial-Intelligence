@@ -5,15 +5,15 @@ lesion ultrasound image database: Applicable in artificial intelligence studies.
 152, 106438.
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                                |
-|-------------------------|--------------------------------------------------------|
-| **📛 Title**            | Breast Ultrasound Image Database                       |
-| **🔗 Source**           | https://qamebi.com/breast-ultrasound-images-database/  |
-| **🎀 Target Organ**     | Breast                                                 |
-| **📅 Last Accessed**    | September 10, 2026                                     |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification, 🎭 Semantic Segmentation    |
-| **📐 Image Size**       | Variable (ultrasound acquisitions)                     |
-| **📁 Data Format**      | Images (JPEG/PNG) and radiologist-defined masks        |
+| Metadata                | Details                                                 |
+|-------------------------|---------------------------------------------------------|
+| **📛 Title**            | Breast Ultrasound Image Database                        |
+| **🔗 Source**           | https://qamebi.com/breast-ultrasound-images-database/   |
+| **🎀 Target Organ**     | Breast                                                  |
+| **📅 Last Accessed**    | September 10, 2026                                      |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification, 🎭 Semantic Segmentation      |
+| **📐 Image Size**       | Variable (ultrasound acquisitions)                      |
+| **📁 Data Format**      | Images (JPEG/PNG) and radiologist-defined masks         |
 | **👥 Demographics**     | ❌ Not explicitly detailed (multi-center cohorts)       |
 | **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended) |
 
@@ -21,7 +21,7 @@ lesion ultrasound image database: Applicable in artificial intelligence studies.
 
 | Category                | Details                                                               |
 |-------------------------|-----------------------------------------------------------------------|
-| **🖼️ Total Images**    | Two distinct sets: Histologically proven Benign and Malignant lesions |
+| **🖼️ Total Images**     | Two distinct sets: Histologically proven Benign and Malignant lesions |
 | **🏥 Imaging Modality** | Medical Ultrasound Imaging                                            |
 | **🔬 Scanner**          | Aixplorer Ultimate ultrasound system (Supersonic Imagine)             |
 | **🏥 Source**           | Multi-center cohorts (QAMEBI research group)                          |
@@ -37,7 +37,8 @@ lesion ultrasound image database: Applicable in artificial intelligence studies.
 #### 💡 Usage Notes
 
 - ✅ Vital resource for developing robust Computer-Aided Diagnosis (CAD) systems for breast cancer.
-- ✅ Multi-center data collection helps minimize confounding factors and improves model generalizability across different populations.
+- ✅ Multi-center data collection helps minimize confounding factors and improves model generalizability across different
+  populations.
 - ✅ Includes both raw ultrasound images and corresponding ground-truth segmentation masks.
 - 📚 Required to cite the original *Computers in Biology and Medicine* publication when using this dataset.
 - 🔐 License: Free for research use with proper citation (verify specific terms for commercial deployment).
@@ -53,11 +54,16 @@ lesion ultrasound image database: Applicable in artificial intelligence studies.
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load data**: Ingest images and corresponding radiologist-defined masks.
-2. **Despeckling **(optional): Apply ultrasound-specific noise reduction (e.g., Non-Local Means or Anisotropic Diffusion).
-3. **Standardize geometry**: Resize images and masks to uniform dimensions (e.g., 256×256 or 512×512) while preserving aspect ratio.
-4. **Intensity normalization**: Scale pixel values to [0, 1] or apply Contrast Limited Adaptive Histogram Equalization ( CLAHE) to enhance lesion visibility.
-5. **Augmentation **(training only): Incorporate rotation, flipping, and elastic deformations; preserve morphological integrity of the lesion.
-6. **Evaluation metrics**: Report AUC-ROC and F1-score for classification; compute Dice coefficient and IoU for segmentation.
+2. **Despeckling **(optional): Apply ultrasound-specific noise reduction (e.g., Non-Local Means or Anisotropic
+   Diffusion).
+3. **Standardize geometry**: Resize images and masks to uniform dimensions (e.g., 256×256 or 512×512) while preserving
+   aspect ratio.
+4. **Intensity normalization**: Scale pixel values to [0, 1] or apply Contrast Limited Adaptive Histogram Equalization
+   (CLAHE) to enhance lesion visibility.
+5. **Augmentation **(training only): Incorporate rotation, flipping, and elastic deformations; preserve morphological
+   integrity of the lesion.
+6. **Evaluation metrics**: Report AUC-ROC and F1-score for classification; compute Dice coefficient and IoU for
+   segmentation.
 
 #### 📚 Citation
 

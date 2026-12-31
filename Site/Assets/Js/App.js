@@ -24,7 +24,7 @@ let AppData = [];
 const AppState = {
   "View": "catalog",
   "Query": "",
-  "Facets": { "Tasks": [], "Modalities": [], "Anatomy": [], "ClassTypes": [], "Hosts": [] },
+  "Facets": {"Tasks": [], "Modalities": [], "Anatomy": [], "ClassTypes": [], "Hosts": []},
   "Sort": "name-asc",
   "Layout": "cards",
   "Page": 1,
@@ -77,7 +77,7 @@ function NormalizeRecords(rawRecords) {
   // Map every record into its normalized working shape.
   return rawRecords.map((record) => {
     // Copy the record so the raw data stays immutable.
-    const item = { ...record };
+    const item = {...record};
     // Attach the flat facet fields the pipeline reads.
     item.AnatomyLabel = (item.Anatomy && item.Anatomy.Label) || "";
     item.AnatomyTitle = (item.Anatomy && item.Anatomy.Title) || "";
@@ -144,7 +144,7 @@ function SortRecords(items, sortId) {
   const column = SortColumns.find((entry) => entry.Id === key) || SortColumns[0];
   const sign = direction === "desc" ? -1 : 1;
   // Sort with the collator for natural name ordering.
-  const collator = new Intl.Collator("en", { "sensitivity": "base" });
+  const collator = new Intl.Collator("en", {"sensitivity": "base"});
   sorted.sort((a, b) => {
     // The accessed column compares its parsed timestamps.
     if (column.Id === "accessed") {
@@ -343,11 +343,11 @@ function RenderStats() {
   const taskCounts = ComputeFacetCounts("Tasks");
   // Build the stat cards.
   const statCards = [
-    { "Value": AppData.length, "Label": "Datasets" },
-    { "Value": modalityCounts.length, "Label": "Modalities" },
-    { "Value": anatomyCounts.length, "Label": "Anatomies" },
-    { "Value": taskCounts.length, "Label": "Task Types" },
-    { "Value": hostCounts.length, "Label": "Source Hosts" }
+    {"Value": AppData.length, "Label": "Datasets"},
+    {"Value": modalityCounts.length, "Label": "Modalities"},
+    {"Value": anatomyCounts.length, "Label": "Anatomies"},
+    {"Value": taskCounts.length, "Label": "Task Types"},
+    {"Value": hostCounts.length, "Label": "Source Hosts"}
   ];
   // Render the stat cards (the value carries its count for the count-up).
   statsStrip.innerHTML = statCards.map((stat) => '<div class="stat-card"><span class="stat-value num" data-count="' + stat.Value + '">' + FormatNumber(stat.Value) + '</span><span class="stat-label">' + EscapeHtml(stat.Label) + "</span></div>").join("");
@@ -358,9 +358,9 @@ function RenderStats() {
   // Keep the top seven modalities and group the tail into Other.
   const top = modalityCounts.slice(0, 7);
   const tailTotal = modalityCounts.slice(7).reduce((sum, entry) => sum + entry[1], 0);
-  const segments = top.map(([label, count], index) => ({ label, count, color: palette[index % palette.length] }));
+  const segments = top.map(([label, count], index) => ({label, count, color: palette[index % palette.length]}));
   if (tailTotal > 0) {
-    segments.push({ "label": "Other", "count": tailTotal, "color": palette[7] });
+    segments.push({"label": "Other", "count": tailTotal, "color": palette[7]});
   }
   // Render the distribution row with its colors applied through the CSS object model (the CSP blocks inline style attributes).
   const distribution = document.createElement("div");
@@ -638,7 +638,7 @@ function RenderGroupedCards(filtered, mode) {
       icon = "🎯";
     }
     if (!groups.has(key)) {
-      groups.set(key, { "icon": icon, "items": [] });
+      groups.set(key, {"icon": icon, "items": []});
     }
     groups.get(key).items.push(item);
   }
@@ -667,7 +667,7 @@ function RenderCompactSkeleton() {
     return;
   }
   // Mount the placeholder rows that match the loaded list's shape.
-  list.innerHTML = Array.from({ "length": 15 }, () => '<div class="skeleton skeleton-compact-row" role="status" aria-label="Loading datasets"></div>').join("");
+  list.innerHTML = Array.from({"length": 15}, () => '<div class="skeleton skeleton-compact-row" role="status" aria-label="Loading datasets"></div>').join("");
 }
 
 // Format the availability detail: the record's note already leads with the
@@ -813,7 +813,7 @@ function OpenSettings(tabId, searchQuery) {
   // Remember the invoker so dismissal restores focus.
   SettingsInvoker = document.activeElement;
   // Clone the live settings into the draft.
-  SettingsDraft = { ...AppSettings };
+  SettingsDraft = {...AppSettings};
   // Resolve the dialog elements.
   const backdrop = document.getElementById("SettingsBackdrop");
   const rail = document.getElementById("SettingsRail");
@@ -1008,7 +1008,7 @@ function WireAboutTabActions() {
             return;
           }
           // Apply and persist the imported settings.
-          AppSettings = { ...AppSettings, ...accepted };
+          AppSettings = {...AppSettings, ...accepted};
           SaveSettings(AppSettings);
           ApplySettingsToDocument(AppSettings);
           // Re-open the About tab so the page reflects the new state.
@@ -1075,7 +1075,7 @@ function RunSettingsSearch(query) {
       // Scroll to the first matching row and ring-highlight it.
       const row = document.querySelector("#SettingsContent .settings-row[data-row-id]");
       if (row) {
-        row.scrollIntoView({ "block": "center", "behavior": "smooth" });
+        row.scrollIntoView({"block": "center", "behavior": "smooth"});
         row.classList.add("is-highlighted");
         setTimeout(() => row.classList.remove("is-highlighted"), 1800);
       }
@@ -1121,7 +1121,7 @@ function UpdateFacetOffset() {
 
 function ApplySettingsDraft() {
   // Persist the draft as the live settings.
-  AppSettings = { ...SettingsDraft };
+  AppSettings = {...SettingsDraft};
   SaveSettings(AppSettings);
   ApplySettingsToDocument(AppSettings);
   // Refresh the surfaces that read the settings.
@@ -1295,21 +1295,103 @@ function ClosePalette() {
 function BuildPaletteActions() {
   // The fixed action list with its group, icon, label, hint, and executor.
   return [
-    { "Group": "Actions", "Icon": "⚙️", "Label": "Open settings", "Hint": "Appearance, accessibility, data", "Run": () => OpenSettings() },
-    { "Group": "Actions", "Icon": "🌗", "Label": "Toggle light and dark themes", "Hint": "Quick switch", "Run": () => QuickToggleTheme() },
-    { "Group": "Actions", "Icon": "🗂️", "Label": "Switch to table view", "Hint": "Layout", "Run": () => { AppState.Layout = "table"; RefreshResults(); } },
-    { "Group": "Actions", "Icon": "🃏", "Label": "Switch to card view", "Hint": "Layout", "Run": () => { AppState.Layout = "cards"; RefreshResults(); } },
-    { "Group": "Actions", "Icon": "🧹", "Label": "Clear all filters", "Hint": "Reset", "Run": () => ClearAllFilters(false) },
-    { "Group": "Actions", "Icon": "⬇️", "Label": "Export the filtered catalog as CSV", "Hint": "Export", "Run": () => ExportCsv() },
-    { "Group": "Actions", "Icon": "⬇️", "Label": "Export the filtered catalog as JSON", "Hint": "Export", "Run": () => ExportJson() },
-    { "Group": "Actions", "Icon": "🔗", "Label": "Copy a share link to the current view", "Hint": "Share", "Run": () => CopyToClipboard(location.href, "Share link copied.") },
-    { "Group": "Actions", "Icon": "🖨️", "Label": "Print the catalog", "Hint": "Print", "Run": () => window.print() },
-    { "Group": "Navigation", "Icon": "📚", "Label": "Open the documentation guide", "Hint": "ReadTheDocs", "Run": () => window.open(SiteMeta.DocsUrl, "_blank", "noopener") },
-    { "Group": "Navigation", "Icon": "🐙", "Label": "Open the GitHub repository", "Hint": "Source", "Run": () => window.open(SiteMeta.RepositoryUrl, "_blank", "noopener") },
-    { "Group": "Navigation", "Icon": "👤", "Label": "Open the author website", "Hint": "Hossam Magdy Balaha", "Run": () => window.open(SiteMeta.AuthorUrl, "_blank", "noopener") },
-    { "Group": "Navigation", "Icon": "☕", "Label": "Support the project", "Hint": "Buy a coffee", "Run": () => window.open(SiteMeta.FundingUrl, "_blank", "noopener") },
-    { "Group": "Navigation", "Icon": "ℹ️", "Label": "Open the about view", "Hint": "Author and projects", "Run": () => SwitchView("about") },
-    { "Group": "Navigation", "Icon": "🗂️", "Label": "Back to the catalog", "Hint": "Datasets", "Run": () => SwitchView("catalog") }
+    {
+      "Group": "Actions",
+      "Icon": "⚙️",
+      "Label": "Open settings",
+      "Hint": "Appearance, accessibility, data",
+      "Run": () => OpenSettings()
+    },
+    {
+      "Group": "Actions",
+      "Icon": "🌗",
+      "Label": "Toggle light and dark themes",
+      "Hint": "Quick switch",
+      "Run": () => QuickToggleTheme()
+    },
+    {
+      "Group": "Actions", "Icon": "🗂️", "Label": "Switch to table view", "Hint": "Layout", "Run": () => {
+        AppState.Layout = "table";
+        RefreshResults();
+      }
+    },
+    {
+      "Group": "Actions", "Icon": "🃏", "Label": "Switch to card view", "Hint": "Layout", "Run": () => {
+        AppState.Layout = "cards";
+        RefreshResults();
+      }
+    },
+    {
+      "Group": "Actions",
+      "Icon": "🧹",
+      "Label": "Clear all filters",
+      "Hint": "Reset",
+      "Run": () => ClearAllFilters(false)
+    },
+    {
+      "Group": "Actions",
+      "Icon": "⬇️",
+      "Label": "Export the filtered catalog as CSV",
+      "Hint": "Export",
+      "Run": () => ExportCsv()
+    },
+    {
+      "Group": "Actions",
+      "Icon": "⬇️",
+      "Label": "Export the filtered catalog as JSON",
+      "Hint": "Export",
+      "Run": () => ExportJson()
+    },
+    {
+      "Group": "Actions",
+      "Icon": "🔗",
+      "Label": "Copy a share link to the current view",
+      "Hint": "Share",
+      "Run": () => CopyToClipboard(location.href, "Share link copied.")
+    },
+    {"Group": "Actions", "Icon": "🖨️", "Label": "Print the catalog", "Hint": "Print", "Run": () => window.print()},
+    {
+      "Group": "Navigation",
+      "Icon": "📚",
+      "Label": "Open the documentation guide",
+      "Hint": "ReadTheDocs",
+      "Run": () => window.open(SiteMeta.DocsUrl, "_blank", "noopener")
+    },
+    {
+      "Group": "Navigation",
+      "Icon": "🐙",
+      "Label": "Open the GitHub repository",
+      "Hint": "Source",
+      "Run": () => window.open(SiteMeta.RepositoryUrl, "_blank", "noopener")
+    },
+    {
+      "Group": "Navigation",
+      "Icon": "👤",
+      "Label": "Open the author website",
+      "Hint": "Hossam Magdy Balaha",
+      "Run": () => window.open(SiteMeta.AuthorUrl, "_blank", "noopener")
+    },
+    {
+      "Group": "Navigation",
+      "Icon": "☕",
+      "Label": "Support the project",
+      "Hint": "Buy a coffee",
+      "Run": () => window.open(SiteMeta.FundingUrl, "_blank", "noopener")
+    },
+    {
+      "Group": "Navigation",
+      "Icon": "ℹ️",
+      "Label": "Open the about view",
+      "Hint": "Author and projects",
+      "Run": () => SwitchView("about")
+    },
+    {
+      "Group": "Navigation",
+      "Icon": "🗂️",
+      "Label": "Back to the catalog",
+      "Hint": "Datasets",
+      "Run": () => SwitchView("catalog")
+    }
   ];
 }
 
@@ -1321,10 +1403,22 @@ function RenderPalette(query) {
     return;
   }
   // Score the datasets against the query.
-  const datasetMatches = AppData.map((item) => ({ "Item": item, "Score": FuzzyScore(query, item.CatalogName) })).filter((entry) => entry.Score > 0).sort((a, b) => b.Score - a.Score).slice(0, 7).map((entry) => ({ "Group": "Datasets", "Icon": entry.Item.CatalogIcon || "🗂️", "Label": entry.Item.CatalogName, "Hint": entry.Item.ModalityLabel, "Run": () => OpenDetailModal(entry.Item.Slug) }));
+  const datasetMatches = AppData.map((item) => ({
+    "Item": item,
+    "Score": FuzzyScore(query, item.CatalogName)
+  })).filter((entry) => entry.Score > 0).sort((a, b) => b.Score - a.Score).slice(0, 7).map((entry) => ({
+    "Group": "Datasets",
+    "Icon": entry.Item.CatalogIcon || "🗂️",
+    "Label": entry.Item.CatalogName,
+    "Hint": entry.Item.ModalityLabel,
+    "Run": () => OpenDetailModal(entry.Item.Slug)
+  }));
   // Score the actions and navigation commands.
   const commandPool = BuildPaletteActions();
-  const commandMatches = commandPool.map((action) => ({ "Action": action, "Score": FuzzyScore(query, action.Label) })).filter((entry) => entry.Score > 0).sort((a, b) => b.Score - a.Score).map((entry) => entry.Action);
+  const commandMatches = commandPool.map((action) => ({
+    "Action": action,
+    "Score": FuzzyScore(query, action.Label)
+  })).filter((entry) => entry.Score > 0).sort((a, b) => b.Score - a.Score).map((entry) => entry.Action);
   // Prepend the recent commands when no query is typed.
   let recentMatches = [];
   if (!query) {
@@ -1338,13 +1432,13 @@ function RenderPalette(query) {
   // Group the items for the render.
   const groups = [];
   if (recentMatches.length > 0) {
-    groups.push({ "Title": "Recent", "Items": recentMatches });
+    groups.push({"Title": "Recent", "Items": recentMatches});
   }
   if (datasetMatches.length > 0) {
-    groups.push({ "Title": "Datasets", "Items": datasetMatches });
+    groups.push({"Title": "Datasets", "Items": datasetMatches});
   }
   if (commandMatches.length > 0) {
-    groups.push({ "Title": "Commands", "Items": commandMatches });
+    groups.push({"Title": "Commands", "Items": commandMatches});
   }
   // Compose the empty state when nothing matched.
   if (groups.length === 0) {
@@ -1420,7 +1514,7 @@ function MovePaletteSelection(delta) {
   // Scroll the selected item into view.
   const selected = document.querySelector('.palette-item[data-palette-index="' + PaletteSelection + '"]');
   if (selected) {
-    selected.scrollIntoView({ "block": "nearest" });
+    selected.scrollIntoView({"block": "nearest"});
   }
 }
 
@@ -1475,7 +1569,12 @@ function ExportJson() {
     return;
   }
   // Download the JSON file with its metadata envelope.
-  DownloadJsonFile("medical-ai-datasets.json", { "Catalog": "Medical AI Datasets", "ExportedAt": new Date().toISOString(), "Count": rows.length, "Datasets": rows });
+  DownloadJsonFile("medical-ai-datasets.json", {
+    "Catalog": "Medical AI Datasets",
+    "ExportedAt": new Date().toISOString(),
+    "Count": rows.length,
+    "Datasets": rows
+  });
   ShowToast("JSON exported (" + rows.length + " datasets).");
 }
 
@@ -1548,13 +1647,33 @@ function RenderAboutView() {
     "<p>Degrees, appointments, publications, and citation metrics change over time — the up-to-date CV is always at <a href=\"" + SiteMeta.AuthorUrl + "\" target=\"_blank\" rel=\"noopener noreferrer\">hossambalaha.github.io</a>.</p></section>";
   // Compose the contact card: one row per channel.
   const contactChannels = [
-    { "Icon": "🌐", "Label": "Website / CV", "Url": SiteMeta.AuthorUrl, "Value": "hossambalaha.github.io" },
-    { "Icon": "📧", "Label": "Email", "Url": "mailto:h3ossam@gmail.com", "Value": "h3ossam@gmail.com" },
-    { "Icon": "🐙", "Label": "GitHub", "Url": "https://github.com/HossamBalaha", "Value": "github.com/HossamBalaha" },
-    { "Icon": "🎓", "Label": "Google Scholar", "Url": "https://scholar.google.com/citations?user=S_EDE0QAAAAJ&hl=en", "Value": "scholar.google.com" },
-    { "Icon": "🆔", "Label": "ORCID", "Url": "https://orcid.org/0000-0002-0686-4411", "Value": "orcid.org/0000-0002-0686-4411" },
-    { "Icon": "🧪", "Label": "ResearchGate", "Url": "https://www.researchgate.net/profile/Hossam_Balaha2", "Value": "researchgate.net/profile/Hossam_Balaha2" },
-    { "Icon": "💼", "Label": "LinkedIn", "Url": "https://www.linkedin.com/in/hossam-magdy-balaha", "Value": "linkedin.com/in/hossam-magdy-balaha" }
+    {"Icon": "🌐", "Label": "Website / CV", "Url": SiteMeta.AuthorUrl, "Value": "hossambalaha.github.io"},
+    {"Icon": "📧", "Label": "Email", "Url": "mailto:h3ossam@gmail.com", "Value": "h3ossam@gmail.com"},
+    {"Icon": "🐙", "Label": "GitHub", "Url": "https://github.com/HossamBalaha", "Value": "github.com/HossamBalaha"},
+    {
+      "Icon": "🎓",
+      "Label": "Google Scholar",
+      "Url": "https://scholar.google.com/citations?user=S_EDE0QAAAAJ&hl=en",
+      "Value": "scholar.google.com"
+    },
+    {
+      "Icon": "🆔",
+      "Label": "ORCID",
+      "Url": "https://orcid.org/0000-0002-0686-4411",
+      "Value": "orcid.org/0000-0002-0686-4411"
+    },
+    {
+      "Icon": "🧪",
+      "Label": "ResearchGate",
+      "Url": "https://www.researchgate.net/profile/Hossam_Balaha2",
+      "Value": "researchgate.net/profile/Hossam_Balaha2"
+    },
+    {
+      "Icon": "💼",
+      "Label": "LinkedIn",
+      "Url": "https://www.linkedin.com/in/hossam-magdy-balaha",
+      "Value": "linkedin.com/in/hossam-magdy-balaha"
+    }
   ];
   const contactCard =
     '<section class="about-card"><h2>📬 Contact</h2>' +
@@ -1609,7 +1728,7 @@ function RenderTableSkeleton() {
   // Compose the skeleton body rows.
   const body = document.getElementById("TableBody");
   if (body) {
-    body.innerHTML = Array.from({ "length": 12 }, () => '<tr class="skeleton-layer" role="status" aria-label="Loading datasets"><td colspan="8"><div class="skeleton-row"><span class="skeleton skeleton-cell is-narrow"></span><span class="skeleton skeleton-cell"></span><span class="skeleton skeleton-cell is-medium"></span><span class="skeleton skeleton-cell is-medium"></span><span class="skeleton skeleton-cell"></span><span class="skeleton skeleton-cell is-medium"></span><span class="skeleton skeleton-cell is-narrow"></span></div></td></tr>').join("");
+    body.innerHTML = Array.from({"length": 12}, () => '<tr class="skeleton-layer" role="status" aria-label="Loading datasets"><td colspan="8"><div class="skeleton-row"><span class="skeleton skeleton-cell is-narrow"></span><span class="skeleton skeleton-cell"></span><span class="skeleton skeleton-cell is-medium"></span><span class="skeleton skeleton-cell is-medium"></span><span class="skeleton skeleton-cell"></span><span class="skeleton skeleton-cell is-medium"></span><span class="skeleton skeleton-cell is-narrow"></span></div></td></tr>').join("");
   }
 }
 
@@ -1621,7 +1740,7 @@ function RenderCardsSkeleton() {
     return;
   }
   // Mount the placeholder cards that match the loaded card grid's shape.
-  grid.innerHTML = Array.from({ "length": 15 }, () => '<div class="skeleton skeleton-card" role="status" aria-label="Loading datasets"></div>').join("");
+  grid.innerHTML = Array.from({"length": 15}, () => '<div class="skeleton skeleton-card" role="status" aria-label="Loading datasets"></div>').join("");
 }
 
 // Render the stats skeleton while the data loads.
@@ -1631,7 +1750,7 @@ function RenderStatsSkeleton() {
   if (!strip) {
     return;
   }
-  strip.innerHTML = Array.from({ "length": 5 }, () => '<div class="skeleton skeleton-stat" role="status" aria-label="Loading counts"></div>').join("") + '<div class="skeleton skeleton-stat" role="status" aria-label="Loading distribution"></div>';
+  strip.innerHTML = Array.from({"length": 5}, () => '<div class="skeleton skeleton-stat" role="status" aria-label="Loading counts"></div>').join("") + '<div class="skeleton skeleton-stat" role="status" aria-label="Loading distribution"></div>';
 }
 
 /* ============================================================================
@@ -1654,7 +1773,7 @@ function LoadCatalogData() {
   // The embedded script-tag payload is the primary source: it works on file:// origins where browsers block fetch.
   const embedded = (typeof window.CatalogData === "object" && window.CatalogData !== null && Array.isArray(window.CatalogData.Datasets)) ? window.CatalogData : null;
   // Resolve the payload either instantly from the embedded twin or through the fetch on http(s) origins.
-  const payloadPromise = embedded ? Promise.resolve(embedded) : fetch("Assets/Data/datasets.json", { "cache": "default" }).then((response) => {
+  const payloadPromise = embedded ? Promise.resolve(embedded) : fetch("Assets/Data/datasets.json", {"cache": "default"}).then((response) => {
     // Fail loudly when the data file cannot be read.
     if (!response.ok) {
       throw new Error("The catalog data could not be loaded (" + response.status + ").");
@@ -1776,7 +1895,7 @@ function WireHeader() {
   document.querySelectorAll("a.brand").forEach((brand) => {
     brand.addEventListener("click", (event) => {
       event.preventDefault();
-      window.scrollTo({ "top": 0, "behavior": "smooth" });
+      window.scrollTo({"top": 0, "behavior": "smooth"});
     });
   });
   // The mobile navigation.
@@ -1955,7 +2074,7 @@ function WireCatalog() {
     AppState.Page = Number(button.getAttribute("data-page"));
     RefreshResults();
     // Scroll the table into view after the page flip.
-    document.getElementById("TableArea").scrollIntoView({ "behavior": "smooth", "block": "start" });
+    document.getElementById("TableArea").scrollIntoView({"behavior": "smooth", "block": "start"});
   });
   // The dataset link clicks open the detail modal.
   document.getElementById("ResultsRegion").addEventListener("click", (event) => {
@@ -2021,12 +2140,12 @@ function WireCatalog() {
 
 // The additional layouts the more-views popover carries.
 const MoreLayouts = [
-  { "Value": "mini", "Label": "🖼️ Mini cards" },
-  { "Value": "compact", "Label": "🧾 Compact list" },
-  { "Value": "organ", "Label": "🫀 Grouped by organ" },
-  { "Value": "task", "Label": "🎯 Grouped by task" },
-  { "Value": "host", "Label": "🏢 Grouped by host" },
-  { "Value": "az", "Label": "🔤 A–Z index" }
+  {"Value": "mini", "Label": "🖼️ Mini cards"},
+  {"Value": "compact", "Label": "🧾 Compact list"},
+  {"Value": "organ", "Label": "🫀 Grouped by organ"},
+  {"Value": "task", "Label": "🎯 Grouped by task"},
+  {"Value": "host", "Label": "🏢 Grouped by host"},
+  {"Value": "az", "Label": "🔤 A–Z index"}
 ];
 
 // Sync the more-views trigger with the active layout.
@@ -2290,5 +2409,3 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     });
   });
 }
-
-

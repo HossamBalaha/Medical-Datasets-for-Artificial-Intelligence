@@ -35,9 +35,12 @@
 
 #### 💡 Usage Notes
 
-- ✅ **Rigorously Deduplicated**: Removed 2,651 near-duplicates using 64-bit perceptual hash (pHash) with Hamming distance ≤ 4.
-- ✅ **Leakage-Free Splits**: Images within Hamming distance 8 are guaranteed to stay in the same split, preventing patient-level data leakage.
-- ✅ **Independent Test Set**: Includes 369 test images that are completely independent of the popular "Brain Tumor MRI Dataset (Nickparvar)" and "BRISC 2025" datasets.
+- ✅ **Rigorously Deduplicated**: Removed 2,651 near-duplicates using 64-bit perceptual hash (pHash) with Hamming
+  distance ≤ 4.
+- ✅ **Leakage-Free Splits**: Images within Hamming distance 8 are guaranteed to stay in the same split, preventing
+  patient-level data leakage.
+- ✅ **Independent Test Set**: Includes 369 test images that are completely independent of the popular "Brain Tumor MRI
+  Dataset (Nickparvar)" and "BRISC 2025" datasets.
 - 📚 Required to cite the original Kaggle repository and acknowledge the source datasets.
 - 🔐 Distributed under CC BY 4.0; attribution required.
 
@@ -52,7 +55,8 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load metadata**: Parse `metadata.csv` to access file paths, labels, splits, and independence flags.
-2. **Filter for independence **(optional): If evaluating a model trained on Nickparvar/BRISC, filter the test set to `independent_of_btmd_brisc == True`.
+2. **Filter for independence **(optional): If evaluating a model trained on Nickparvar/BRISC, filter the test set to
+   `independent_of_btmd_brisc == True`.
 3. **Standardize input**: Resize images to fixed dimensions and convert to grayscale or RGB.
 4. **Intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
 5. **Stratified evaluation**: Report per-class precision, recall, and macro-F1-score to account for class imbalance.

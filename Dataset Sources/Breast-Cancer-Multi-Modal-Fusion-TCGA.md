@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/sepehreslamimoghadam/breast-cancer-vision-and-genomic-fusion-ml-ready |
 | **🎀 Target Organ**     | Breast                                                                                                |
 | **📅 Last Accessed**    | August 27, 2026                                                                                       |
-| **🎯 Supported Tasks**  | 🔄 Multimodal Fusion, 📈 Survival Prediction, 🏷️ Molecular Subtyping                                 |
+| **🎯 Supported Tasks**  | 🔄 Multimodal Fusion, 📈 Survival Prediction, 🏷️ Molecular Subtyping                                  |
 | **📐 Image Size**       | Variable (MRI volumes, High-res SVS pathology patches)                                                |
 | **📁 Data Format**      | .csv (Omics/Clinical), .json (Mappings), Processed Image Tiles                                        |
-| **👥 Demographics**     | ✅ Included (TNM staging, survival status, treatment matrix)                                           |
-| **🔄 Train/Test Split** | ❌ Not provided (patient-level splitting required)                                                     |
+| **👥 Demographics**     | ✅ Included (TNM staging, survival status, treatment matrix)                                          |
+| **🔄 Train/Test Split** | ❌ Not provided (patient-level splitting required)                                                    |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                               |
 |-------------------------|-----------------------------------------------------------------------|
-| **🖼️ Total Images**    | 122 strictly aligned patients (MRI + Pathology patches)               |
+| **🖼️ Total Images**     | 122 strictly aligned patients (MRI + Pathology patches)               |
 | **🏥 Imaging Modality** | Multimodal: MRI, Histopathology (SVS patches), RNA-Seq, CNV, Clinical |
 | **📦 Total Size**       | ~20.02 GB                                                             |
 | **🏥 Source**           | The Cancer Genome Atlas (TCGA-BRCA), preprocessed and aligned         |
@@ -34,7 +34,8 @@
 
 #### 💡 Usage Notes
 
-- ✅ Solves the massive boilerplate problem of aligning TCGA WSIs, clinical XMLs, and genomic data. Ready for " plug-and-play" fusion networks.
+- ✅ Solves the massive boilerplate problem of aligning TCGA WSIs, clinical XMLs, and genomic data. Ready for "
+  plug-and-play" fusion networks.
 - ✅ Includes a pre-merged `RNA_CNV_ModelReady.csv` for immediate tabular deep learning.
 - 🔐 License: Creative Commons Attribution 4.0 International (CC BY 4.0).
 
@@ -48,11 +49,15 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Patient Alignment**: Use the provided `MRI_and_SVS_Patches_info.json` to map image tiles to their corresponding patient's genomic and clinical rows.
-2. **Vision Encoding**: Pass pathology patches through a frozen, pretrained histopathology encoder (e.g., UNI, Phikon, or ResNet-50) to generate fixed-size embeddings.
+1. **Patient Alignment**: Use the provided `MRI_and_SVS_Patches_info.json` to map image tiles to their corresponding
+   patient's genomic and clinical rows.
+2. **Vision Encoding**: Pass pathology patches through a frozen, pretrained histopathology encoder (e.g., UNI, Phikon,
+   or ResNet-50) to generate fixed-size embeddings.
 3. **Tabular Processing**: Apply standard scaling to the `RNA_CNV_ModelReady.csv` features.
-4. **Fusion Architecture**: Concatenate vision embeddings and tabular vectors, passing them through a multi-layer perceptron (MLP) for early/late fusion.
-5. **Downstream Head**: Train a classification head for molecular subtyping or a Cox proportional hazards head for survival analysis.
+4. **Fusion Architecture**: Concatenate vision embeddings and tabular vectors, passing them through a multi-layer
+   perceptron (MLP) for early/late fusion.
+5. **Downstream Head**: Train a classification head for molecular subtyping or a Cox proportional hazards head for
+   survival analysis.
 
 #### 📚 Citation
 

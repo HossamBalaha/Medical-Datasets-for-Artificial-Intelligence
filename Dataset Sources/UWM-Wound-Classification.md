@@ -8,19 +8,19 @@ image and location analysis for wound classification: a deep learning approach. 
 |-------------------------|---------------------------------------------------------------------------------|
 | **📛 Title**            | Wound classification using images and locations                                 |
 | **🔗 Source**           | https://github.com/uwm-bigdata/wound-classification-using-images-and-locations/ |
-| **🩹 Target Organ**    | Skin                                                                            |
+| **🩹 Target Organ**     | Skin                                                                            |
 | **📅 Last Accessed**    | August 14, 2026                                                                 |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                   |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                    |
 | **📐 Image Size**       | Variable (Width: 320-700px, Height: 240-525px)                                  |
 | **📁 Data Format**      | JPEG (.jpg) for images, custom body map for locations                           |
-| **👥 Demographics**     | ❌ Not included (de-identified clinical images)                                  |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                          |
+| **👥 Demographics**     | ❌ Not included (de-identified clinical images)                                 |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                         |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                             |
 |-------------------------|-----------------------------------------------------|
-| **🖼️ Total Images**    | 730 wound images                                    |
+| **🖼️ Total Images**     | 730 wound images                                    |
 | **🏥 Imaging Modality** | Clinical Photography (iPad Pro, Canon SX 620 HS)    |
 | **📦 Total Size**       | Variable                                            |
 | **🏥 Source**           | AZH Wound and Vascular Center, Milwaukee, Wisconsin |
@@ -37,7 +37,8 @@ image and location analysis for wound classification: a deep learning approach. 
 #### 💡 Usage Notes
 
 - ✅ Unique multi-modal dataset combining wound images with detailed anatomical location information.
-- ✅ Wound ROIs are cropped using a developed localizer, and locations are annotated by wound professionals using a custom body map.
+- ✅ Wound ROIs are cropped using a developed localizer, and locations are annotated by wound professionals using a
+  custom body map.
 - ✅ Captured over a two-year clinical period, providing realistic clinical variance.
 - 📚 Required to cite the original *Scientific Reports* publications when using this dataset.
 - 🔐 License: Check repository for specific terms (typically academic/research use).

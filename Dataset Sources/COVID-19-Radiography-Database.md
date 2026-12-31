@@ -1,7 +1,7 @@
 ### 🫁 COVID-19 Radiography Database
 
-**Study**: Chowdhury, M. E. H., Rahman, T., Khandakar, A., Mazhar, R., Kadir, M. A., Mahbub, Z. B., ... & Islam, M. T. (
-2020). Can AI help in screening Viral and COVID-19 pneumonia?. *IEEE Access*, 8, 132665-132676.
+**Study**: Chowdhury, M. E. H., Rahman, T., Khandakar, A., Mazhar, R., Kadir, M. A., Mahbub, Z. B., ... & Islam, M. T.
+(2020). Can AI help in screening Viral and COVID-19 pneumonia?. *IEEE Access*, 8, 132665-132676.
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
 | Metadata                | Details                                                                     |
@@ -10,17 +10,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/tawsifurrahman/covid19-radiography-database |
 | **🫁 Target Organ**     | Lungs / Chest                                                               |
 | **📅 Last Accessed**    | June 26, 2026                                                               |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🎭 Segmentation                              |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🎭 Segmentation                               |
 | **📐 Image Size**       | 299 × 299 pixels (fixed)                                                    |
 | **📁 Data Format**      | PNG (.png) for images and masks, XLSX (.xlsx) for metadata                  |
-| **👥 Demographics**     | ❌ Not included (de-identified)                                              |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                      |
+| **👥 Demographics**     | ❌ Not included (de-identified)                                             |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                     |
 
 #### 📊 Dataset Composition
 
 | Category                   | Details                                                  |
 |----------------------------|----------------------------------------------------------|
-| **🖼️ Total Images**       | 21,165 chest X-ray images                                |
+| **🖼️ Total Images**        | 21,165 chest X-ray images                                |
 | **🏥 Imaging Modality**    | Radiographic X-ray                                       |
 | **🎨 Color Format**        | PNG (Grayscale / RGB)                                    |
 | **🏥 Source Institutions** | Qatar University, University of Dhaka, and collaborators |
@@ -40,7 +40,7 @@
 | Class              | Image Count | Description                                 |
 |--------------------|-------------|---------------------------------------------|
 | 🦠 COVID-19        | 3,616       | Positive cases of SARS-CoV-2 infection      |
-| ✅ Normal           | 10,192      | Healthy lung scans                          |
+| ✅ Normal          | 10,192      | Healthy lung scans                          |
 | 🫁 Lung Opacity    | 6,012       | Non-COVID lung infections (e.g., bacterial) |
 | 🦠 Viral Pneumonia | 1,345       | Viral pneumonia cases                       |
 | **Total**          | **21,165**  | —                                           |
@@ -71,12 +71,16 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Load directory structure**: Utilize framework-native utilities to ingest the `COVID`, `Lung_Opacity`, `Normal`, and `Viral Pneumonia` subfolders.
+1. **Load directory structure**: Utilize framework-native utilities to ingest the `COVID`, `Lung_Opacity`, `Normal`, and
+   `Viral Pneumonia` subfolders.
 2. **Standardize input format**: Confirm uniform 299×299 dimensions; convert to single-channel grayscale if desired.
-3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
+3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
+   deviation.
 4. **Load segmentation masks**: Align lung mask PNGs with their corresponding X-ray images for segmentation tasks.
-5. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model generalization.
-6. **Stratified evaluation**: Report per-class precision, recall, F1-score, and AUC-ROC to assess performance given the class imbalance.
+5. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model
+   generalization.
+6. **Stratified evaluation**: Report per-class precision, recall, F1-score, and AUC-ROC to assess performance given the
+   class imbalance.
 
 #### 🔗 Associated Resources
 
@@ -84,7 +88,8 @@
 - **Related Dataset**: COVID-QU-Ex Dataset (33,920 images with lung masks)
 - **Related Publications**:
     - Chowdhury, M. E. H., et al. (2020). "Can AI help in screening Viral and COVID-19 pneumonia?" *IEEE Access*.
-    - Rahman, T., et al. (2020). "Exploring the Effect of Image Enhancement Techniques on COVID-19 Detection using Chest X-ray Images."
+    - Rahman, T., et al. (2020). "Exploring the Effect of Image Enhancement Techniques on COVID-19 Detection using Chest
+      X-ray Images."
 
 #### 📚 Citation
 
@@ -112,4 +117,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

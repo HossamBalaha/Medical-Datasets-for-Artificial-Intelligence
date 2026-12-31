@@ -4,23 +4,23 @@
 for urinary tract infections. RODARE.
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata | Details |
-|-------------------------|-------------------------------------------------------------------------|
+| Metadata                | Details                                                |
+|-------------------------|--------------------------------------------------------|
 | **📛 Title**            | Clinical Urine Microscopy for Urinary Tract Infections |
-| **🔗 Source**           | https://rodare.hzdr.de/record/2473                                      |
-| **🧫 Target Organ**    | Urine / Cellular |
-| **📅 Last Accessed**    | June 30, 2026 |
-| **🎯 Supported Tasks**  | 🎭 Semantic Segmentation (Binary & Multi-class)                         |
-| **📐 Image Size**       | 1392 × 1040 pixels (fixed)                                              |
-| **📁 Data Format**      | 16-bit TIFF (images and masks)                                          |
-| **👥 Demographics**     | ✅ Symptomatic UTI patients |
-| **🔄 Train/Test Split** | ❌ Not provided (300 images total)                                       |
+| **🔗 Source**           | https://rodare.hzdr.de/record/2473                     |
+| **🧫 Target Organ**     | Urine / Cellular                                       |
+| **📅 Last Accessed**    | June 30, 2026                                          |
+| **🎯 Supported Tasks**  | 🎭 Semantic Segmentation (Binary & Multi-class)        |
+| **📐 Image Size**       | 1392 × 1040 pixels (fixed)                             |
+| **📁 Data Format**      | 16-bit TIFF (images and masks)                         |
+| **👥 Demographics**     | ✅ Symptomatic UTI patients                            |
+| **🔄 Train/Test Split** | ❌ Not provided (300 images total)                     |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                   |
 |---------------------------|-------------------------------------------|
-| **🖼️ Total Images**      | 300 brightfield microscopy images         |
+| **🖼️ Total Images**       | 300 brightfield microscopy images         |
 | **🏥 Imaging Modality**   | Brightfield microscopy (x20 objective)    |
 | **🎨 Color Format**       | 16-bit RGB                                |
 | **📦 Total Size**         | ~2.3 GB (compressed)                      |
@@ -61,7 +61,8 @@ for urinary tract infections. RODARE.
 1. **Load TIFF files**: Use libraries supporting 16-bit TIFF (e.g., `tifffile`, `Pillow`).
 2. **Standardize resolution**: Resize or extract patches to model-compatible dimensions (e.g., 512x512).
 3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and elastic deformations; preserve cellular integrity.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and elastic deformations; preserve cellular
+   integrity.
 5. **Stratified evaluation**: Report Dice/IoU for each class, especially for rare classes like EPC sheets.
 
 #### 🔗 Associated Resources

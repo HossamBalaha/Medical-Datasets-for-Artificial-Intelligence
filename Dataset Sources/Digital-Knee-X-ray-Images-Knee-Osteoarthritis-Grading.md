@@ -10,22 +10,22 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/orvile/digital-knee-x-ray-images                  |
 | **🦴 Target Organ**     | Knee Joint                                                                        |
 | **📅 Last Accessed**    | May 24, 2026                                                                      |
-| **🎯 Supported Tasks**  | 🏷️ Ordinal Classification (Kellgren–Lawrence Grading)                            |
+| **🎯 Supported Tasks**  | 🏷️ Ordinal Classification (Kellgren–Lawrence Grading)                             |
 | **📐 Image Size**       | Variable (8-bit grayscale; original acquisition via PROTEC PRS 500E)              |
 | **📁 Data Format**      | JPEG/PNG (.jpg/.png); annotations in filenames or `Digital Knee X-ray Images.csv` |
-| **👥 Demographics**     | ❌ Not included (de-identified clinical images)                                    |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                            |
+| **👥 Demographics**     | ❌ Not included (de-identified clinical images)                                   |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                           |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                                           |
 |---------------------------|-------------------------------------------------------------------|
-| **🖼️ Total Images**      | 1,650 digital knee X-ray images                                   |
+| **🖼️ Total Images**       | 1,650 digital knee X-ray images                                   |
 | **🏥 Imaging Modality**   | Radiographic X-ray (anteroposterior knee views)                   |
 | **🎨 Color Format**       | Grayscale, 8-bit depth                                            |
 | **📦 Total Size**         | ~121.67 MB (compressed)                                           |
 | **🏫 Source Institution** | Rani Channamma University, India                                  |
-| **👨‍⚕️ Annotation**      | Dual-expert labeling using Kellgren–Lawrence (K&L) grading system |
+| **👨‍⚕️ Annotation**         | Dual-expert labeling using Kellgren–Lawrence (K&L) grading system |
 
 #### 🏷️ Classification Task Details
 
@@ -38,13 +38,14 @@
 | 🟡 1      | Doubtful | Doubtful joint space narrowing, possible osteophytes                         | 477                           |
 | 🟠 2      | Mild     | Definite osteophytes, possible joint space narrowing                         | 232                           |
 | 🔴 3      | Moderate | Multiple osteophytes, definite joint space narrowing, sclerosis              | 221                           |
-| ⚫ 4       | Severe   | Large osteophytes, marked joint space narrowing, severe sclerosis, deformity | 206                           |
+| ⚫ 4      | Severe   | Large osteophytes, marked joint space narrowing, severe sclerosis, deformity | 206                           |
 
 **📊 Annotation Protocol**:
 
 - Each image manually labeled by **two independent medical experts** using the Kellgren–Lawrence grading system [[2]]
 - Annotations stored either in image filenames or in the companion metadata file `Digital Knee X-ray Images.csv`
-- Dataset includes two expert annotation directories: `MedicalExpert-I` and `MedicalExpert-II` for inter-rater reliability studies
+- Dataset includes two expert annotation directories: `MedicalExpert-I` and `MedicalExpert-II` for inter-rater
+  reliability studies
 
 #### 💡 Usage Notes
 
@@ -67,20 +68,26 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Load directory structure**: Utilize framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) to ingest grade-labeled subfolders.
-2. **Standardize input format**: Convert all images to fixed resolution (e.g., 224×224 or 512×512) while preserving aspect ratio.
+1. **Load directory structure**: Utilize framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) to ingest
+   grade-labeled subfolders.
+2. **Standardize input format**: Convert all images to fixed resolution (e.g., 224×224 or 512×512) while preserving
+   aspect ratio.
 3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and mild intensity jittering; avoid transformations that distort anatomical landmarks.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and mild intensity jittering; avoid transformations
+   that distort anatomical landmarks.
 5. **Ordinal encoding**: Encode K&L grades as ordered integers (0–4) or use one-hot vectors with ordinal constraints.
-6. **Stratified evaluation**: Report per-grade precision, recall, F1-score, and ordinal-aware metrics (e.g., weighted kappa, mean absolute error).
+6. **Stratified evaluation**: Report per-grade precision, recall, F1-score, and ordinal-aware metrics (e.g., weighted
+   kappa, mean absolute error).
 
 #### 🔗 Associated Resources
 
 - **Kaggle Repository**: https://www.kaggle.com/datasets/orvile/digital-knee-x-ray-images
 - **Mendeley Data **(Primary Source): https://data.mendeley.com/datasets/t9ndx37v5h/1 [[5]]
 - **Related Publications**:
-    - Gornale, S. S., Patravali, P. U., & Hiremath, P. S. (2020). A Comprehensive Digital Knee X-ray Image Dataset for the Assessment of Osteoarthritis. *JSM Biomedical Imaging Data Papers*.
-    - Kellgren, J. H., & Lawrence, J. S. (1957). Radiological assessment of osteo-arthrosis. *Annals of the Rheumatic Diseases*.
+    - Gornale, S. S., Patravali, P. U., & Hiremath, P. S. (2020). A Comprehensive Digital Knee X-ray Image Dataset for
+      the Assessment of Osteoarthritis. *JSM Biomedical Imaging Data Papers*.
+    - Kellgren, J. H., & Lawrence, J. S. (1957). Radiological assessment of osteo-arthrosis. *Annals of the Rheumatic
+      Diseases*.
 - **Related Datasets**:
     - [Knee Osteoarthritis Dataset with KL Grading - 2018](https://www.kaggle.com/datasets/tommyngx/knee-osteoarthritis-dataset-with-kl-grading-2018)
     - [Multi-Class Knee Osteoporosis X-Ray Dataset](https://www.kaggle.com/datasets/mohamedgobara/multi-class-knee-osteoporosis-x-ray-dataset)
@@ -102,4 +109,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

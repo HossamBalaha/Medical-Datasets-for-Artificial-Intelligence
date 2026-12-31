@@ -4,15 +4,15 @@
 Classification and Adenoma Dysplasia Grading. IEEE ICIP.
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                                                |
-|-------------------------|------------------------------------------------------------------------|
-| **📛 Title**            | UNITOPATHO: Colorectal Polyps Classification and Adenoma Dysplasia     |
-| **🔗 Source**           | https://ieee-dataport.org/open-access/unitopatho                       |
-| **🩺 Target Organ**     | Colorectal / Colon                                                     |
-| **📅 Last Accessed**    | August 27, 2026                                                        |
-| **🎯 Supported Tasks**  | 🏷️ Multi-class Classification, 📊 Dysplasia Grading                   |
-| **📐 Image Size**       | Variable (Patches extracted at 800 and 7000 µm/px resolutions)         |
-| **📁 Data Format**      | PNG images + Metadata (CSV)                                            |
+| Metadata                | Details                                                                 |
+|-------------------------|-------------------------------------------------------------------------|
+| **📛 Title**            | UNITOPATHO: Colorectal Polyps Classification and Adenoma Dysplasia      |
+| **🔗 Source**           | https://ieee-dataport.org/open-access/unitopatho                        |
+| **🩺 Target Organ**     | Colorectal / Colon                                                      |
+| **📅 Last Accessed**    | August 27, 2026                                                         |
+| **🎯 Supported Tasks**  | 🏷️ Multi-class Classification, 📊 Dysplasia Grading                     |
+| **📐 Image Size**       | Variable (Patches extracted at 800 and 7000 µm/px resolutions)          |
+| **📁 Data Format**      | PNG images + Metadata (CSV)                                             |
 | **👥 Demographics**     | ❌ Not included (Patient-level anonymized)                              |
 | **🔄 Train/Test Split** | ❌ Not explicitly provided (CSV contains metadata for custom splitting) |
 
@@ -20,7 +20,7 @@ Classification and Adenoma Dysplasia Grading. IEEE ICIP.
 
 | Category                | Details                                                       |
 |-------------------------|---------------------------------------------------------------|
-| **🖼️ Total Images**    | 9,536 H&E-stained image patches                               |
+| **🖼️ Total Images**     | 9,536 H&E-stained image patches                               |
 | **🏥 Imaging Modality** | Histopathology (H&E-stained, 20× magnification, 0.4415 µm/px) |
 | **📦 Total Size**       | ~274.98 GB (Compressed)                                       |
 | **🏥 Source**           | University of Turin (Hamamatsu Nanozoomer S210 scanner)       |
@@ -53,11 +53,14 @@ Classification and Adenoma Dysplasia Grading. IEEE ICIP.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Metadata Parsing**: Load the provided CSV files to map image IDs to their respective labels, WSI references, and coordinates.
+1. **Metadata Parsing**: Load the provided CSV files to map image IDs to their respective labels, WSI references, and
+   coordinates.
 2. **Patient/WSI-aware Splitting**: Group data by `reference WSI` before splitting to guarantee no data leakage.
-3. **Color Normalization**: Apply stain normalization to standardize the H&E appearance across different scanner batches.
+3. **Color Normalization**: Apply stain normalization to standardize the H&E appearance across different scanner
+   batches.
 4. **Standardize input format**: Resize patches to a fixed dimension (e.g., 224x224 or 256x256) and convert to tensors.
-5. **Augmentation**: Apply random rotations (90°, 180°, 270°) and flips, which are highly effective and clinically valid for histopathology patches.
+5. **Augmentation**: Apply random rotations (90°, 180°, 270°) and flips, which are highly effective and clinically valid
+   for histopathology patches.
 
 #### 📚 Citation
 

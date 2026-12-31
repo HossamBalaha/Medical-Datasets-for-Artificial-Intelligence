@@ -10,17 +10,17 @@ Detection. MMSys.
 | **🔗 Source**           | https://www.kaggle.com/datasets/plhalvorsen/kvasir-v2-a-gastrointestinal-tract-dataset |
 | **🩺 Target Organ**     | Gastrointestinal Tract                                                                 |
 | **📅 Last Accessed**    | August 05, 2026                                                                        |
-| **🎯 Supported Tasks**  | 🏷️ Classification, 🔍 Content-Based Retrieval                                         |
+| **🎯 Supported Tasks**  | 🏷️ Classification, 🔍 Content-Based Retrieval                                          |
 | **📐 Image Size**       | Variable (720x576 to 1920x1072 pixels)                                                 |
 | **📁 Data Format**      | Images (JPG/PNG) organized in class-specific directories                               |
-| **👥 Demographics**     | ❌ Not included (de-identified endoscopic footage)                                      |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                 |
+| **👥 Demographics**     | ❌ Not included (de-identified endoscopic footage)                                     |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                     |
 |-------------------------|---------------------------------------------|
-| **🖼️ Total Images**    | 8,000 images (1,000 per class)              |
+| **🖼️ Total Images**     | 8,000 images (1,000 per class)              |
 | **🔬 Imaging Modality** | Endoscopy (Optical imaging of the GI tract) |
 | **📦 Total Size**       | ~2.52 GB                                    |
 | **📦 Data Sources**     | SimulaMet / Oslo University Hospital        |
@@ -45,16 +45,18 @@ Detection. MMSys.
 | Aspect                     | Recommendation                                                                                                       |
 |----------------------------|----------------------------------------------------------------------------------------------------------------------|
 | **📐 Resolution Variance** | Images vary significantly in resolution; uniform resizing is mandatory.                                              |
-| **🖼️ Picture-in-Picture** | Some images contain a green ScopeGuide overlay; consider masking or cropping this region to prevent model confusion. |
+| **🖼️ Picture-in-Picture**  | Some images contain a green ScopeGuide overlay; consider masking or cropping this region to prevent model confusion. |
 | **🧪 Validation Strategy** | Use stratified k-fold cross-validation to ensure balanced evaluation across all 8 classes.                           |
 
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Directory Ingestion**: Use framework-native utilities (e.g., `ImageFolder`) to load the class-specific directories.
-2. **Overlay Masking**: Detect and crop or blur the green ScopeGuide picture-in-picture overlay in the corner of specific images.
+2. **Overlay Masking**: Detect and crop or blur the green ScopeGuide picture-in-picture overlay in the corner of
+   specific images.
 3. **Standardization**: Resize all images to a fixed dimension (e.g., 224x224 or 299x299).
 4. **Normalization**: Apply ImageNet mean and standard deviation normalization for transfer learning.
-5. **Augmentation**: Apply color jittering and geometric transformations to improve robustness against varying endoscopic lighting conditions.
+5. **Augmentation**: Apply color jittering and geometric transformations to improve robustness against varying
+   endoscopic lighting conditions.
 
 #### 📚 Citation
 

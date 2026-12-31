@@ -11,11 +11,11 @@ Annotated dataset for brain tumor segmentation and classification. Scientific Da
 | **🔗 Source**           | https://www.kaggle.com/datasets/briscdataset/brisc2025/                             |
 | **🧠 Target Organ**     | Brain                                                                               |
 | **📅 Last Accessed**    | March 28, 2026                                                                      |
-| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation                                                 |
+| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation                                                  |
 | **📐 Image Size**       | 512 x 512 pixels                                                                    |
 | **📁 Data Format**      | JPG (.jpg) for images, PNG (.png) for masks                                         |
-| **👥 Demographics**     | ❌ Not included                                                                      |
-| **🔄 Train/Test Split** | ✅ Yes                                                                               |
+| **👥 Demographics**     | ❌ Not included                                                                     |
+| **🔄 Train/Test Split** | ✅ Yes                                                                              |
 
 #### 🏷️ Classification Task Details
 
@@ -64,4 +64,3 @@ Annotated dataset for brain tumor segmentation and classification. Scientific Da
 - 📚 Recommended to cite the original Figshare repository when using this dataset in publications
 
 ---
-

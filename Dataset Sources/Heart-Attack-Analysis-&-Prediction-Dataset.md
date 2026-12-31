@@ -9,11 +9,11 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/sonialikhan/heart-attack-analysis-and-prediction-dataset |
 | **❤️ Target Organ**     | Heart / Cardiovascular                                                                   |
 | **📅 Last Accessed**    | June 30, 2026                                                                            |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                                                |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                                                 |
 | **📐 Image Size**       | N/A (Tabular data)                                                                       |
 | **📁 Data Format**      | CSV                                                                                      |
-| **👥 Demographics**     | ✅ Age, Sex                                                                               |
-| **🔄 Train/Test Split** | ❌ Not provided (303 observations)                                                        |
+| **👥 Demographics**     | ✅ Age, Sex                                                                              |
+| **🔄 Train/Test Split** | ❌ Not provided (303 observations)                                                       |
 
 #### 📊 Dataset Composition
 
@@ -76,4 +76,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

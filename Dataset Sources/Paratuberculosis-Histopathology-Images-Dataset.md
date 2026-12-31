@@ -11,22 +11,22 @@ Data, V3.
 | **🔗 Source**           | https://data.mendeley.com/datasets/zjhymwjtxv/3                                               |
 | **🐄 Target Organ**     | Intestinal Tissue (Veterinary Pathology)                                                      |
 | **📅 Last Accessed**    | May 24, 2026                                                                                  |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification (Normal vs. Infected)                                               |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification (Normal vs. Infected)                                                |
 | **📐 Image Size**       | Variable (histopathology slides; standardization recommended)                                 |
 | **📁 Data Format**      | Image files (format unspecified; typical: JPG/PNG); optional scale-bar variants in `ImagesS/` |
-| **👥 Demographics**     | ❌ Not included (veterinary tissue samples; de-identified)                                     |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                        |
+| **👥 Demographics**     | ❌ Not included (veterinary tissue samples; de-identified)                                    |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                       |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                                                     |
 |---------------------------|-----------------------------------------------------------------------------|
-| **🖼️ Total Images**      | 366 histopathology images of intestinal tissue                              |
+| **🖼️ Total Images**       | 366 histopathology images of intestinal tissue                              |
 | **🔬 Imaging Modality**   | Brightfield histopathology (H&E-stained tissue sections)                    |
 | **🎨 Color Format**       | RGB (typical for histopathology)                                            |
 | **📦 Total Size**         | ~28.6 MB (compressed)                                                       |
 | **🏫 Source Institution** | Jordan University of Science and Technology, Faculty of Veterinary Medicine |
-| **👨‍⚕️ Annotation**      | Expert veterinary pathologist-labeled binary classes                        |
+| **👨‍⚕️ Annotation**         | Expert veterinary pathologist-labeled binary classes                        |
 
 #### 🏷️ Classification Task Details
 
@@ -35,7 +35,7 @@ Data, V3.
 
 | Class Label | Description                                                          | Image Count | Clinical Interpretation                    |
 |-------------|----------------------------------------------------------------------|-------------|--------------------------------------------|
-| ✅ Negative  | Normal intestinal tissue                                             | 157         | No evidence of paratuberculosis            |
+| ✅ Negative | Normal intestinal tissue                                             | 157         | No evidence of paratuberculosis            |
 | ⚠️ Positive | Tissue infected with *Mycobacterium avium* subsp. *paratuberculosis* | 209         | Histopathological signs of Johne's disease |
 
 **📊 Dataset Distribution**:
@@ -74,23 +74,31 @@ Data, V3.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Download and extract**: Obtain dataset from Mendeley Data; choose between standard images or `ImagesS/` scale-bar variants based on research needs.
-2. **Organize directory structure**: Arrange images into class-labeled subfolders (e.g., `Negative/`, `Positive/`) for framework-native data loading.
-3. **Standardize geometry**: Resize images to uniform dimensions (e.g., 224×224 or 512×512) while preserving aspect ratio.
+1. **Download and extract**: Obtain dataset from Mendeley Data; choose between standard images or `ImagesS/` scale-bar
+   variants based on research needs.
+2. **Organize directory structure**: Arrange images into class-labeled subfolders (e.g., `Negative/`, `Positive/`) for
+   framework-native data loading.
+3. **Standardize geometry**: Resize images to uniform dimensions (e.g., 224×224 or 512×512) while preserving aspect
+   ratio.
 4. **Color normalization**: Apply stain normalization to mitigate inter-slide H&E staining variability.
-5. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve histological feature integrity.
-6. **Stratified splitting**: Partition data with stratification to maintain class balance across train/validation/test sets.
-7. **Evaluation metrics**: Report sensitivity, specificity, AUC-ROC, and F1-score; include confusion matrices to assess diagnostic performance.
+5. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve
+   histological feature integrity.
+6. **Stratified splitting**: Partition data with stratification to maintain class balance across train/validation/test
+   sets.
+7. **Evaluation metrics**: Report sensitivity, specificity, AUC-ROC, and F1-score; include confusion matrices to assess
+   diagnostic performance.
 
 #### 🔗 Associated Resources
 
 - **Mendeley Data Repository**: https://data.mendeley.com/datasets/zjhymwjtxv/3
 - **Institutional Affiliation**: Jordan University of Science and Technology, Faculty of Veterinary Medicine
 - **Related Publications**:
-    - Hananeh, W., & Fraiwan, M. (2025). "A dataset of histopathology images of paratuberculosis disease." *Mendeley Data*, V3.
+    - Hananeh, W., & Fraiwan, M. (2025). "A dataset of histopathology images of paratuberculosis disease." *Mendeley
+      Data*, V3.
     - Relevant veterinary pathology literature on Johne's disease diagnosis and histopathological features.
 - **Related Datasets**:
-    - [Dartmouth Kidney Cancer Histology Dataset](https://bmirds.github.io/KidneyCancer/) (human histopathology classification)
+    - [Dartmouth Kidney Cancer Histology Dataset](https://bmirds.github.io/KidneyCancer/) (human histopathology
+      classification)
     - [CRC-HGD-v1](https://data.mendeley.com/datasets/yfp5sfj47m/2) (colorectal grading)
 
 #### 📚 Citation
@@ -110,4 +118,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

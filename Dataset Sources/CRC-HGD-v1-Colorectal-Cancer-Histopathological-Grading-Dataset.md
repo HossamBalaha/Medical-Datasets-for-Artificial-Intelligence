@@ -11,17 +11,17 @@ CRC-HGD-v1: A Histopathological Image Dataset for Grading Colorectal Cancer. *Me
 | **🔗 Source**           | https://data.mendeley.com/datasets/yfp5sfj47m/2                 |
 | **🩺 Target Organ**     | Colorectal / Colon                                              |
 | **📅 Last Accessed**    | April 11, 2026                                                  |
-| **🎯 Supported Tasks**  | 🏷️ Classification (Ordinal Grading)                            |
+| **🎯 Supported Tasks**  | 🏷️ Classification (Ordinal Grading)                             |
 | **📐 Image Size**       | Variable (multi-magnification: 4x, 10x, 20x, 40x)               |
 | **📁 Data Format**      | Image files (format unspecified; typical: JPG/PNG)              |
-| **👥 Demographics**     | ❌ Not included                                                  |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)          |
+| **👥 Demographics**     | ❌ Not included                                                 |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)         |
 
 #### 📊 Dataset Composition
 
 | Category                    | Details                                                  |
 |-----------------------------|----------------------------------------------------------|
-| **🖼️ Total Images**        | 1,899 histopathological images                           |
+| **🖼️ Total Images**         | 1,899 histopathological images                           |
 | **🔬 Imaging Modality**     | Brightfield histopathology (H&E-stained tissue sections) |
 | **🔍 Magnification Levels** | 4x, 10x, 20x, 40x (multi-scale coverage)                 |
 | **📦 Total Size**           | ~457 MB (compressed)                                     |
@@ -73,18 +73,22 @@ CRC-HGD-v1: A Histopathological Image Dataset for Grading Colorectal Cancer. *Me
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Organize directory structure**: Group images by grade and magnification level for efficient data loading.
-2. **Standardize resolution**: Resize images to a uniform dimension (e.g., 224x224 or 512x512) while preserving aspect ratio.
+2. **Standardize resolution**: Resize images to a uniform dimension (e.g., 224x224 or 512x512) while preserving aspect
+   ratio.
 3. **Color normalization**: Apply stain normalization (e.g., Macenko method) to reduce inter-slide variability.
-4. **Magnification-aware augmentation**: Apply rotation, flipping, and intensity adjustments; avoid operations that distort histological features.
+4. **Magnification-aware augmentation**: Apply rotation, flipping, and intensity adjustments; avoid operations that
+   distort histological features.
 5. **Stratified splitting**: Partition data by specimen (not image) to prevent data leakage across train/test sets.
 6. **Ordinal encoding**: Encode grades as ordered integers (0, 1, 2) or use one-hot vectors with ordinal constraints.
-7. **Evaluation metrics**: Report per-class precision/recall alongside ordinal-aware metrics (e.g., weighted kappa, mean absolute error).
+7. **Evaluation metrics**: Report per-class precision/recall alongside ordinal-aware metrics (e.g., weighted kappa, mean
+   absolute error).
 
 #### 🔗 Associated Resources
 
 - **Dataset Homepage**: https://data.mendeley.com/datasets/yfp5sfj47m/2
 - **Query Portal**: https://databiox.com (for updates and support)
-- **Related Work**: Consider cross-referencing with other colorectal histopathology datasets (e.g., CRC-VAL-HE-7K, PatchGastricADC22)
+- **Related Work**: Consider cross-referencing with other colorectal histopathology datasets (e.g., CRC-VAL-HE-7K,
+  PatchGastricADC22)
 
 #### 📚 Citation
 
@@ -103,4 +107,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

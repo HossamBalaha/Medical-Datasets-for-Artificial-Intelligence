@@ -11,21 +11,21 @@ Dataset. Kaggle.
 | **🔗 Source**           | https://www.kaggle.com/datasets/orvile/gastrovision-gastrointestinal-disease-detection |
 | **🩺 Target Organ**     | Gastrointestinal Tract (Esophagus, Stomach, Small Bowel, Colon, Rectum)                |
 | **📅 Last Accessed**    | May 08, 2026                                                                           |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                          |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                           |
 | **📐 Image Size**       | Variable (endoscopy frames; standardization recommended)                               |
 | **📁 Data Format**      | JPEG/PNG (.jpg/.png) organized in class-labeled subdirectories                         |
-| **👥 Demographics**     | ❌ Not included (de-identified clinical endoscopy footage)                              |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                 |
+| **👥 Demographics**     | ❌ Not included (de-identified clinical endoscopy footage)                             |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                |
 
 #### 📊 Dataset Composition
 
 | Category                   | Details                                                                    |
 |----------------------------|----------------------------------------------------------------------------|
-| **🖼️ Total Images**       | 8,000 gastrointestinal endoscopy images                                    |
+| **🖼️ Total Images**        | 8,000 gastrointestinal endoscopy images                                    |
 | **🔬 Imaging Modality**    | White-light endoscopy (WLE) and narrow-band imaging (NBI) frames           |
 | **🏥 Source Institutions** | Baerum Hospital (Norway), Karolinska University Hospital (Sweden)          |
 | **📦 File Structure**      | 27 class-labeled directories + Google Drive download (~1.81 GB compressed) |
-| **👨‍⚕️ Annotation**       | Expert endoscopist-verified labels                                         |
+| **👨‍⚕️ Annotation**          | Expert endoscopist-verified labels                                         |
 
 #### 🏷️ Classification Task Details
 
@@ -33,47 +33,51 @@ Dataset. Kaggle.
 - **Number of Classes**: 2️⃣7️⃣ organized into four conceptual groups:
 
 **🔍 Anatomical Landmarks **(10 classes)
-| Class | Image Count | Description |
-|-------|-------------|-------------|
-| Cecum | 113 | Ileocecal region identification |
-| Duodenal bulb | 205 | First part of duodenum |
-| Gastroesophageal_junction_normal z-line | 330 | GEJ landmark |
-| Ileocecal valve | 200 | Valve between ileum and cecum |
-| Pylorus | 393 | Gastric outlet |
-| Retroflex rectum | 67 | Rectal view in retroflexion |
-| Small bowel_terminal ileum | 846 | Distal small intestine |
-| Normal esophagus | 140 | Healthy esophageal mucosa |
-| Normal stomach | 969 | Healthy gastric mucosa |
-| Normal mucosa and vascular pattern in the large bowel | 1,467 | Healthy colonic mucosa |
+
+| Class                                                 | Image Count | Description                     |
+|-------------------------------------------------------|-------------|---------------------------------|
+| Cecum                                                 | 113         | Ileocecal region identification |
+| Duodenal bulb                                         | 205         | First part of duodenum          |
+| Gastroesophageal_junction_normal z-line               | 330         | GEJ landmark                    |
+| Ileocecal valve                                       | 200         | Valve between ileum and cecum   |
+| Pylorus                                               | 393         | Gastric outlet                  |
+| Retroflex rectum                                      | 67          | Rectal view in retroflexion     |
+| Small bowel_terminal ileum                            | 846         | Distal small intestine          |
+| Normal esophagus                                      | 140         | Healthy esophageal mucosa       |
+| Normal stomach                                        | 969         | Healthy gastric mucosa          |
+| Normal mucosa and vascular pattern in the large bowel | 1,467       | Healthy colonic mucosa          |
 
 **⚠️ Pathological Findings **(11 classes)
-| Class | Image Count | Description |
-|-------|-------------|-------------|
-| Angiectasia | 17 | Vascular ectasia/bleeding source |
-| Barretts esophagus | 95 | Metaplastic esophageal epithelium |
-| Blood in lumen | 171 | Active or recent hemorrhage |
-| Colon diverticula | 29 | Colonic outpouchings |
-| Colorectal cancer | 139 | Malignant colonic lesions |
-| Erythema | 15 | Mucosal inflammation/redness |
-| Esophageal varices | 7 | Dilated submucosal veins |
-| Esophagitis | 107 | Esophageal inflammation |
-| Gastric polyps | 65 | Gastric mucosal protrusions |
-| Mucosal inflammation large bowel | 29 | Colonic inflammatory changes |
-| Ulcer | 6 | Mucosal defect with fibrinous base |
+
+| Class                            | Image Count | Description                        |
+|----------------------------------|-------------|------------------------------------|
+| Angiectasia                      | 17          | Vascular ectasia/bleeding source   |
+| Barretts esophagus               | 95          | Metaplastic esophageal epithelium  |
+| Blood in lumen                   | 171         | Active or recent hemorrhage        |
+| Colon diverticula                | 29          | Colonic outpouchings               |
+| Colorectal cancer                | 139         | Malignant colonic lesions          |
+| Erythema                         | 15          | Mucosal inflammation/redness       |
+| Esophageal varices               | 7           | Dilated submucosal veins           |
+| Esophagitis                      | 107         | Esophageal inflammation            |
+| Gastric polyps                   | 65          | Gastric mucosal protrusions        |
+| Mucosal inflammation large bowel | 29          | Colonic inflammatory changes       |
+| Ulcer                            | 6           | Mucosal defect with fibrinous base |
 
 **🩺 Polyp-Related Interventions **(5 classes)
-| Class | Image Count | Description |
-|-------|-------------|-------------|
-| Colon polyps | 820 | Untreated colonic polyps |
-| Dyed-lifted-polyps | 141 | Polyps prepared for resection |
-| Dyed-resection-margins | 246 | Post-resection margin assessment |
-| Resected polyps | 92 | Removed polyp specimens |
-| Resection margins | 25 | Margins after polypectomy |
+
+| Class                  | Image Count | Description                      |
+|------------------------|-------------|----------------------------------|
+| Colon polyps           | 820         | Untreated colonic polyps         |
+| Dyed-lifted-polyps     | 141         | Polyps prepared for resection    |
+| Dyed-resection-margins | 246         | Post-resection margin assessment |
+| Resected polyps        | 92          | Removed polyp specimens          |
+| Resection margins      | 25          | Margins after polypectomy        |
 
 **🛠️ Procedural/Accessory **(1 class)
-| Class | Image Count | Description |
-|-------|-------------|-------------|
-| Accessory tools | 1,266 | Endoscopic instruments, caps, clips |
+
+| Class           | Image Count | Description                         |
+|-----------------|-------------|-------------------------------------|
+| Accessory tools | 1,266       | Endoscopic instruments, caps, clips |
 
 **📊 Class Distribution Summary**:
 
@@ -113,11 +117,16 @@ Dataset. Kaggle.
 
 1. **Download and extract**: Access via Google Drive link; unzip into structured directory preserving class subfolders.
 2. **Filter optional classes**: Optionally exclude "Accessory tools" if focus is purely on diagnostic classification.
-3. **Standardize geometry**: Resize all images to uniform dimensions (e.g., 256×256 or 512×512) while preserving aspect ratio.
-4. **Color normalization**: Apply histogram equalization or adaptive contrast enhancement to mitigate endoscope-specific color variation.
-5. **Class-aware augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; apply stronger augmentation to underrepresented classes.
-6. **Stratified splitting**: Partition data by class to maintain distribution balance; ensure no patient-level leakage if metadata permits.
-7. **Evaluation metrics**: Report macro-averaged precision, recall, and F1-score alongside per-class metrics to account for imbalance; consider hierarchical evaluation grouping related classes.
+3. **Standardize geometry**: Resize all images to uniform dimensions (e.g., 256×256 or 512×512) while preserving aspect
+   ratio.
+4. **Color normalization**: Apply histogram equalization or adaptive contrast enhancement to mitigate endoscope-specific
+   color variation.
+5. **Class-aware augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; apply
+   stronger augmentation to underrepresented classes.
+6. **Stratified splitting**: Partition data by class to maintain distribution balance; ensure no patient-level leakage
+   if metadata permits.
+7. **Evaluation metrics**: Report macro-averaged precision, recall, and F1-score alongside per-class metrics to account
+   for imbalance; consider hierarchical evaluation grouping related classes.
 
 #### 🔗 Associated Resources
 
@@ -145,4 +154,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

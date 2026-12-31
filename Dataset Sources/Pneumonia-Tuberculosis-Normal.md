@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/rupeshmahanty/pneumonia-tuberculosis-normal |
 | **🫁 Target Organ**     | Lungs / Chest                                                               |
 | **📅 Last Accessed**    | August 13, 2026                                                             |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                               |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                |
 | **📐 Image Size**       | Variable                                                                    |
 | **📁 Data Format**      | JPEG/PNG (.jpg/.png)                                                        |
-| **👥 Demographics**     | ❌ Not included                                                              |
-| **🔄 Train/Test Split** | ✅ Yes (Train and Test directories provided)                                 |
+| **👥 Demographics**     | ❌ Not included                                                             |
+| **🔄 Train/Test Split** | ✅ Yes (Train and Test directories provided)                                |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                         |
 |-------------------------|-------------------------------------------------|
-| **🖼️ Total Images**    | 2,213 files                                     |
+| **🖼️ Total Images**     | 2,213 files                                     |
 | **🏥 Imaging Modality** | Radiographic X-ray (Frontal chest views)        |
 | **📦 Total Size**       | ~598.06 MB                                      |
 | **🏥 Source**           | Aggregated from public chest X-ray repositories |
@@ -49,11 +49,15 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Load directory structure**: Utilize framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) to ingest labeled subfolders.
-2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed resolution.
-3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
+1. **Load directory structure**: Utilize framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) to ingest
+   labeled subfolders.
+2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed
+   resolution.
+3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
+   deviation.
 4. **Augmentation**: Incorporate rotation, flipping, and intensity jittering to improve model generalization.
-5. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score, AUC-ROC) to assess performance given potential class imbalances.
+5. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score, AUC-ROC) to assess performance
+   given potential class imbalances.
 
 #### 📚 Citation
 

@@ -26,7 +26,7 @@
         observer.unobserve(entry.target);
       }
     });
-  }, { "rootMargin": "0px 0px -8% 0px", "threshold": 0.06 });
+  }, {"rootMargin": "0px 0px -8% 0px", "threshold": 0.06});
   sections.forEach(function (section) {
     observer.observe(section);
   });

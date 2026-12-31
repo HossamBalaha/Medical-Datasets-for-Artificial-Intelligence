@@ -13,14 +13,14 @@ Digital Pathology Dataset for Breast Cancer Diagnosis [Data set]. Zenodo.
 | **🎯 Supported Tasks**  | 🎭 Segmentation (Tissue Region)                       |
 | **📐 Image Size**       | Variable (Whole Slide Images)                         |
 | **📁 Data Format**      | .svs (Aperio) in ZIP archives                         |
-| **👥 Demographics**     | ❌ Not included                                        |
-| **🔄 Train/Test Split** | ❌ Not provided                                        |
+| **👥 Demographics**     | ❌ Not included                                       |
+| **🔄 Train/Test Split** | ❌ Not provided                                       |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                                              |
 |---------------------------|----------------------------------------------------------------------|
-| **🖼️ Total Slides**      | 235 Whole Slide Images (WSIs)                                        |
+| **🖼️ Total Slides**       | 235 Whole Slide Images (WSIs)                                        |
 | **🔬 Imaging Modality**   | Brightfield histopathology (H&E and IHC stains)                      |
 | **📦 File Structure**     | 36 ZIP files for H&E (72 slides) + 55 ZIP files for IHC (163 slides) |
 | **🏥 Source Institution** | Bahçeşehir University Medical School, Turkey                         |
@@ -29,7 +29,8 @@ Digital Pathology Dataset for Breast Cancer Diagnosis [Data set]. Zenodo.
 
 - **Task Type**: Binary/Multi-class tissue region segmentation
 - **Annotation Targets**: Tissue regions vs. background in H&E and IHC stained slides
-- **Associated Code **: [Tissue Region Segmentation Code](https://github.com/sepidehnaghshineh/Tissue-region-segmentation-in-HE-and-IHC-stained-pathology-slides)
+- **Associated
+  Code **: [Tissue Region Segmentation Code](https://github.com/sepidehnaghshineh/Tissue-region-segmentation-in-HE-and-IHC-stained-pathology-slides)
 
 #### 💡 Usage Notes
 
@@ -58,7 +59,8 @@ Digital Pathology Dataset for Breast Cancer Diagnosis [Data set]. Zenodo.
 #### 🔗 Associated Resources
 
 - **Zenodo Repository**: https://zenodo.org/records/14131968
-- **Code Repository **: https://github.com/sepidehnaghshineh/Tissue-region-segmentation-in-HE-and-IHC-stained-pathology-slides
+- **Code
+  Repository **: https://github.com/sepidehnaghshineh/Tissue-region-segmentation-in-HE-and-IHC-stained-pathology-slides
 
 #### 📚 Citation
 
@@ -76,4 +78,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

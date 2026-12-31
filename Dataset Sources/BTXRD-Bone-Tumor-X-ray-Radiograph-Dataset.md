@@ -5,15 +5,15 @@ for the Classification, Localization, and segmentation of primary bone tumors. S
 
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                                              |
-|-------------------------|----------------------------------------------------------------------|
-| **📛 Title**            | BTXRD: Bone Tumor X-ray Radiograph Dataset                           |
-| **🔗 Source**           | https://doi.org/10.6084/m9.figshare.27865398                         |
-| **🦴 Target Organ**     | Bone (appendicular and axial skeleton)                               |
-| **📅 Last Accessed**    | March 28, 2026                                                       |
-| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation, 📍 Localization                 |
-| **📐 Image Size**       | Different sizes (to be standardized)                                 |
-| **📁 Data Format**      | JPEG (.jpeg) for images, LabelMe-format JSON (.json) annotations     |
+| Metadata                | Details                                                               |
+|-------------------------|-----------------------------------------------------------------------|
+| **📛 Title**            | BTXRD: Bone Tumor X-ray Radiograph Dataset                            |
+| **🔗 Source**           | https://doi.org/10.6084/m9.figshare.27865398                          |
+| **🦴 Target Organ**     | Bone (appendicular and axial skeleton)                                |
+| **📅 Last Accessed**    | March 28, 2026                                                        |
+| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation, 📍 Localization                   |
+| **📐 Image Size**       | Different sizes (to be standardized)                                  |
+| **📁 Data Format**      | JPEG (.jpeg) for images, LabelMe-format JSON (.json) annotations      |
 | **👥 Demographics**     | ✅ Age (3-88 yrs), Gender (M/F), Imaging center (inside dataset.xlsx) |
 | **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)               |
 
@@ -21,10 +21,10 @@ for the Classification, Localization, and segmentation of primary bone tumors. S
 
 | Category               | Details                                                              |
 |------------------------|----------------------------------------------------------------------|
-| **🖼️ Total Images**   | 3,746 radiographs (IMG000001-IMG003746)                              |
+| **🖼️ Total Images**    | 3,746 radiographs (IMG000001-IMG003746)                              |
 | **🏥 Imaging Centers** | 3 contributing institutions (coded as `center`: 1, 2, 3)             |
 | **🧒 Age Range**       | 1-88 years (pediatric to geriatric coverage)                         |
-| **⚧ Gender Balance**   | Both Male (M) and Female (F); distribution requires full enumeration |
+| **⚧ Gender Balance**  | Both Male (M) and Female (F); distribution requires full enumeration |
 
 #### 🦴 Anatomical Coverage
 
@@ -100,9 +100,10 @@ for the Classification, Localization, and segmentation of primary bone tumors. S
 
 1. **Parse metadata**: Load `dataset.xlsx` to extract demographic and label information per `image_id`.
 2. **Link annotations**: Match each JPEG with its corresponding LabelMe JSON for segmentation masks.
-3. **Standardize geometry**: Resize images to a fixed resolution (e.g., 512x512 or 1024x1024) while preserving aspect ratio.
-4. **Encode labels**: Convert one-hot or multi-hot vectors for classification; rasterize polygons for segmentation masks.
+3. **Standardize geometry**: Resize images to a fixed resolution (e.g., 512x512 or 1024x1024) while preserving aspect
+   ratio.
+4. **Encode labels**: Convert one-hot or multi-hot vectors for classification; rasterize polygons for segmentation
+   masks.
 5. **Stratify splits**: Partition data by center, age group, or tumor type to mitigate domain shift.
 
 ---
-

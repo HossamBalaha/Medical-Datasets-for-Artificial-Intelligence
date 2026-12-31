@@ -12,17 +12,17 @@
 | **🔗 Source**           | https://doi.org/10.5281/zenodo.3692380                                             |
 | **🩺 Target Organ**     | Colorectal / Gastrointestinal                                                      |
 | **📅 Last Accessed**    | May 08, 2026                                                                       |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification (Microsatellite Instability Detection)                   |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification (Microsatellite Instability Detection)                    |
 | **📐 Image Size**       | Variable (histopathological patches; standardization recommended)                  |
 | **📁 Data Format**      | Image patches extracted from H&E-stained FFPE tissue sections (format unspecified) |
-| **👥 Demographics**     | ❌ Not included (de-identified archival samples)                                    |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                             |
+| **👥 Demographics**     | ❌ Not included (de-identified archival samples)                                   |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                            |
 
 #### 📊 Dataset Composition
 
 | Category                 | Details                                                                            |
 |--------------------------|------------------------------------------------------------------------------------|
-| **🖼️ Total Patches**    | 55,453 histopathological image patches                                             |
+| **🖼️ Total Patches**     | 55,453 histopathological image patches                                             |
 | **🔬 Imaging Modality**  | Brightfield histopathology (Hematoxylin & Eosin stain, FFPE tissue sections)       |
 | **🎯 Selection Method**  | Neural network-based fused distillation + expert pathologist morphology validation |
 | **📦 File Structure**    | Two ZIP archives: `MSIMUT_strong.zip` (~3.2 GB), `MSS_strong.zip` (~3.1 GB)        |
@@ -54,19 +54,26 @@
 
 #### 🔧 Curation & Quality Control Protocol
 
-1. **Parent Dataset**: Derived from "Histological images for MSI vs. MSS classification in gastrointestinal cancer, FFPE samples" (CRC_DX).
-2. **Neural Network Filtering**: Fused distillation framework votes on candidate patches for histopathological relevance.
-3. **Expert Validation**: Board-certified pathologists incorporate morphology knowledge to select most representative samples.
-4. **Label Assignment**: Patches tagged as MSIMUT_strong or MSS_strong based on consensus molecular status and visual relevance.
+1. **Parent Dataset**: Derived from "Histological images for MSI vs. MSS classification in gastrointestinal cancer, FFPE
+   samples" (CRC_DX).
+2. **Neural Network Filtering**: Fused distillation framework votes on candidate patches for histopathological
+   relevance.
+3. **Expert Validation**: Board-certified pathologists incorporate morphology knowledge to select most representative
+   samples.
+4. **Label Assignment**: Patches tagged as MSIMUT_strong or MSS_strong based on consensus molecular status and visual
+   relevance.
 5. **Quality Assurance**: Final subset optimized for high-confidence model training on MSI prediction tasks.
 
 #### 💡 Usage Notes
 
 - ✅ Suitable for benchmarking deep learning models for microsatellite instability prediction from histopathology
-- ✅ Curated "strong relevance" patches reduce background noise, enabling focused feature learning on discriminative morphological patterns
-- ✅ Near-balanced class distribution (~51/49) supports stable binary classification training without aggressive resampling
+- ✅ Curated "strong relevance" patches reduce background noise, enabling focused feature learning on discriminative
+  morphological patterns
+- ✅ Near-balanced class distribution (~51/49) supports stable binary classification training without aggressive
+  resampling
 - ✅ Serves as a high-quality subset for transfer learning or fine-tuning from the broader CRC_DX dataset
-- 📚 Required to cite both this Zenodo repository and the parent CRC_DX dataset (DOI: 10.5281/zenodo.2530835) in derivative works
+- 📚 Required to cite both this Zenodo repository and the parent CRC_DX dataset (DOI: 10.5281/zenodo.2530835) in
+  derivative works
 - 🔐 Distributed under CC BY 4.0; attribution required for redistribution or adaptation
 
 #### ⚠️ Usage Considerations
@@ -83,20 +90,27 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Extract archives**: Unzip `MSIMUT_strong.zip` and `MSS_strong.zip` into class-labeled directories.
-2. **Standardize geometry**: Resize patches to uniform dimensions (e.g., 224×224 or 512×512) while preserving aspect ratio.
+2. **Standardize geometry**: Resize patches to uniform dimensions (e.g., 224×224 or 512×512) while preserving aspect
+   ratio.
 3. **Color normalization**: Apply stain normalization to mitigate inter-slide H&E staining variability.
-4. **Stratified splitting**: Partition data by source slide or patient ID (if metadata available) to ensure no leakage between train/test sets.
-5. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve morphological integrity of glandular and stromal features.
-6. **Class-balanced batching**: Leverage near-balanced distribution for stable training; monitor per-class metrics during validation.
-7. **Evaluation metrics**: Report accuracy, sensitivity, specificity, AUC-ROC, and F1-score; include confusion matrices to assess MSI/MSS discrimination patterns.
+4. **Stratified splitting**: Partition data by source slide or patient ID (if metadata available) to ensure no leakage
+   between train/test sets.
+5. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve
+   morphological integrity of glandular and stromal features.
+6. **Class-balanced batching**: Leverage near-balanced distribution for stable training; monitor per-class metrics
+   during validation.
+7. **Evaluation metrics**: Report accuracy, sensitivity, specificity, AUC-ROC, and F1-score; include confusion matrices
+   to assess MSI/MSS discrimination patterns.
 
 #### 🔗 Associated Resources
 
 - **Zenodo Repository**: https://doi.org/10.5281/zenodo.3692380
 - **Parent Dataset **(CRC_DX): https://doi.org/10.5281/zenodo.2530835
 - **Related Publications**:
-    - Shen, Y. et al. (2020). "Histological images for MSI vs. MSS classification in gastrointestinal cancer, FFPE samples." Zenodo.
-    - Relevant literature on MSI prediction from histopathology: e.g., Kather et al., *Nature Medicine* (2019); Echle et al., *Cancer Cell* (2021).
+    - Shen, Y. et al. (2020). "Histological images for MSI vs. MSS classification in gastrointestinal cancer, FFPE
+      samples." Zenodo.
+    - Relevant literature on MSI prediction from histopathology: e.g., Kather et al., *Nature Medicine* (2019); Echle et
+      al., *Cancer Cell* (2021).
 - **Related Datasets**:
     - [NCT-CRC-HE-100K](https://doi.org/10.5281/zenodo.1214456) (colorectal histology classification)
     - [CRC-HGD-v1](https://data.mendeley.com/datasets/yfp5sfj47m/2) (grading-focused)
@@ -127,4 +141,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

@@ -4,15 +4,15 @@
 Neuroscience. (Kaggle adaptation by NINAD AITHAL).
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                                            |
-|-------------------------|--------------------------------------------------------------------|
-| **📛 Title**            | OASIS Alzheimer's Detection                                        |
-| **🔗 Source**           | https://www.kaggle.com/datasets/ninadaithal/imagesoasis            |
-| **🧠 Target Organ**     | Brain                                                              |
-| **📅 Last Accessed**    | August 13, 2026                                                    |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                      |
-| **📐 Image Size**       | 2D slices extracted from 3D volumes (variable, resized for Kaggle) |
-| **📁 Data Format**      | JPEG (.jpg) (converted from original NIfTI format)                 |
+| Metadata                | Details                                                             |
+|-------------------------|---------------------------------------------------------------------|
+| **📛 Title**            | OASIS Alzheimer's Detection                                         |
+| **🔗 Source**           | https://www.kaggle.com/datasets/ninadaithal/imagesoasis             |
+| **🧠 Target Organ**     | Brain                                                               |
+| **📅 Last Accessed**    | August 13, 2026                                                     |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                        |
+| **📐 Image Size**       | 2D slices extracted from 3D volumes (variable, resized for Kaggle)  |
+| **📁 Data Format**      | JPEG (.jpg) (converted from original NIfTI format)                  |
 | **👥 Demographics**     | ❌ Not included in this specific Kaggle subset (461 patients total) |
 | **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)             |
 
@@ -20,7 +20,7 @@ Neuroscience. (Kaggle adaptation by NINAD AITHAL).
 
 | Category                | Details                                                         |
 |-------------------------|-----------------------------------------------------------------|
-| **🖼️ Total Images**    | ~86,400 2D slices (slices 100–160 along the z-axis per patient) |
+| **🖼️ Total Images**     | ~86,400 2D slices (slices 100–160 along the z-axis per patient) |
 | **🏥 Imaging Modality** | Magnetic Resonance Imaging (MRI)                                |
 | **📦 Total Size**       | ~1.36 GB (compressed)                                           |
 | **🏥 Source**           | Open Access Series of Imaging Studies (OASIS)                   |
@@ -52,10 +52,13 @@ Neuroscience. (Kaggle adaptation by NINAD AITHAL).
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Patient-aware splitting**: Group images by patient ID (if metadata is available) and partition into train/val/test sets to ensure no patient overlap. the dataset.
-3. **Intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
+1. **Patient-aware splitting**: Group images by patient ID (if metadata is available) and partition into train/val/test
+   sets to ensure no patient overlap. the dataset.
+3. **Intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
+   deviation.
 4. **Augmentation**: Incorporate rotation, flipping, and mild intensity jittering to improve model generalization.
-5. **Stratified evaluation**: Report per-class precision, recall, F1-score, and ordinal-aware metrics (e.g., weighted kappa) to assess progression detection.
+5. **Stratified evaluation**: Report per-class precision, recall, F1-score, and ordinal-aware metrics (e.g., weighted
+   kappa) to assess progression detection.
 
 #### 📚 Citation
 

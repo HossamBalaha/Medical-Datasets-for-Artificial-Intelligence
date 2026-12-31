@@ -1,7 +1,7 @@
 name: "🧪 Dataset report"
 description: "Report a metadata error, a broken source link, or a licensing concern on a dataset's entry."
 title: "[Dataset] <the dataset's name>"
-labels: ["dataset-report"]
+labels: [ "dataset-report" ]
 body:
   - type: markdown
     attributes:

@@ -10,17 +10,17 @@ histological images of breast cancer tumors with her2 labels [Data set]. Zenodo.
 | **🔗 Source**           | https://zenodo.org/records/8383580                                     |
 | **🎀 Target Organ**     | Breast                                                                 |
 | **📅 Last Accessed**    | July 03, 2026                                                          |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification (HER2 Status)                            |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification (HER2 Status)                             |
 | **📐 Image Size**       | 256 × 256 pixels (at 0.5 µm/pixel)                                     |
 | **📁 Data Format**      | Image patches (ZIP)                                                    |
-| **👥 Demographics**     | ❌ Not included (N = 504 patients)                                      |
-| **🔄 Train/Test Split** | ❌ Not provided                                                         |
+| **👥 Demographics**     | ❌ Not included (N = 504 patients)                                     |
+| **🔄 Train/Test Split** | ❌ Not provided                                                        |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                                     |
 |---------------------------|-------------------------------------------------------------|
-| **🖼️ Total Patches**     | 2,051,877 image patches                                     |
+| **🖼️ Total Patches**      | 2,051,877 image patches                                     |
 | **🔬 Imaging Modality**   | Brightfield histopathology (H&E stained, 40x magnification) |
 | **🏥 Source Institution** | A. C. Camargo Cancer Center (ACCCC), Brazil                 |
 | **📦 Total Size**         | ~35.6 GB (compressed)                                       |
@@ -55,15 +55,18 @@ histological images of breast cancer tumors with her2 labels [Data set]. Zenodo.
 1. **Extract archive**: Unzip the 35.6 GB `dataset.zip` file.
 2. **Organize by label**: Arrange patches into class-labeled subfolders (`HER2-negative`, `HER2-low`, `HER2-high`).
 3. **Standardize input**: Confirm 256×256 dimensions; apply intensity normalization.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and color jittering; preserve morphological integrity.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and color jittering; preserve morphological
+   integrity.
 5. **Stratified splitting**: Implement patient-aware or slide-aware partitioning to prevent data leakage.
-6. **Evaluation metrics**: Report macro-averaged F1-score, AUC-ROC, and confusion matrices, especially for the HER2-low class.
+6. **Evaluation metrics**: Report macro-averaged F1-score, AUC-ROC, and confusion matrices, especially for the HER2-low
+   class.
 
 #### 🔗 Associated Resources
 
 - **Zenodo Repository**: https://zenodo.org/records/8383580
 - **Code Repository**: https://github.com/tojallab/wsi-mil
-- **Related Publication**: Valieris, R., et al. "2 million histological images of breast cancer tumors with HER2 labels." *Breast Cancer Research* (2024).
+- **Related Publication**: Valieris, R., et al. "2 million histological images of breast cancer tumors with HER2
+  labels." *Breast Cancer Research* (2024).
 
 #### 📚 Citation
 
@@ -81,4 +84,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

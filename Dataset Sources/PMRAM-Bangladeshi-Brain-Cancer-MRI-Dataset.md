@@ -37,7 +37,8 @@ Cancer - MRI Dataset. Mendeley Data, V1.
 #### 💡 Usage Notes
 
 - ✅ Specifically curated to represent the Bangladeshi demographic, adding geographic diversity to brain MRI datasets.
-- ✅ Includes both raw data and a pre-augmented subset (rotation ±45°, shift ±20%, shear ±20%, zoom ±20%, horizontal flip).
+- ✅ Includes both raw data and a pre-augmented subset (rotation ±45°, shift ±20%, shear ±20%, zoom ±20%, horizontal
+  flip).
 - 📚 Required to cite the original Mendeley Data repository when using this dataset.
 - 🔐 Distributed under CC BY 4.0; attribution required.
 
@@ -55,7 +56,8 @@ Cancer - MRI Dataset. Mendeley Data, V1.
 2. **Standardize input**: Resize to fixed dimensions (e.g., 224×224) and convert to grayscale or RGB as required.
 3. **Intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
 4. **Stratified splitting**: Partition data to maintain class balance across train/validation/test sets.
-5. **Evaluation metrics**: Report macro-averaged precision, recall, and F1-score to ensure fair evaluation across all four classes.
+5. **Evaluation metrics**: Report macro-averaged precision, recall, and F1-score to ensure fair evaluation across all
+   four classes.
 
 #### 📚 Citation
 

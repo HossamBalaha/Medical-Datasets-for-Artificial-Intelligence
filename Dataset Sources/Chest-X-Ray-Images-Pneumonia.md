@@ -10,17 +10,17 @@ for Automated Disease Detection. *Cell*, 172(5), 1122-1131.e9.
 | **🔗 Source**           | https://www.kaggle.com/datasets/paultimothymooney/chest-xray-pneumonia |
 | **🫁 Target Organ**     | Lungs / Chest                                                          |
 | **📅 Last Accessed**    | August 21, 2026                                                        |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                              |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                               |
 | **📐 Image Size**       | Variable (anterior-posterior pediatric chest X-rays)                   |
 | **📁 Data Format**      | JPEG (.jpeg)                                                           |
-| **👥 Demographics**     | ✅ Pediatric patients (1 to 5 years old)                                |
-| **🔄 Train/Test Split** | ✅ Yes (Train, Test, Val directories provided)                          |
+| **👥 Demographics**     | ✅ Pediatric patients (1 to 5 years old)                               |
+| **🔄 Train/Test Split** | ✅ Yes (Train, Test, Val directories provided)                         |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                                  |
 |---------------------------|----------------------------------------------------------|
-| **🖼️ Total Images**      | 5,863 chest X-ray images                                 |
+| **🖼️ Total Images**       | 5,863 chest X-ray images                                 |
 | **🏥 Imaging Modality**   | Radiographic X-ray (Anterior-Posterior)                  |
 | **🎨 Color Format**       | Grayscale                                                |
 | **📦 Total Size**         | ~1.24 GB                                                 |
@@ -36,8 +36,10 @@ for Automated Disease Detection. *Cell*, 172(5), 1122-1131.e9.
 #### 💡 Usage Notes
 
 - ✅ One of the most widely cited benchmark datasets for automated pneumonia detection from chest X-rays.
-- ✅ Images were rigorously screened for quality and graded by two expert physicians, with a third expert verifying the evaluation set to minimize grading errors.
-- ✅ Pre-organized into `train`, `test`, and `val` directories for immediate integration with standard deep learning data loaders.
+- ✅ Images were rigorously screened for quality and graded by two expert physicians, with a third expert verifying the
+  evaluation set to minimize grading errors.
+- ✅ Pre-organized into `train`, `test`, and `val` directories for immediate integration with standard deep learning data
+  loaders.
 - 📚 Required to cite the original *Cell* publication when using this dataset in publications.
 - 🔐 License: CC BY 4.0
 
@@ -51,11 +53,16 @@ for Automated Disease Detection. *Cell*, 172(5), 1122-1131.e9.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Load directory structure**: Utilize framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) to ingest the labeled subfolders.
-2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed resolution.
-3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and mild intensity jittering to improve model generalization and robustness to patient positioning.
-5. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score, AUC-ROC) to comprehensively assess diagnostic performance.
+1. **Load directory structure**: Utilize framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) to ingest
+   the labeled subfolders.
+2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed
+   resolution.
+3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
+   deviation.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and mild intensity jittering to improve model
+   generalization and robustness to patient positioning.
+5. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score, AUC-ROC) to comprehensively assess
+   diagnostic performance.
 
 #### 📚 Citation
 

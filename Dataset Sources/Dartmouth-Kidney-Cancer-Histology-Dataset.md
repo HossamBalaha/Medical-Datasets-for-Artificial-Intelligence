@@ -12,17 +12,17 @@ Resection Slides. *Scientific Reports*, 11, 7080.
 | **🔗 Source**           | https://bmirds.github.io/KidneyCancer/                                  |
 | **🫘 Target Organ**     | Kidney (Renal)                                                          |
 | **📅 Last Accessed**    | April 11, 2026                                                          |
-| **🎯 Supported Tasks**  | 🏷️ Classification                                                      |
+| **🎯 Supported Tasks**  | 🏷️ Classification                                                       |
 | **📐 Image Size**       | Variable (WSIs downsampled to 5x magnification from original 20x scans) |
 | **📁 Data Format**      | PNG (.png) for whole-slide images; CSV (.csv) for metadata              |
-| **👥 Demographics**     | ❌ Not included (de-identified per IRB approval)                         |
-| **🔄 Train/Test Split** | ✅ Yes (provided in MetaData.csv)                                        |
+| **👥 Demographics**     | ❌ Not included (de-identified per IRB approval)                        |
+| **🔄 Train/Test Split** | ✅ Yes (provided in MetaData.csv)                                       |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                                    |
 |-------------------------|----------------------------------------------------------------------------|
-| **🖼️ Total Images**    | 563 whole-slide images (H&E-stained FFPE tissue sections)                  |
+| **🖼️ Total Images**     | 563 whole-slide images (H&E-stained FFPE tissue sections)                  |
 | **🏥 Imaging Modality** | Brightfield histopathology (Hematoxylin & Eosin stain)                     |
 | **🔬 Scanner**          | Aperio AT2 whole-slide scanner (original 20x; converted to 5x via libvips) |
 | **📦 File Structure**   | 11 ZIP archives (DHMC_wsi_01.zip - DHMC_wsi_11.zip) + MetaData.csv         |
@@ -74,15 +74,18 @@ Resection Slides. *Scientific Reports*, 11, 7080.
 1. **Request access**: Complete the registration form at the source URL to receive download links.
 2. **Parse metadata**: Load `MetaData.csv` to map slide identifiers to labels and dataset splits.
 3. **Organize data**: Extract ZIP archives into structured directories (e.g., by split or class).
-4. **Patch extraction **(optional): For memory-efficient training, extract fixed-size patches from WSIs using libraries such as `OpenSlide` or `libvips`.
+4. **Patch extraction **(optional): For memory-efficient training, extract fixed-size patches from WSIs using libraries
+   such as `OpenSlide` or `libvips`.
 5. **Normalization**: Apply stain normalization (e.g., Macenko or Vahadane methods) to mitigate inter-slide variability.
 6. **Augmentation**: Incorporate rotation, flipping, and color jittering to improve model robustness.
 7. **Evaluation**: Report per-subtype metrics (precision, recall, F1-score) alongside overall accuracy.
 
 #### 🔗 Associated Resources
 
-- **Code Repository**: [DeepSlide](https://github.com/hassanpourlab/DeepSlide) - PyTorch framework for WSI classification
-- **Related Datasets**: [Dartmouth Lung Cancer Histology Dataset](https://bmirds.github.io/LungCancer/) (same research group)
+- **Code Repository**: [DeepSlide](https://github.com/hassanpourlab/DeepSlide) - PyTorch framework for WSI
+  classification
+- **Related Datasets**: [Dartmouth Lung Cancer Histology Dataset](https://bmirds.github.io/LungCancer/) (same research
+  group)
 - **Contact**: 📧 BMIRDS team via the contact form on the dataset homepage
 
 #### 📚 Citation
@@ -104,4 +107,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

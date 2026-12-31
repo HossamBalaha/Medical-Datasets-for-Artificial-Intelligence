@@ -41,8 +41,10 @@ Neurological Disorder Detection from MRI Scans and Real-Time Web Deployment. arX
 #### 💡 Usage Notes
 
 - ✅ Unique multi-disorder dataset combining Alzheimer's, Brain Tumors, and Multiple Sclerosis.
-- ✅ Addresses class imbalance in Alzheimer's subsets via WGAN-GP augmentation (for AD-MD and AD-MoD) and random undersampling (for AD-VMD).
-- ✅ Provides 5 predefined cross-validation folds with strict separation of WGAN-GP generated images from evaluation sets.
+- ✅ Addresses class imbalance in Alzheimer's subsets via WGAN-GP augmentation (for AD-MD and AD-MoD) and random
+  undersampling (for AD-VMD).
+- ✅ Provides 5 predefined cross-validation folds with strict separation of WGAN-GP generated images from evaluation
+  sets.
 - 📚 Required to cite the original arXiv publication when using this dataset.
 - 🔐 Distributed under CC BY 4.0; attribution required.
 
@@ -56,11 +58,14 @@ Neurological Disorder Detection from MRI Scans and Real-Time Web Deployment. arX
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Respect the splits**: Use the provided `fold_1` to `fold_5` directories for training/validation, and the dedicated `Test-AD-*` folders for final evaluation.
+1. **Respect the splits**: Use the provided `fold_1` to `fold_5` directories for training/validation, and the dedicated
+   `Test-AD-*` folders for final evaluation.
 2. **Standardize input**: Resize images to a fixed resolution (e.g., 224×224).
 3. **Intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
-4. **Augmentation **(training only): Apply mild geometric transformations; avoid aggressive augmentations that might distort neurological features.
-5. **Stratified evaluation**: Report macro-averaged F1-score and per-class recall to assess performance across all 8 neurological conditions.
+4. **Augmentation **(training only): Apply mild geometric transformations; avoid aggressive augmentations that might
+   distort neurological features.
+5. **Stratified evaluation**: Report macro-averaged F1-score and per-class recall to assess performance across all 8
+   neurological conditions.
 
 #### 📚 Citation
 

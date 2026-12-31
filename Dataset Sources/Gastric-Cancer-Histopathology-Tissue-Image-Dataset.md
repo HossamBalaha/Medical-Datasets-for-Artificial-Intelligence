@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/orvile/gastric-cancer-histopathology-tissue-image-dataset |
 | **🩺 Target Organ**     | Stomach / Gastric                                                                         |
 | **📅 Last Accessed**    | August 27, 2026                                                                           |
-| **🎯 Supported Tasks**  | 🏷️ Multi-class Tissue Classification                                                     |
+| **🎯 Supported Tasks**  | 🏷️ Multi-class Tissue Classification                                                      |
 | **📐 Image Size**       | 224 × 224 pixels                                                                          |
 | **📁 Data Format**      | Image patches (JPEG/PNG) + Clinical Metadata (CSV)                                        |
-| **👥 Demographics**     | ✅ Included (Age, gender, T/N/M staging, histology type in CSV)                            |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                    |
+| **👥 Demographics**     | ✅ Included (Age, gender, T/N/M staging, histology type in CSV)                           |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                   |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                 |
 |-------------------------|---------------------------------------------------------|
-| **🖼️ Total Images**    | 31,096 non-overlapping image patches                    |
+| **🖼️ Total Images**     | 31,096 non-overlapping image patches                    |
 | **🏥 Imaging Modality** | Histopathology (H&E-stained whole slide image extracts) |
 | **📦 Total Size**       | ~3.25 GB                                                |
 | **🏥 Source**           | Harbin Medical University Cancer Hospital               |
@@ -55,11 +55,15 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Metadata Alignment**: Join the image filenames with the `HMU-GC-Clinical.csv` to enable patient-level stratified splitting.
-2. **Color Normalization**: Apply stain normalization (e.g., Macenko or Vahadane methods) to mitigate H&E staining variability across different slides.
+1. **Metadata Alignment**: Join the image filenames with the `HMU-GC-Clinical.csv` to enable patient-level stratified
+   splitting.
+2. **Color Normalization**: Apply stain normalization (e.g., Macenko or Vahadane methods) to mitigate H&E staining
+   variability across different slides.
 3. **Standardize input format**: Ensure all images are loaded as 3-channel RGB tensors and scaled to [0, 1].
-4. **Stratified splitting**: Partition the data into train, validation, and test sets, ensuring balanced representation of the 8 tissue classes.
-5. **Augmentation**: Incorporate rotation, horizontal/vertical flipping, and mild color jittering to improve model generalization.
+4. **Stratified splitting**: Partition the data into train, validation, and test sets, ensuring balanced representation
+   of the 8 tissue classes.
+5. **Augmentation**: Incorporate rotation, horizontal/vertical flipping, and mild color jittering to improve model
+   generalization.
 
 #### 📚 Citation
 

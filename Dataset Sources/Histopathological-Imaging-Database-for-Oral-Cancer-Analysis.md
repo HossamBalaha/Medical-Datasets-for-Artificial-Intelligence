@@ -5,23 +5,23 @@ cancer analysis. *Data in Brief*, 29, 105114.
 
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                                           |
-|-------------------------|-------------------------------------------------------------------|
-| **📛 Title**            | Histopathological Imaging Database for Oral Cancer Analysis       |
-| **🔗 Source**           | https://data.mendeley.com/datasets/ftmp4cvtmb/2                   |
-| **🗣️ Target Organ**    | Oral Cavity (Buccal Mucosa)                                       |
-| **📅 Last Accessed**    | April 11, 2026                                                    |
+| Metadata                | Details                                                          |
+|-------------------------|------------------------------------------------------------------|
+| **📛 Title**            | Histopathological Imaging Database for Oral Cancer Analysis      |
+| **🔗 Source**           | https://data.mendeley.com/datasets/ftmp4cvtmb/2                  |
+| **🗣️ Target Organ**     | Oral Cavity (Buccal Mucosa)                                      |
+| **📅 Last Accessed**    | April 11, 2026                                                   |
 | **🎯 Supported Tasks**  | 🏷️ Binary Classification, 🎭 Segmentation, 🔍 Feature Extraction |
-| **📐 Image Size**       | 2048 x 1536 pixels (fixed resolution)                             |
-| **📁 Data Format**      | JPEG (.jpg)                                                       |
-| **👥 Demographics**     | ❌ Not included (de-identified; 230 patients total)                |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)            |
+| **📐 Image Size**       | 2048 x 1536 pixels (fixed resolution)                            |
+| **📁 Data Format**      | JPEG (.jpg)                                                      |
+| **👥 Demographics**     | ❌ Not included (de-identified; 230 patients total)              |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)          |
 
 #### 📊 Dataset Composition
 
 | Category                    | Details                                                                  |
 |-----------------------------|--------------------------------------------------------------------------|
-| **🖼️ Total Images**        | 1,224 histopathological images                                           |
+| **🖼️ Total Images**         | 1,224 histopathological images                                           |
 | **🔬 Imaging Modality**     | Brightfield histopathology (H&E-stained punch biopsy sections)           |
 | **🔍 Magnification Levels** | 100x (10x objective x 10x eyepiece), 400x (40x objective x 10x eyepiece) |
 | **📦 Total Size**           | ~2.89 GB (compressed)                                                    |
@@ -47,8 +47,10 @@ cancer analysis. *Data in Brief*, 29, 105114.
 
 **🔬 Multi-Scale Analysis Capability**:
 
-- **100x images**: Optimized for tissue architecture assessment, basement membrane invasion detection, and whole-image feature extraction.
-- **400x images**: Suitable for cytological analysis, nuclear morphometry, and fine-grained textural pattern classification.
+- **100x images**: Optimized for tissue architecture assessment, basement membrane invasion detection, and whole-image
+  feature extraction.
+- **400x images**: Suitable for cytological analysis, nuclear morphometry, and fine-grained textural pattern
+  classification.
 
 #### 💡 Usage Notes
 
@@ -71,20 +73,28 @@ cancer analysis. *Data in Brief*, 29, 105114.
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Organize by magnification**: Create separate directories for 100x and 400x images, subdivided by class.
-2. **Patient-aware splitting**: Use metadata (if available) or file naming conventions to ensure patient-level stratification.
-3. **Resolution standardization**: Resize images to model-compatible dimensions (e.g., 224x224, 512x512) while preserving aspect ratio.
+2. **Patient-aware splitting**: Use metadata (if available) or file naming conventions to ensure patient-level
+   stratification.
+3. **Resolution standardization**: Resize images to model-compatible dimensions (e.g., 224x224, 512x512) while
+   preserving aspect ratio.
 4. **Color normalization**: Apply histogram matching or stain normalization to reduce batch effects.
-5. **Augmentation **(training): Incorporate rotation, flipping, and mild intensity jittering; avoid aggressive transformations that distort histological structures.
-6. **Feature extraction **(optional): For traditional ML approaches, extract GLCM, LBP, or color histogram features as demonstrated in the original study.
-7. **Evaluation**: Report sensitivity, specificity, and AUC-ROC alongside accuracy, given the clinical diagnostic context.
+5. **Augmentation **(training): Incorporate rotation, flipping, and mild intensity jittering; avoid aggressive
+   transformations that distort histological structures.
+6. **Feature extraction **(optional): For traditional ML approaches, extract GLCM, LBP, or color histogram features as
+   demonstrated in the original study.
+7. **Evaluation**: Report sensitivity, specificity, and AUC-ROC alongside accuracy, given the clinical diagnostic
+   context.
 
 #### 🔗 Associated Resources
 
-- **GitHub Repository**: https://github.com/Tabassum2019/A-histopathological-image-repository-of-normal-epithelium-of-Oral-Cavity-and-OSCC
+- **GitHub
+  Repository**: https://github.com/Tabassum2019/A-histopathological-image-repository-of-normal-epithelium-of-Oral-Cavity-and-OSCC
 - **Related Publications**:
-    - Rahman, T. Y., Mahanta, L. B., Chakraborty, C., Das, A. K., & Sarma, J. D. (2018). Textural pattern classification for oral squamous cell carcinoma. Journal of microscopy, 269(1), 85-93. [DOI](https://doi.org/10.1111/jmi.12611)
-    - Rahman, T. Y., Mahanta, L. B., Das, A. K., & Sarma, J. D. (2020). Automated oral squamous cell carcinoma identification using shape, texture and color features of whole image strips. Tissue and Cell, 63,
-        101322. [DOI](https://doi.org/10.1016/j.tice.2019.101322)
+    - Rahman, T. Y., Mahanta, L. B., Chakraborty, C., Das, A. K., & Sarma, J. D. (2018). Textural pattern classification
+      for oral squamous cell carcinoma. Journal of microscopy, 269(1), 85-93. [DOI](https://doi.org/10.1111/jmi.12611)
+    - Rahman, T. Y., Mahanta, L. B., Das, A. K., & Sarma, J. D. (2020). Automated oral squamous cell carcinoma
+      identification using shape, texture and color features of whole image strips. Tissue and Cell, 63,
+      101322. [DOI](https://doi.org/10.1016/j.tice.2019.101322)
 - **Contact**: Corresponding authors via Mendeley Data page or institutional affiliations
 
 #### 📚 Citation
@@ -115,4 +125,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

@@ -4,23 +4,23 @@
 Histopathological Images Analysis. Kaggle.
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                                           |
-|-------------------------|-------------------------------------------------------------------|
-| **📛 Title**            | NuSeC and MiDeSeC: Nuclei & Mitosis Segmentation/Classification   |
-| **🔗 Source**           | https://www.kaggle.com/datasets/sonianmty/nusec-and-midesec       |
-| **🎀 Target Organ**     | Breast                                                            |
-| **📅 Last Accessed**    | August 27, 2026                                                   |
+| Metadata                | Details                                                          |
+|-------------------------|------------------------------------------------------------------|
+| **📛 Title**            | NuSeC and MiDeSeC: Nuclei & Mitosis Segmentation/Classification  |
+| **🔗 Source**           | https://www.kaggle.com/datasets/sonianmty/nusec-and-midesec      |
+| **🎀 Target Organ**     | Breast                                                           |
+| **📅 Last Accessed**    | August 27, 2026                                                  |
 | **🎯 Supported Tasks**  | 🎭 Instance Segmentation, 📍 Object Detection, 🏷️ Classification |
-| **📐 Image Size**       | Variable (High-resolution .bmp / .jpg)                            |
-| **📁 Data Format**      | .bmp / .jpg (Images), .csv (Annotation coordinates)               |
-| **👥 Demographics**     | ❌ Not included                                                    |
-| **🔄 Train/Test Split** | ✅ Provided (Separate train and test image folders)                |
+| **📐 Image Size**       | Variable (High-resolution .bmp / .jpg)                           |
+| **📁 Data Format**      | .bmp / .jpg (Images), .csv (Annotation coordinates)              |
+| **👥 Demographics**     | ❌ Not included                                                  |
+| **🔄 Train/Test Split** | ✅ Provided (Separate train and test image folders)              |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                           |
 |-------------------------|---------------------------------------------------|
-| **🖼️ Total Images**    | 350+ annotated histopathology images              |
+| **🖼️ Total Images**     | 350+ annotated histopathology images              |
 | **🏥 Imaging Modality** | Histopathology (H&E stained breast cancer tissue) |
 | **📦 Total Size**       | ~832 MB                                           |
 | **🏥 Source**           | Ankara University (TÜBİTAK Project 121E379)       |
@@ -29,12 +29,15 @@ Histopathological Images Analysis. Kaggle.
 
 - **Task Type**: Pixel-level segmentation and object detection
 - **NuSeC Dataset**: Nuclei Segmentation and Classification (identifying and outlining individual cell nuclei).
-- **MiDeSeC Dataset**: Mitosis Detection, Segmentation, and Classification (identifying dividing cells, crucial for cancer grading).
+- **MiDeSeC Dataset**: Mitosis Detection, Segmentation, and Classification (identifying dividing cells, crucial for
+  cancer grading).
 
 #### 💡 Usage Notes
 
-- ✅ Highly specialized dataset for computational pathology tasks that require pixel-perfect accuracy, such as automated breast cancer grading.
-- ✅ Annotations are provided in `.csv` format, mapping directly to image filenames, facilitating custom dataloader creation.
+- ✅ Highly specialized dataset for computational pathology tasks that require pixel-perfect accuracy, such as automated
+  breast cancer grading.
+- ✅ Annotations are provided in `.csv` format, mapping directly to image filenames, facilitating custom dataloader
+  creation.
 - 🔐 License: Specified in description (TÜBİTAK academic project).
 
 #### ⚠️ Usage Considerations
@@ -47,11 +50,15 @@ Histopathological Images Analysis. Kaggle.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Annotation Parsing**: Read the `.csv` files and generate corresponding binary or instance-level segmentation masks (e.g., using `PIL` or `OpenCV`).
-2. **Patching**: Extract smaller patches (e.g., 512x512) from the high-resolution `.bmp` images, ensuring the patch contains at least one annotated object to maintain a positive sample ratio.
+1. **Annotation Parsing**: Read the `.csv` files and generate corresponding binary or instance-level segmentation masks
+   (e.g., using `PIL` or `OpenCV`).
+2. **Patching**: Extract smaller patches (e.g., 512x512) from the high-resolution `.bmp` images, ensuring the patch
+   contains at least one annotated object to maintain a positive sample ratio.
 3. **Normalization**: Normalize pixel intensities to [0, 1] and apply stain normalization to reduce H&E variability.
-4. **Augmentation**: Apply spatial augmentations (rotation, flipping) *synchronously* to both the image and its corresponding segmentation mask.
-5. **Model Selection**: Utilize state-of-the-art instance segmentation architectures like Mask R-CNN, HoVer-Net, or Cellpose.
+4. **Augmentation**: Apply spatial augmentations (rotation, flipping) *synchronously* to both the image and its
+   corresponding segmentation mask.
+5. **Model Selection**: Utilize state-of-the-art instance segmentation architectures like Mask R-CNN, HoVer-Net, or
+   Cellpose.
 
 #### 📚 Citation
 

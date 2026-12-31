@@ -7,19 +7,19 @@
 |-------------------------|--------------------------------------------------------------------------------------|
 | **📛 Title**            | SMDG, A Standardized Fundus Glaucoma Dataset (SMDG-19)                               |
 | **🔗 Source**           | https://www.kaggle.com/datasets/deathtrooper/multichannel-glaucoma-benchmark-dataset |
-| **👁️ Target Organ**    | Eye (Retina / Fundus)                                                                |
+| **👁️ Target Organ**     | Eye (Retina / Fundus)                                                                |
 | **📅 Last Accessed**    | August 13, 2026                                                                      |
-| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation                                                  |
+| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation                                                   |
 | **📐 Image Size**       | 512 × 512 pixels (standardized)                                                      |
 | **📁 Data Format**      | PNG (images and segmentation maps), CSV (metadata)                                   |
-| **👥 Demographics**     | ✅ Age, Sex (where available in original datasets)                                    |
-| **🔄 Train/Test Split** | ❌ Not provided (Exploratory, open-ended benchmark)                                   |
+| **👥 Demographics**     | ✅ Age, Sex (where available in original datasets)                                   |
+| **🔄 Train/Test Split** | ❌ Not provided (Exploratory, open-ended benchmark)                                  |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                                    |
 |-------------------------|----------------------------------------------------------------------------|
-| **🖼️ Total Instances** | 12,449 fundus images (aggregated and standardized from 19 public datasets) |
+| **🖼️ Total Instances**  | 12,449 fundus images (aggregated and standardized from 19 public datasets) |
 | **🏥 Imaging Modality** | Color Fundus Photography (and some Spectral OCT)                           |
 | **📦 Total Size**       | ~3.18 GB                                                                   |
 | **🏥 Source**           | Multi-source aggregation (BEH, DRISHTI-GS1, EyePACS-AIROGS, REFUGE1, etc.) |
@@ -37,8 +37,10 @@
 #### 💡 Usage Notes
 
 - ✅ Largest public repository of standardized fundus images with glaucoma labels and multi-channel segmentation maps.
-- ✅ Background cropped, centered, padded, and resized to 512x512 to maximize foreground information during machine learning processing.
-- ✅ Includes rich metadata linking each image to its original source dataset, enabling source-aware domain generalization studies.
+- ✅ Background cropped, centered, padded, and resized to 512x512 to maximize foreground information during machine
+  learning processing.
+- ✅ Includes rich metadata linking each image to its original source dataset, enabling source-aware domain
+  generalization studies.
 - 📚 Required to cite the original ICIVC 2023 publication and the Kaggle repository.
 - 🔐 License: Other (specified in description; varies by original source dataset, generally CC BY).
 
@@ -53,12 +55,17 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Parse metadata**: Load `metadata - standardized.csv` to map image filenames to diagnostic labels, segmentation paths, and source dataset identifiers.
-2. **Standardize input**: Confirm uniform 512×512 dimensions for both fundus images and corresponding segmentation masks.
+1. **Parse metadata**: Load `metadata - standardized.csv` to map image filenames to diagnostic labels, segmentation
+   paths, and source dataset identifiers.
+2. **Standardize input**: Confirm uniform 512×512 dimensions for both fundus images and corresponding segmentation
+   masks.
 3. **Color normalization**: Apply histogram matching or stain normalization to mitigate inter-dataset color variation.
-4. **Augmentation**: Incorporate rotation, flipping, and mild photometric jittering. Ensure segmentation masks are transformed identically to the input images.
-5. **Stratified splitting**: Partition data by source dataset or patient ID to ensure rigorous evaluation of domain generalization.
-6. **Evaluation metrics**: Report AUC-ROC and F1-score for classification; compute Dice coefficient and IoU for segmentation tasks.
+4. **Augmentation**: Incorporate rotation, flipping, and mild photometric jittering. Ensure segmentation masks are
+   transformed identically to the input images.
+5. **Stratified splitting**: Partition data by source dataset or patient ID to ensure rigorous evaluation of domain
+   generalization.
+6. **Evaluation metrics**: Report AUC-ROC and F1-score for classification; compute Dice coefficient and IoU for
+   segmentation tasks.
 
 #### 📚 Citation
 

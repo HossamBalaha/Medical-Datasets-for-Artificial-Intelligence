@@ -13,14 +13,14 @@ Pix2pix Generator. arXiv.
 | **🎯 Supported Tasks**  | 🔄 Image-to-Image Translation (Stain Translation)              |
 | **📐 Image Size**       | 1024 × 1024 pixels                                             |
 | **📁 Data Format**      | TIF (Tagged Image File Format)                                 |
-| **👥 Demographics**     | ❌ Not included                                                 |
-| **🔄 Train/Test Split** | ✅ Provided (Train: 3,717, Validation: 630, Test: 945)          |
+| **👥 Demographics**     | ❌ Not included                                                |
+| **🔄 Train/Test Split** | ✅ Provided (Train: 3,717, Validation: 630, Test: 945)         |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                            |
 |-------------------------|--------------------------------------------------------------------|
-| **🖼️ Total Images**    | 5,292 paired image patches                                         |
+| **🖼️ Total Images**     | 5,292 paired image patches                                         |
 | **🏥 Imaging Modality** | Histopathology (H&E) and Multiplex Immunohistochemistry (mIHC)     |
 | **📦 Total Size**       | ~9.84 GB                                                           |
 | **🏥 Source**           | ImmunoAIzer work (Colon cancer patients, University of Manchester) |
@@ -34,7 +34,8 @@ Pix2pix Generator. arXiv.
 
 #### 💡 Usage Notes
 
-- ✅ Tailored specifically for stain translation tasks, eliminating the need for complex unpaired translation methods ( like CycleGAN).
+- ✅ Tailored specifically for stain translation tasks, eliminating the need for complex unpaired translation methods
+  (like CycleGAN).
 - ✅ High alignment quality ensures reliable pixel-wise loss calculation (e.g., L1/L2, SSIM) during training.
 - 📚 Recommended to cite the original arXiv preprint and the associated MICCAI workshop paper.
 - 🔐 License: Standard academic use (Verify specific terms on the Mendeley Data page).
@@ -49,11 +50,16 @@ Pix2pix Generator. arXiv.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Directory Parsing**: Structure your dataloader to read from `train/input`, `train/label`, `val/input`, `val/label`, etc., matching filenames exactly.
-2. **Format Conversion**: Convert 16-bit or high-dynamic-range TIF files to standard 8-bit RGB/RGBA arrays if required by your framework, preserving relative channel intensities.
-3. **Patching (Optional)**: Randomly crop the 1024x1024 images into smaller, fixed-size patches (e.g., 256x256) to increase dataset size and reduce memory footprint.
-4. **Normalization**: Normalize pixel values to [-1, 1] (common for GANs like Pix2pix) or [0, 1] depending on your generator's final activation function.
-5. **Augmentation**: Apply synchronized geometric transformations (e.g., random horizontal flip, 90-degree rotation) to *both* the input and label images simultaneously to maintain spatial alignment.
+1. **Directory Parsing**: Structure your dataloader to read from `train/input`, `train/label`, `val/input`, `val/label`,
+   etc., matching filenames exactly.
+2. **Format Conversion**: Convert 16-bit or high-dynamic-range TIF files to standard 8-bit RGB/RGBA arrays if required
+   by your framework, preserving relative channel intensities.
+3. **Patching (Optional)**: Randomly crop the 1024x1024 images into smaller, fixed-size patches (e.g., 256x256) to
+   increase dataset size and reduce memory footprint.
+4. **Normalization**: Normalize pixel values to [-1, 1] (common for GANs like Pix2pix) or [0, 1] depending on your
+   generator's final activation function.
+5. **Augmentation**: Apply synchronized geometric transformations (e.g., random horizontal flip, 90-degree rotation) to
+   *both* the input and label images simultaneously to maintain spatial alignment.
 
 #### 📚 Citation
 

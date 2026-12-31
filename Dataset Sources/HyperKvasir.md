@@ -4,15 +4,15 @@
 gastrointestinal endoscopy. Scientific Data.
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                                          |
-|-------------------------|------------------------------------------------------------------|
-| **📛 Title**            | HyperKvasir: Gastrointestinal Endoscopy Dataset                  |
-| **🔗 Source**           | https://datasets.simula.no/hyper-kvasir/                         |
-| **🩺 Target Organ**     | Gastrointestinal Tract                                           |
-| **📅 Last Accessed**    | August 27, 2026                                                  |
-| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation, 📍 Object Detection         |
-| **📐 Image Size**       | Variable (High-resolution endoscopic frames)                     |
-| **📁 Data Format**      | JPEG (Images), MP4 (Videos), JSON (Bounding Boxes), PNG (Masks)  |
+| Metadata                | Details                                                           |
+|-------------------------|-------------------------------------------------------------------|
+| **📛 Title**            | HyperKvasir: Gastrointestinal Endoscopy Dataset                   |
+| **🔗 Source**           | https://datasets.simula.no/hyper-kvasir/                          |
+| **🩺 Target Organ**     | Gastrointestinal Tract                                            |
+| **📅 Last Accessed**    | August 27, 2026                                                   |
+| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation, 📍 Object Detection           |
+| **📐 Image Size**       | Variable (High-resolution endoscopic frames)                      |
+| **📁 Data Format**      | JPEG (Images), MP4 (Videos), JSON (Bounding Boxes), PNG (Masks)   |
 | **👥 Demographics**     | ❌ Not included                                                   |
 | **🔄 Train/Test Split** | ❌ Not explicitly provided (community-defined splits recommended) |
 
@@ -20,7 +20,7 @@ gastrointestinal endoscopy. Scientific Data.
 
 | Category                | Details                                                                |
 |-------------------------|------------------------------------------------------------------------|
-| **🖼️ Total Images**    | 10,662 labeled images, 99,417 unlabeled images, 1,000 segmented images |
+| **🖼️ Total Images**     | 10,662 labeled images, 99,417 unlabeled images, 1,000 segmented images |
 | **🏥 Imaging Modality** | Gastrointestinal Endoscopy (White-light)                               |
 | **📦 Total Size**       | ~58.6 GB (Full dataset)                                                |
 | **🏥 Source**           | Simula Research Laboratory / Multiple clinical partners                |
@@ -28,13 +28,16 @@ gastrointestinal endoscopy. Scientific Data.
 #### 🏷️ Task Details
 
 - **Task Type**: Multi-class classification, Semantic Segmentation, and Video Analysis
-- **Number of Classes**: 23 distinct gastrointestinal findings (e.g., Polyp, Barrett’s esophagus, Z-line, Ileocecal valve, Ulcerative colitis).
+- **Number of Classes**: 23 distinct gastrointestinal findings (e.g., Polyp, Barrett’s esophagus, Z-line, Ileocecal
+  valve, Ulcerative colitis).
 - **Segmentation Subset**: 1,000 polyp images with pixel-wise masks and bounding boxes.
 
 #### 💡 Usage Notes
 
-- ✅ The largest publicly available gastrointestinal endoscopy dataset, offering unprecedented scale for both supervised and self-supervised learning.
-- ✅ Includes a dedicated, high-quality segmentation subset with bounding boxes, making it ideal for unified detection-segmentation models.
+- ✅ The largest publicly available gastrointestinal endoscopy dataset, offering unprecedented scale for both supervised
+  and self-supervised learning.
+- ✅ Includes a dedicated, high-quality segmentation subset with bounding boxes, making it ideal for unified
+  detection-segmentation models.
 - 🔐 License: CC BY 4.0 (Attribution required).
 
 #### ⚠️ Usage Considerations
@@ -47,11 +50,16 @@ gastrointestinal endoscopy. Scientific Data.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Task Selection**: Choose a specific subset (e.g., labeled images for classification, or the 1,000 segmented images for polyp segmentation) to manage computational resources.
-2. **Mask Generation**: For segmentation, pair the JPEG images with their corresponding PNG masks, ensuring filenames match exactly.
-3. **Resolution Handling**: Resize images to a standard resolution (e.g., 256x256 or 512x512), preserving the aspect ratio with padding if necessary to avoid distorting anatomical structures.
-4. **Color Augmentation**: Apply brightness, contrast, and hue adjustments to simulate different endoscopic light conditions and camera settings.
-5. **Model Selection**: Use architectures designed for medical imaging, such as UNet++ or DeepLabV3+ for segmentation, and ConvNeXt or Swin Transformer for classification.
+1. **Task Selection**: Choose a specific subset (e.g., labeled images for classification, or the 1,000 segmented images
+   for polyp segmentation) to manage computational resources.
+2. **Mask Generation**: For segmentation, pair the JPEG images with their corresponding PNG masks, ensuring filenames
+   match exactly.
+3. **Resolution Handling**: Resize images to a standard resolution (e.g., 256x256 or 512x512), preserving the aspect
+   ratio with padding if necessary to avoid distorting anatomical structures.
+4. **Color Augmentation**: Apply brightness, contrast, and hue adjustments to simulate different endoscopic light
+   conditions and camera settings.
+5. **Model Selection**: Use architectures designed for medical imaging, such as UNet++ or DeepLabV3+ for segmentation,
+   and ConvNeXt or Swin Transformer for classification.
 
 #### 📚 Citation
 

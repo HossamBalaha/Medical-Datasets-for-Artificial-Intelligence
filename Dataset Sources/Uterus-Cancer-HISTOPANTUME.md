@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/samihamuntahamahin/uterus-cancer |
 | **🤰 Target Organ**     | Uterus                                                           |
 | **📅 Last Accessed**    | August 27, 2026                                                  |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification (Tumor vs. Non-Tumor)                  |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification (Tumor vs. Non-Tumor)                   |
 | **📐 Image Size**       | 224 × 224 pixels                                                 |
 | **📁 Data Format**      | JPEG (.jpg)                                                      |
-| **👥 Demographics**     | ❌ Not included                                                   |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)           |
+| **👥 Demographics**     | ❌ Not included                                                  |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)          |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                               |
 |-------------------------|-------------------------------------------------------|
-| **🖼️ Total Images**    | 6,334 histopathological image patches                 |
+| **🖼️ Total Images**     | 6,334 histopathological image patches                 |
 | **🏥 Imaging Modality** | Histopathology (H&E stained, derived from TCGA)       |
 | **📦 Total Size**       | ~135 MB                                               |
 | **🏥 Source**           | Curated subset of the HISTOPANTUME pan-cancer dataset |
@@ -33,8 +33,10 @@
 
 #### 💡 Usage Notes
 
-- ✅ Provides a relatively balanced distribution for binary tumor detection, making it ideal for lightweight deep learning models and transfer learning.
-- ✅ Filenames encode TCGA slide and patch coordinate information, allowing for potential spatial reconstruction or patient-level grouping.
+- ✅ Provides a relatively balanced distribution for binary tumor detection, making it ideal for lightweight deep
+  learning models and transfer learning.
+- ✅ Filenames encode TCGA slide and patch coordinate information, allowing for potential spatial reconstruction or
+  patient-level grouping.
 - 🔐 License: CC0: Public Domain.
 
 #### ⚠️ Usage Considerations
@@ -49,9 +51,12 @@
 
 1. **Metadata Parsing**: Extract the TCGA slide ID from the filename to enable patient-aware stratified splitting.
 2. **Standardize Input**: Ensure all JPEGs are loaded as 3-channel RGB tensors and scaled to [0, 1].
-3. **Class Balancing**: Although relatively balanced, apply slight oversampling or class weighting if validation metrics show bias toward the majority class.
-4. **Augmentation**: Apply standard histopathology augmentations: 90°/180°/270° rotations, horizontal/vertical flips, and color jittering.
-5. **Model Selection**: Ideal for benchmarking lightweight CNNs (e.g., MobileNet, EfficientNet-B0) or self-supervised learning frameworks.
+3. **Class Balancing**: Although relatively balanced, apply slight oversampling or class weighting if validation metrics
+   show bias toward the majority class.
+4. **Augmentation**: Apply standard histopathology augmentations: 90°/180°/270° rotations, horizontal/vertical flips,
+   and color jittering.
+5. **Model Selection**: Ideal for benchmarking lightweight CNNs (e.g., MobileNet, EfficientNet-B0) or self-supervised
+   learning frameworks.
 
 #### 📚 Citation
 

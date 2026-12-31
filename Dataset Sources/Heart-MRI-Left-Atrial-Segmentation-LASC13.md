@@ -28,13 +28,15 @@ From 3D CT and MRI Datasets. *IEEE Transactions on Medical Imaging*, 34(7), 1460
 #### 🎭 Segmentation Task Details
 
 - **Task Type**: 3D binary semantic segmentation
-- **Annotation Targets**: Left Atrium (LA) including a short part of the LA appendage trunk plus the proximal parts of the pulmonary veins.
+- **Annotation Targets**: Left Atrium (LA) including a short part of the LA appendage trunk plus the proximal parts of
+  the pulmonary veins.
 - **Ground Truth**: Expert manual segmentations provided for the training set.
 
 #### 💡 Usage Notes
 
 - ✅ Established benchmark dataset from the MICCAI'13 STACOM workshop (LASC'13).
-- ✅ Specifically designed for evaluating algorithms that segment the left atrium for atrial fibrillation ablation guidance and cardiac biophysical modeling.
+- ✅ Specifically designed for evaluating algorithms that segment the left atrium for atrial fibrillation ablation
+  guidance and cardiac biophysical modeling.
 - ✅ Includes both MRI and (historically) CT modalities, though only MRI is publicly available in this Kaggle mirror.
 - 📚 Required to cite the original *IEEE Transactions on Medical Imaging* publication.
 - 🔐 Distributed under EU ODP Legal Notice / Open Access policy with attribution.
@@ -50,7 +52,8 @@ From 3D CT and MRI Datasets. *IEEE Transactions on Medical Imaging*, 34(7), 1460
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load 3D Volumes**: Use libraries like `SimpleITK` or `nibabel` to read `.mhd`/`.raw` or `.nii` files.
-2. **Intensity Normalization**: Clip extreme outliers and normalize voxel intensities (e.g., z-score normalization per volume).
+2. **Intensity Normalization**: Clip extreme outliers and normalize voxel intensities (e.g., z-score normalization per
+   volume).
 3. **Resampling**: Resample all volumes to a consistent isotropic voxel spacing (e.g., 1.0 × 1.0 × 1.0 mm).
 4. **Cropping**: Crop to the bounding box of the heart/atria to reduce background memory overhead.
 5. **3D Augmentation**: Apply random 3D rotations, elastic deformations, and intensity shifts during training.
@@ -59,8 +62,12 @@ From 3D CT and MRI Datasets. *IEEE Transactions on Medical Imaging*, 34(7), 1460
 
 If you use this dataset, please cite:
 
-@article{tobon2015benchmark, title = {Benchmark for algorithms segmenting the left atrium from 3D CT and MRI datasets}, author = {Tobon-Gomez, Catalina and Geers, Arjan J and Peters, Jochen and Weese, J{\"u}rgen and Pinto, Karim and Karim, Rashed and Ammar, Mouloud and Daoudi, Ahror and Margeta, Jan and Sandoval, Zuluaga and others}, journal = {IEEE transactions on medical imaging}, volume = {34}, number = {7}, pages = {1460--1473}, year = {2015}, publisher = {IEEE}
+@article{tobon2015benchmark, title = {Benchmark for algorithms segmenting the left atrium from 3D CT and MRI datasets},
+author = {Tobon-Gomez, Catalina and Geers, Arjan J and Peters, Jochen and Weese, J{\"u}rgen and Pinto, Karim and Karim,
+Rashed and Ammar, Mouloud and Daoudi, Ahror and Margeta, Jan and Sandoval, Zuluaga and others}, journal = {IEEE
+transactions on medical imaging}, volume = {34}, number = {7}, pages = {1460--1473}, year = {2015}, publisher = {IEEE}
 }
+
 ```
 
 ---

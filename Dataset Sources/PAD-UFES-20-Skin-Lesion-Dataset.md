@@ -8,19 +8,19 @@ images collected from smartphones. Mendeley Data.
 |-------------------------|-------------------------------------------------|
 | **📛 Title**            | PAD-UFES-20: Skin Lesion Dataset                |
 | **🔗 Source**           | https://data.mendeley.com/datasets/zr7vgbcyr2/1 |
-| **🩹 Target Organ**    | Skin                                            |
+| **🩹 Target Organ**     | Skin                                            |
 | **📅 Last Accessed**    | June 30, 2026                                   |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                   |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                    |
 | **📐 Image Size**       | Variable (smartphone cameras)                   |
 | **📁 Data Format**      | PNG (images), CSV (metadata)                    |
-| **👥 Demographics**     | ✅ Age, Skin type, Location, Diameter            |
-| **🔄 Train/Test Split** | ❌ Not provided (2,298 images)                   |
+| **👥 Demographics**     | ✅ Age, Skin type, Location, Diameter           |
+| **🔄 Train/Test Split** | ❌ Not provided (2,298 images)                  |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                               |
 |---------------------------|-------------------------------------------------------|
-| **🖼️ Total Images**      | 2,298 skin lesion images                              |
+| **🖼️ Total Images**       | 2,298 skin lesion images                              |
 | **🏥 Imaging Modality**   | Smartphone clinical photography                       |
 | **🎨 Color Format**       | RGB                                                   |
 | **📦 Total Size**         | ~3.35 GB (compressed)                                 |
@@ -86,4 +86,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

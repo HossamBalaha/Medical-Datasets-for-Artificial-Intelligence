@@ -11,17 +11,17 @@ samples [Data set]. Zenodo.
 | **🔗 Source**           | https://doi.org/10.5281/zenodo.2530835                                                      |
 | **🩺 Target Organ**     | Colorectal / Gastric (Gastrointestinal)                                                     |
 | **📅 Last Accessed**    | May 08, 2026                                                                                |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification (Microsatellite Status Prediction)                                |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification (Microsatellite Status Prediction)                                 |
 | **📐 Image Size**       | 224 × 224 pixels @ 0.5 µm/pixel (fixed, color-normalized)                                   |
 | **📁 Data Format**      | Image patches (format unspecified; typical: JPG/PNG), Macenko-normalized                    |
-| **👥 Demographics**     | ❌ Not included (TCGA cohort; de-identified archival FFPE samples)                           |
-| **🔄 Train/Test Split** | ✅ Yes (patient-wise ~70/30 split; training sets equilibrated by undersampling)              |
+| **👥 Demographics**     | ❌ Not included (TCGA cohort; de-identified archival FFPE samples)                          |
+| **🔄 Train/Test Split** | ✅ Yes (patient-wise ~70/30 split; training sets equilibrated by undersampling)             |
 
 #### 📊 Dataset Composition
 
 | Category                 | Details                                                                                          |
 |--------------------------|--------------------------------------------------------------------------------------------------|
-| **🖼️ Total Patches**    | 411,890 unique histopathological image patches                                                   |
+| **🖼️ Total Patches**     | 411,890 unique histopathological image patches                                                   |
 | **🔬 Imaging Modality**  | Brightfield histopathology (H&E-stained FFPE tissue sections)                                    |
 | **🌐 Source Cohort**     | The Cancer Genome Atlas (TCGA): Colorectal adenocarcinoma (COAD) + Stomach adenocarcinoma (STAD) |
 | **🎨 Preprocessing**     | Tumor detection → 224×224 px @ 0.5 µm/px → Macenko color normalization                           |
@@ -41,29 +41,32 @@ samples [Data set]. Zenodo.
 **📊 Patch Distribution by Cancer Type and Split**:
 
 **Gastric Cancer **(STAD)
-| Split | Class | Patch Count | Notes |
-|--------|---------|-------------|------------------------------------|
-| Train | MSS | 50,285 | Equilibrated to match MSIMUT count |
-| Train | MSIMUT | 50,285 | Equilibrated baseline |
-| Test | MSS | 90,104 | Full test distribution |
-| Test | MSIMUT | 27,904 | Reflects natural class imbalance |
-| **STAD Total** | — | **218,578** | ~53.1% of dataset |
+
+| Split          | Class  | Patch Count | Notes                              |
+|----------------|--------|-------------|------------------------------------|
+| Train          | MSS    | 50,285      | Equilibrated to match MSIMUT count |
+| Train          | MSIMUT | 50,285      | Equilibrated baseline              |
+| Test           | MSS    | 90,104      | Full test distribution             |
+| Test           | MSIMUT | 27,904      | Reflects natural class imbalance   |
+| **STAD Total** | —      | **218,578** | ~53.1% of dataset                  |
 
 **Colorectal Cancer **(CRC_DX)
-| Split | Class | Patch Count | Notes |
-|--------|---------|-------------|------------------------------------|
-| Train | MSS | 46,704 | Equilibrated to match MSIMUT count |
-| Train | MSIMUT | 46,704 | Equilibrated baseline |
-| Test | MSS | 70,569 | Full test distribution |
-| Test | MSIMUT | 29,335 | Reflects natural class imbalance |
-| **CRC_DX Total** | — | **193,312** | ~46.9% of dataset |
+
+| Split            | Class  | Patch Count | Notes                              |
+|------------------|--------|-------------|------------------------------------|
+| Train            | MSS    | 46,704      | Equilibrated to match MSIMUT count |
+| Train            | MSIMUT | 46,704      | Equilibrated baseline              |
+| Test             | MSS    | 70,569      | Full test distribution             |
+| Test             | MSIMUT | 29,335      | Reflects natural class imbalance   |
+| **CRC_DX Total** | —      | **193,312** | ~46.9% of dataset                  |
 
 **📈 Overall Class Distribution**:
-| Class | Total Patches | % of Dataset | Train (Equilibrated) | Test (Natural) |
-|---------|---------------|--------------|---------------------|----------------|
-| 🔴 MSS | 257,662 | ~62.6% | 96,989 (50%)        | 160,673 |
-| 🔵 MSIMUT | 154,228 | ~37.4% | 96,989 (50%)        | 57,239 |
-| **Total** | **411,890** | **100%**     | **193,978**         | **217,912**    |
+
+| Class     | Total Patches | % of Dataset | Train (Equilibrated) | Test (Natural) |
+|-----------|---------------|--------------|----------------------|----------------|
+| 🔴 MSS    | 257,662       | ~62.6%       | 96,989 (50%)         | 160,673        |
+| 🔵 MSIMUT | 154,228       | ~37.4%       | 96,989 (50%)         | 57,239         |
+| **Total** | **411,890**   | **100%**     | **193,978**          | **217,912**    |
 
 > **ℹ️ Note**: Training sets were equilibrated via random undersampling of the majority MSS class to enable balanced
 > model training. Test sets preserve natural class distribution for realistic performance evaluation. Patient-wise
@@ -103,21 +106,28 @@ samples [Data set]. Zenodo.
 
 1. **Extract archives**: Unzip the 8 ZIP files into structured directories by cancer type, split, and class.
 2. **Verify integrity**: Confirm patch counts match documentation; check for corrupted files.
-3. **Standardize loading**: Use framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) for class-labeled directories.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve glandular architecture.
-5. **Stratified batching**: Leverage equilibrated training sets for stable binary classification; monitor per-class metrics.
+3. **Standardize loading**: Use framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) for class-labeled
+   directories.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve glandular
+   architecture.
+5. **Stratified batching**: Leverage equilibrated training sets for stable binary classification; monitor per-class
+   metrics.
 6. **Cross-validation**: Implement patient-aware folds if re-splitting; maintain no patient overlap between folds.
-7. **Evaluation metrics**: Report AUC-ROC, sensitivity, specificity, F1-score, and confusion matrices; include cancer type-stratified results.
+7. **Evaluation metrics**: Report AUC-ROC, sensitivity, specificity, F1-score, and confusion matrices; include cancer
+   type-stratified results.
 
 #### 🔗 Associated Resources
 
 - **Zenodo Repository**: https://doi.org/10.5281/zenodo.2530835
 - **TCGA Data Portal**: https://portal.gdc.cancer.gov/ (original SVS whole-slide images)
-- **Preprocessing Reference**: Macenko et al. (2009). "A method for normalizing histology slides for quantitative analysis." *ISBI*. [DOI](https://doi.org/10.1109/ISBI.2009.5193250)
+- **Preprocessing Reference**: Macenko et al. (2009). "A method for normalizing histology slides for quantitative
+  analysis." *ISBI*. [DOI](https://doi.org/10.1109/ISBI.2009.5193250)
 - **FFPE Download Guide**: https://www.andrewjanowczyk.com/download-tcga-digital-pathology-images-ffpe/
 - **Related Publications**:
-    - Kather et al. (2019). "Pan-cancer image-based detection of clinically actionable genetic alterations." *Nature Cancer*.
-    - Echle et al. (2021). "Clinical-grade detection of microsatellite instability in colorectal tumors by deep learning." *Gastroenterology*.
+    - Kather et al. (2019). "Pan-cancer image-based detection of clinically actionable genetic alterations." *Nature
+      Cancer*.
+    - Echle et al. (2021). "Clinical-grade detection of microsatellite instability in colorectal tumors by deep
+      learning." *Gastroenterology*.
 - **Related Datasets**:
     - [MSI-MSS Strong Patches](https://data.mendeley.com/datasets/zwr4ntf94j/4) (curated subset)
     - [NCT-CRC-HE-100K](https://data.mendeley.com/datasets/yfp5sfj47m/2) (tissue-type classification)
@@ -151,4 +161,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

@@ -18,7 +18,6 @@ import sys
 from pathlib import Path
 from urllib.parse import quote
 
-
 # The canonical site origin every generated link and metadata field uses.
 DEFAULT_SITE_ORIGIN = "https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence"
 
@@ -35,7 +34,10 @@ def FormatAvailabilityDetail(note):
 def EscapeHtml(value):
   """Escape a raw string for safe HTML interpolation."""
   # Replace every HTML-significant character with its entity.
-  return str(value if value is not None else "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;").replace("'", "&#39;")
+  return str(value if value is not None else "").replace("&", "&amp;").replace("<", "&lt;").replace(">",
+                                                                                                    "&gt;").replace('"',
+                                                                                                                    "&quot;").replace(
+    "'", "&#39;")
 
 
 def RenderInline(text):
@@ -48,9 +50,11 @@ def RenderInline(text):
   escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
   escaped = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", escaped)
   # Render the Markdown links.
-  escaped = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', escaped)
+  escaped = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>',
+                   escaped)
   # Linkify the bare http(s) URLs that are not already inside an attribute.
-  escaped = re.sub(r'(?<!href=")(?<!">)(https?://[^\s<]+)', r'<a href="\1" target="_blank" rel="noopener noreferrer">\1</a>', escaped)
+  escaped = re.sub(r'(?<!href=")(?<!">)(https?://[^\s<]+)',
+                   r'<a href="\1" target="_blank" rel="noopener noreferrer">\1</a>', escaped)
   # Return the decorated run.
   return escaped
 
@@ -87,7 +91,8 @@ def RenderTable(rows):
   # The first row is the header row.
   headerCells = rows[0]
   # Compose the header.
-  html = '<table class="meta-table"><thead><tr>' + "".join("<th scope=\"col\">" + RenderInline(cell) + "</th>" for cell in headerCells) + "</tr></thead><tbody>"
+  html = '<table class="meta-table"><thead><tr>' + "".join(
+    "<th scope=\"col\">" + RenderInline(cell) + "</th>" for cell in headerCells) + "</tr></thead><tbody>"
   # Compose the body rows with a bold label column rendered as row headers.
   for row in (rows[1:]):
     # The availability row renders as the page's warning banner instead of a table row.
@@ -217,7 +222,8 @@ def RenderBlocks(blockLines):
         index += 1
       index += 1
       # Render the code block with its copy-friendly pre wrapper.
-      html.append('<pre class="citation-block" data-citation-block><code>' + EscapeHtml("\n".join(codeLines)) + "</code></pre>")
+      html.append(
+        '<pre class="citation-block" data-citation-block><code>' + EscapeHtml("\n".join(codeLines)) + "</code></pre>")
       continue
     # Render the tables.
     if (stripped.startswith("|")):
@@ -290,48 +296,61 @@ def ComposePageHtml(record, bodySections, pageTitle, studyLine, siteOrigin, cata
   # The page's canonical URL on the deployment origin.
   pageUrl = siteOrigin.rstrip("/") + "/Datasets/" + quote(record["Slug"]) + ".html"
   # The page description from the study line or the record's facet fields.
-  description = (studyLine or ("%s — a %s dataset of the %s for %s." % (record.get("CatalogName", ""), record.get("Modality", {}).get("Label", ""), record.get("Anatomy", {}).get("Label", ""), ", ".join(record.get("Tasks", [])))))
+  description = (studyLine or ("%s — a %s dataset of the %s for %s." % (record.get("CatalogName", ""),
+                                                                        record.get("Modality", {}).get("Label", ""),
+                                                                        record.get("Anatomy", {}).get("Label", ""),
+                                                                        ", ".join(record.get("Tasks", [])))))
   # Strip the Markdown decorations from the plain-text description.
   descriptionPlain = re.sub(r"\*\*([^*]+)\*\*", r"\1", re.sub(r"<[^>]+>", "", description))[:300]
   # The datasets link opens the catalog's modal for this record.
   catalogLink = "../index.html#d=" + quote(record["Slug"])
   # Compose the body sections HTML.
-  sectionsHtml = "".join('<section class="page-section"><h2 id="section-%d">%s</h2>%s</section>' % (sectionIndex, EscapeHtml(sectionTitle or "Details"), sectionBody) for (sectionIndex, (sectionTitle, sectionBody)) in enumerate(bodySections))
+  sectionsHtml = "".join('<section class="page-section"><h2 id="section-%d">%s</h2>%s</section>' % (sectionIndex,
+                                                                                                    EscapeHtml(
+                                                                                                      sectionTitle or "Details"),
+                                                                                                    sectionBody) for
+                         (sectionIndex, (sectionTitle, sectionBody)) in enumerate(bodySections))
   # The study paragraph renders above the sections when present.
   studyHtml = ('<p class="page-study">' + studyLine + "</p>") if (studyLine) else ""
   # The availability banner renders under the title when the record carries a source-status note.
   availabilityHtml = ""
   if (record.get("AvailabilityNote")):
     availabilityDetail = FormatAvailabilityDetail(record["AvailabilityNote"])
-    availabilityHtml = ('<div class="page-notice page-notice-warning" role="note"><span class="page-notice-icon" aria-hidden="true">⚠️</span><div class="page-notice-body"><strong class="page-notice-title">Source no longer available</strong><span class="page-notice-detail">' + EscapeHtml(availabilityDetail) + ("." if (availabilityDetail and availabilityDetail[-1] not in ".!?") else "") + " The entry is kept for reference and research provenance.</span></div></div>")
+    availabilityHtml = (
+        '<div class="page-notice page-notice-warning" role="note"><span class="page-notice-icon" aria-hidden="true">⚠️</span><div class="page-notice-body"><strong class="page-notice-title">Source no longer available</strong><span class="page-notice-detail">' + EscapeHtml(
+        availabilityDetail) + ("." if (availabilityDetail and availabilityDetail[
+        -1] not in ".!?") else "") + " The entry is kept for reference and research provenance.</span></div></div>")
   # The page actions row.
   actionsHtml = (
     '<div class="page-actions">'
-    '<a class="btn btn-primary" href="' + EscapeHtml(record.get("SourceUrl", "#")) + '" target="_blank" rel="noopener noreferrer">🔗 Open the source dataset</a>'
-    '<a class="btn" href="' + catalogLink + '">🗂️ Open in the catalog</a>'
-    '<button type="button" class="btn" data-copy-bibtex title="Copy the BibTeX citation">📚 Copy citation</button>'
-    '<button type="button" class="btn" data-copy-source="' + EscapeHtml(record.get("SourceUrl", "")) + '" title="Copy the source link">📋 Copy source link</button>'
-    '<button type="button" class="btn" data-print-page title="Print this page">🖨️ Print</button>'
-    "</div>"
+    '<a class="btn btn-primary" href="' + EscapeHtml(
+    record.get("SourceUrl", "#")) + '" target="_blank" rel="noopener noreferrer">🔗 Open the source dataset</a>'
+                                    '<a class="btn" href="' + catalogLink + '">🗂️ Open in the catalog</a>'
+                                                                            '<button type="button" class="btn" data-copy-bibtex title="Copy the BibTeX citation">📚 Copy citation</button>'
+                                                                            '<button type="button" class="btn" data-copy-source="' + EscapeHtml(
+    record.get("SourceUrl", "")) + '" title="Copy the source link">📋 Copy source link</button>'
+                                   '<button type="button" class="btn" data-print-page title="Print this page">🖨️ Print</button>'
+                                   "</div>"
   )
   # The structured data: the breadcrumb trail and the dataset record.
   breadcrumbLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
+    "@context"       : "https://schema.org",
+    "@type"          : "BreadcrumbList",
     "itemListElement": [
-      { "@type": "ListItem", "position": 1, "name": "Catalog", "item": siteOrigin.rstrip("/") + "/" },
-      { "@type": "ListItem", "position": 2, "name": record.get("CatalogName", record["Slug"]), "item": pageUrl }
+      {"@type": "ListItem", "position": 1, "name": "Catalog", "item": siteOrigin.rstrip("/") + "/"},
+      {"@type": "ListItem", "position": 2, "name": record.get("CatalogName", record["Slug"]), "item": pageUrl}
     ]
   }
   datasetLd = {
-    "@context": "https://schema.org",
-    "@type": "Dataset",
-    "name": record.get("CatalogName", record["Slug"]),
-    "description": descriptionPlain,
-    "url": record.get("SourceUrl", ""),
+    "@context"           : "https://schema.org",
+    "@type"              : "Dataset",
+    "name"               : record.get("CatalogName", record["Slug"]),
+    "description"        : descriptionPlain,
+    "url"                : record.get("SourceUrl", ""),
     "isAccessibleForFree": True,
-    "keywords": ", ".join(record.get("Tasks", []) + [record.get("Modality", {}).get("Label", ""), record.get("Anatomy", {}).get("Label", "")]),
-    "creator": { "@type": "Person", "name": "Hossam Magdy Balaha", "url": "https://hossambalaha.github.io/" }
+    "keywords"           : ", ".join(record.get("Tasks", []) + [record.get("Modality", {}).get("Label", ""),
+                                                                record.get("Anatomy", {}).get("Label", "")]),
+    "creator"            : {"@type": "Person", "name": "Hossam Magdy Balaha", "url": "https://hossambalaha.github.io/"}
   }
   # Compose the full page.
   html = """<!DOCTYPE html>
@@ -456,15 +475,20 @@ def ComposePageHtml(record, bodySections, pageTitle, studyLine, siteOrigin, cata
 def main():
   """Generate every dataset page from its Markdown source and the catalog data."""
   # Parse the command line arguments.
-  parser = argparse.ArgumentParser(description="Generate the standalone dataset detail pages from the Markdown sources.")
+  parser = argparse.ArgumentParser(
+    description="Generate the standalone dataset detail pages from the Markdown sources.")
   # The directory holding the dataset Markdown sources.
-  parser.add_argument("--source-root", dest="sourceRoot", default=os.environ.get("DATASET_SOURCES", "Dataset Sources"), help="directory holding the dataset Markdown sources (env: DATASET_SOURCES)")
+  parser.add_argument("--source-root", dest="sourceRoot", default=os.environ.get("DATASET_SOURCES", "Dataset Sources"),
+                      help="directory holding the dataset Markdown sources (env: DATASET_SOURCES)")
   # The extracted catalog data file.
-  parser.add_argument("--catalog", dest="catalog", default="Site/Assets/Data/datasets.json", help="the extracted datasets.json file")
+  parser.add_argument("--catalog", dest="catalog", default="Site/Assets/Data/datasets.json",
+                      help="the extracted datasets.json file")
   # The output directory for the generated pages.
-  parser.add_argument("--output", dest="output", default="Site/Datasets", help="output directory for the generated pages")
+  parser.add_argument("--output", dest="output", default="Site/Datasets",
+                      help="output directory for the generated pages")
   # The deployment origin for the canonical URLs.
-  parser.add_argument("--site-origin", dest="siteOrigin", default=os.environ.get("SITE_ORIGIN", DEFAULT_SITE_ORIGIN), help="the deployment origin of the site (env: SITE_ORIGIN)")
+  parser.add_argument("--site-origin", dest="siteOrigin", default=os.environ.get("SITE_ORIGIN", DEFAULT_SITE_ORIGIN),
+                      help="the deployment origin of the site (env: SITE_ORIGIN)")
   # Read the parsed arguments.
   args = parser.parse_args()
   # Resolve the source root.
@@ -497,7 +521,8 @@ def main():
     # Render the Markdown body.
     pageTitle, studyLine, bodySections = RenderMarkdownBody(pagePath.read_text(encoding="utf-8"))
     # Compose the page.
-    html = ComposePageHtml(recordsBySlug[slug], bodySections, pageTitle, studyLine, args.siteOrigin, len(catalog["Datasets"]))
+    html = ComposePageHtml(recordsBySlug[slug], bodySections, pageTitle, studyLine, args.siteOrigin,
+                           len(catalog["Datasets"]))
     # Write the page into the output tree.
     targetPath = outputDir / (slug + ".html")
     targetPath.write_text(html, encoding="utf-8")
@@ -506,7 +531,9 @@ def main():
   if (missingInCatalog):
     print("[WARN] sources without a catalog record: %s" % (", ".join(missingInCatalog)))
   # Verify every generated page carries its closing tag and its bibtex block.
-  failed = [path.name for path in written if ("</html>" not in path.read_text(encoding="utf-8") or "id=\"DatasetBibtex\"" not in path.read_text(encoding="utf-8"))]
+  failed = [path.name for path in written if (
+      "</html>" not in path.read_text(encoding="utf-8") or "id=\"DatasetBibtex\"" not in path.read_text(
+      encoding="utf-8"))]
   if (failed):
     print("[FAIL] pages failed their closing-tag verification: %s" % (", ".join(failed)))
     return 2

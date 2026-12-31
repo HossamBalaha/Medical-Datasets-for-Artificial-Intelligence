@@ -11,17 +11,17 @@ Imaging*, 33(2), 233-45. & Candemir, S., et al. (2014). Lung segmentation in che
 | **🔗 Source**           | https://www.kaggle.com/datasets/nikhilpandey360/chest-xray-masks-and-labels |
 | **🫁 Target Organ**     | Lungs / Chest                                                               |
 | **📅 Last Accessed**    | August 21, 2026                                                             |
-| **🎯 Supported Tasks**  | 🎭 Segmentation, 🏷️ Classification                                         |
+| **🎯 Supported Tasks**  | 🎭 Segmentation, 🏷️ Classification                                          |
 | **📐 Image Size**       | Variable (DICOM converted to PNG)                                           |
 | **📁 Data Format**      | PNG (images and masks), Text files (clinical readings)                      |
-| **👥 Demographics**     | ❌ Not explicitly detailed (de-identified)                                   |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                      |
+| **👥 Demographics**     | ❌ Not explicitly detailed (de-identified)                                  |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                     |
 
 #### 📊 Dataset Composition
 
 | Category                   | Details                                                                           |
 |----------------------------|-----------------------------------------------------------------------------------|
-| **🖼️ Total Images**       | 800 chest X-rays (Montgomery County: 138, Shenzhen: 662)                          |
+| **🖼️ Total Images**        | 800 chest X-rays (Montgomery County: 138, Shenzhen: 662)                          |
 | **🎭 Total Masks**         | 704 pixel-level lung segmentation masks                                           |
 | **🏥 Imaging Modality**    | Radiographic X-ray (Posterior-Anterior)                                           |
 | **📦 Total Size**          | ~5.41 GB                                                                          |
@@ -30,13 +30,16 @@ Imaging*, 33(2), 233-45. & Candemir, S., et al. (2014). Lung segmentation in che
 #### 🎭 Segmentation & Classification Task Details
 
 - **Segmentation Task**: Binary semantic segmentation of the lung fields from the background and mediastinum.
-- **Classification Task**: Binary classification of Tuberculosis (TB) manifestations (e.g., effusions, miliary patterns) vs. Normal.
+- **Classification Task**: Binary classification of Tuberculosis (TB) manifestations (e.g., effusions, miliary patterns)
+  vs. Normal.
 - **Annotation Targets**: Expert-drawn lung masks and radiology readings for disease presence.
 
 #### 💡 Usage Notes
 
-- ✅ Highly valuable for benchmarking lung segmentation algorithms (e.g., U-Net) as a preprocessing step for downstream disease classification.
-- ✅ Combines two distinct, well-known public datasets (Montgomery and Shenzhen), offering diversity in imaging protocols and patient populations.
+- ✅ Highly valuable for benchmarking lung segmentation algorithms (e.g., U-Net) as a preprocessing step for downstream
+  disease classification.
+- ✅ Combines two distinct, well-known public datasets (Montgomery and Shenzhen), offering diversity in imaging protocols
+  and patient populations.
 - ✅ Includes clinical text readings, enabling research into multi-modal (image + text) diagnostic models.
 - 📚 Required to cite the original IEEE publications when using this dataset.
 - 🔐 License: CC0: Public Domain
@@ -51,11 +54,15 @@ Imaging*, 33(2), 233-45. & Candemir, S., et al. (2014). Lung segmentation in che
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Cross-reference files**: Map image filenames to their corresponding mask files and clinical reading texts, discarding unmatched pairs if necessary.
-2. **Standardize geometry**: Resize images and masks to a uniform dimension (e.g., 256x256 or 512x512), ensuring masks are resized with nearest-neighbor interpolation to preserve binary integrity.
+1. **Cross-reference files**: Map image filenames to their corresponding mask files and clinical reading texts,
+   discarding unmatched pairs if necessary.
+2. **Standardize geometry**: Resize images and masks to a uniform dimension (e.g., 256x256 or 512x512), ensuring masks
+   are resized with nearest-neighbor interpolation to preserve binary integrity.
 3. **Apply intensity normalization**: Scale image pixel values to [0, 1] or standardize using dataset-wide statistics.
-4. **Augmentation **(training only): Apply synchronized geometric transformations (rotation, flipping) to both images and masks; apply photometric jittering only to images.
-5. **Stratified evaluation**: Report Dice coefficient and Intersection over Union (IoU) for segmentation, and AUC-ROC for TB classification.
+4. **Augmentation **(training only): Apply synchronized geometric transformations (rotation, flipping) to both images
+   and masks; apply photometric jittering only to images.
+5. **Stratified evaluation**: Report Dice coefficient and Intersection over Union (IoU) for segmentation, and AUC-ROC
+   for TB classification.
 
 #### 📚 Citation
 

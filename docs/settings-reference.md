@@ -7,43 +7,50 @@ Every tab and every row of the settings dialog — 24 settings across six tabs, 
 
 ## 🪟 The Dialog
 
-The settings dialog (the ⚙️ header button, or the palette's **Open settings** command) renders a vertical rail on the left and the content on the right; the rail carries a flat **Search settings…** box that finds any row in any tab — typing a query switches to the owning tab, scrolls to the row, and ring-highlights it, with a per-tab match badge. Changes stay a **draft until Apply**; **Cancel** discards them, and the footer's "Unsaved changes" notice marks the dirty state.
+The settings dialog (the ⚙️ header button, or the palette's **Open settings** command) renders a vertical rail on the
+left and the content on the right; the rail carries a flat **Search settings…** box that finds any row in any tab —
+typing a query switches to the owning tab, scrolls to the row, and ring-highlights it, with a per-tab match badge.
+Changes stay a **draft until Apply**; **Cancel** discards them, and the footer's "Unsaved changes" notice marks the
+dirty state.
 
 ## 🎨 The Appearance Tab
 
-| The setting | The control | The options | The default |
-| --- | --- | --- | --- |
-| 🎨 Interface theme | The theme swatch grid (18 swatches) | Clinical Light, Clinical Dark, Clinic Paper, Night Ward, Scrub Green, Radiology Dark, ICU Frost, Anesthesia, Telemetry Neon, Vitals Amber, Chart Paper, Ink Contrast, Hospital White, Clinic Mint, Breast Care Pink, Pediatric Ward, Oncology Ward, Emergency Bay | Clinical Light |
-| 🖥️ Follow system | A button beside the swatches | Follow the OS color scheme | Off (Clinical Light) |
-| 🔠 Text size | A select | 90%, 100%, 110%, 125%, 130% | 100% |
-| 📏 Layout density | A select | Comfortable, Compact | Comfortable |
-| 😀 Show emoji icons | A switch | On / Off | On |
+| The setting         | The control                         | The options                                                                                                                                                                                                                                                       | The default          |
+|---------------------|-------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------|
+| 🎨 Interface theme  | The theme swatch grid (18 swatches) | Clinical Light, Clinical Dark, Clinic Paper, Night Ward, Scrub Green, Radiology Dark, ICU Frost, Anesthesia, Telemetry Neon, Vitals Amber, Chart Paper, Ink Contrast, Hospital White, Clinic Mint, Breast Care Pink, Pediatric Ward, Oncology Ward, Emergency Bay | Clinical Light       |
+| 🖥️ Follow system    | A button beside the swatches        | Follow the OS color scheme                                                                                                                                                                                                                                        | Off (Clinical Light) |
+| 🔠 Text size        | A select                            | 90%, 100%, 110%, 125%, 130%                                                                                                                                                                                                                                       | 100%                 |
+| 📏 Layout density   | A select                            | Comfortable, Compact                                                                                                                                                                                                                                              | Comfortable          |
+| 😀 Show emoji icons | A switch                            | On / Off                                                                                                                                                                                                                                                          | On                   |
 
 ## ♿ The Accessibility Tab
 
-The twelve switches of the accessibility suite — they stack freely, apply before the first paint on every page, and persist per device. {doc}`accessibility` documents what each one does and the suite's honest limits.
+The twelve switches of the accessibility suite — they stack freely, apply before the first paint on every page, and
+persist per device. {doc}`accessibility` documents what each one does and the suite's honest limits.
 
-| The setting | The control | The default |
-| --- | --- | --- |
-| ⬛ High contrast | A switch | Off |
-| 🎯 Enhanced focus outline | A switch | Off |
-| 🦋 Reduce motion | A switch | Off (the OS `prefers-reduced-motion` is honored regardless) |
-| 🪟 Reduce transparency | A switch | Off |
-| 🔗 Underline links | A switch | Off |
-| 📖 Readable spacing | A switch | Off |
-| 🔤 Dyslexia-friendly font | A switch | Off |
-| 🎨 Mute colors | A switch | Off |
-| 👁️ Color-blind safe palette | A switch | Off |
-| 🖱️ Large click targets | A switch | Off |
-| 🔢 Aligned numbers | A switch | Off |
-| 🔊 Screen reader descriptions | A switch | Off |
+| The setting                   | The control | The default                                                 |
+|-------------------------------|-------------|-------------------------------------------------------------|
+| ⬛ High contrast              | A switch    | Off                                                         |
+| 🎯 Enhanced focus outline     | A switch    | Off                                                         |
+| 🦋 Reduce motion              | A switch    | Off (the OS `prefers-reduced-motion` is honored regardless) |
+| 🪟 Reduce transparency        | A switch    | Off                                                         |
+| 🔗 Underline links            | A switch    | Off                                                         |
+| 📖 Readable spacing           | A switch    | Off                                                         |
+| 🔤 Dyslexia-friendly font     | A switch    | Off                                                         |
+| 🎨 Mute colors                | A switch    | Off                                                         |
+| 👁️ Color-blind safe palette   | A switch    | Off                                                         |
+| 🖱️ Large click targets        | A switch    | Off                                                         |
+| 🔢 Aligned numbers            | A switch    | Off                                                         |
+| 🔊 Screen reader descriptions | A switch    | Off                                                         |
 
 ## 🗂️ The Table and Data Tab```{mermaid}
+
 flowchart LR
-  Open["⚙️ Open Settings"] --> Change["🖱️ Change any control<br/>(a draft — nothing saved yet)"]
-  Change --> Apply["✅ Apply — the draft persists<br/>to this browser's localStorage"]
-  Change --> Discard["❌ Close — the draft is dropped"]
-  Apply --> Carry["📤 Export / Import / Reset<br/>from the About tab"]
+Open["⚙️ Open Settings"] --> Change["🖱️ Change any control<br/>(a draft — nothing saved yet)"]
+Change --> Apply["✅ Apply — the draft persists<br/>to this browser's localStorage"]
+Change --> Discard["❌ Close — the draft is dropped"]
+Apply --> Carry["📤 Export / Import / Reset<br/>from the About tab"]
+
 ```
 
 ## 🗂️ The Table and Data Tab

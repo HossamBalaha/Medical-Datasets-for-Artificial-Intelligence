@@ -11,17 +11,17 @@ Artificial Intelligence*, 33(01), 590-597.
 | **🔗 Source**           | https://stanfordmlgroup.github.io/competitions/chexpert/                                 |
 | **🫁 Target Organ**     | Lungs / Chest                                                                            |
 | **📅 Last Accessed**    | June 26, 2026                                                                            |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass / Multi-label Classification                                              |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass / Multi-label Classification                                               |
 | **📐 Image Size**       | Variable (Chest X-rays)                                                                  |
 | **📁 Data Format**      | JPEG (.jpg) / DICOM                                                                      |
-| **👥 Demographics**     | ❌ Not included (de-identified)                                                           |
-| **🔄 Train/Test Split** | ✅ Yes (Train / Validation / Test)                                                        |
+| **👥 Demographics**     | ❌ Not included (de-identified)                                                          |
+| **🔄 Train/Test Split** | ✅ Yes (Train / Validation / Test)                                                       |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                        |
 |---------------------------|------------------------------------------------|
-| **🖼️ Total Images**      | 224,316 chest radiographs from 65,240 patients |
+| **🖼️ Total Images**       | 224,316 chest radiographs from 65,240 patients |
 | **🏥 Imaging Modality**   | Radiographic X-ray (Frontal and Lateral views) |
 | **🎨 Color Format**       | Grayscale                                      |
 | **🏥 Source Institution** | Stanford Hospital                              |
@@ -30,7 +30,8 @@ Artificial Intelligence*, 33(01), 590-597.
 #### 🏷️ Classification Task Details
 
 - **Task Type**: Multi-label classification of 14 radiological observations
-- **Number of Classes**: 14️⃣ (No Finding, Enlarged Cardiomediastinum, Cardiomegaly, Lung Opacity, Lung Lesion, Edema, Consolidation, Pneumonia, Atelectasis, Pneumothorax, Pleural Effusion, Pleural Other, Fracture, Support Devices)
+- **Number of Classes**: 14️⃣ (No Finding, Enlarged Cardiomediastinum, Cardiomegaly, Lung Opacity, Lung Lesion, Edema,
+  Consolidation, Pneumonia, Atelectasis, Pneumothorax, Pleural Effusion, Pleural Other, Fracture, Support Devices)
 - **Label Types**: Positive (1), Negative (0), Uncertain (-1), or Blank (unmentioned)
 - **Competition Tasks**: 5️⃣ (Atelectasis, Cardiomegaly, Consolidation, Edema, Pleural Effusion)
 
@@ -66,12 +67,18 @@ Artificial Intelligence*, 33(01), 590-597.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Parse metadata**: Load the provided CSV files to map image paths to the 14 observation labels and uncertainty flags.
-2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed resolution (e.g., 320x320 or 512x512).
-3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
-4. **Handle uncertainty**: Decide on a strategy for uncertain labels (e.g., U-MultiClass treats uncertainty as a separate class).
-5. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model generalization.
-6. **Stratified evaluation**: Report per-class AUC-ROC, sensitivity, and specificity, especially for the 5 competition tasks.
+1. **Parse metadata**: Load the provided CSV files to map image paths to the 14 observation labels and uncertainty
+   flags.
+2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed
+   resolution (e.g., 320x320 or 512x512).
+3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
+   deviation.
+4. **Handle uncertainty**: Decide on a strategy for uncertain labels (e.g., U-MultiClass treats uncertainty as a
+   separate class).
+5. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model
+   generalization.
+6. **Stratified evaluation**: Report per-class AUC-ROC, sensitivity, and specificity, especially for the 5 competition
+   tasks.
 
 #### 🔗 Associated Resources
 
@@ -97,4 +104,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

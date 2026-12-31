@@ -14,7 +14,6 @@ import subprocess
 import sys
 from pathlib import Path
 
-
 # The repository root as this script's parent directory's parent.
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
@@ -47,7 +46,9 @@ def main():
     failedSteps.append("governance")
 
   # STEP 2 — the catalog data regeneration check.
-  if (not RunStep("Catalog data regeneration", [sys.executable, "scripts/ExtractDatasetCatalog.py", "--source-root", "Dataset Sources", "--output", "/tmp/runall/datasets.json"])):
+  if (not RunStep("Catalog data regeneration",
+                  [sys.executable, "scripts/ExtractDatasetCatalog.py", "--source-root", "Dataset Sources", "--output",
+                   "/tmp/runall/datasets.json"])):
     failedSteps.append("catalog extraction")
   else:
     # Compare the regenerated catalog and its script-tag twin against the committed copies.
@@ -62,21 +63,29 @@ def main():
       print("[ok] the committed catalog data and its embedded twin match their sources")
 
   # STEP 3 — the dataset pages regeneration check.
-  if (not RunStep("Dataset pages regeneration", [sys.executable, "scripts/BuildDatasetPages.py", "--source-root", "Dataset Sources", "--catalog", "/tmp/runall/datasets.json", "--output", "/tmp/runall/pages"])):
+  if (not RunStep("Dataset pages regeneration",
+                  [sys.executable, "scripts/BuildDatasetPages.py", "--source-root", "Dataset Sources", "--catalog",
+                   "/tmp/runall/datasets.json", "--output", "/tmp/runall/pages"])):
     failedSteps.append("page generation")
   else:
     # Compare every regenerated page against the committed copies.
-    regeneratedPages = {path.name: path.read_text(encoding="utf-8") for path in sorted(Path("/tmp/runall/pages").glob("*.html"))}
-    committedPages = {path.name: path.read_text(encoding="utf-8") for path in sorted((REPO_ROOT / "Site" / "Datasets").glob("*.html"))}
+    regeneratedPages = {path.name: path.read_text(encoding="utf-8") for path in
+                        sorted(Path("/tmp/runall/pages").glob("*.html"))}
+    committedPages = {path.name: path.read_text(encoding="utf-8") for path in
+                      sorted((REPO_ROOT / "Site" / "Datasets").glob("*.html"))}
     if (regeneratedPages != committedPages):
-      staleCount = sum(1 for name in regeneratedPages if (name not in committedPages or committedPages[name] != regeneratedPages[name]))
-      print("[FAIL] %d committed dataset pages are stale — run scripts/BuildDatasetPages.py and commit the result" % (staleCount))
+      staleCount = sum(1 for name in regeneratedPages if
+                       (name not in committedPages or committedPages[name] != regeneratedPages[name]))
+      print("[FAIL] %d committed dataset pages are stale — run scripts/BuildDatasetPages.py and commit the result" % (
+        staleCount))
       failedSteps.append("page freshness")
     else:
       print("[ok] the %d committed dataset pages match their sources" % (len(committedPages)))
 
   # STEP 3.5 — the coverage figure freshness check (the sidecar proves the chart's inputs are current).
-  figureCheck = subprocess.run([sys.executable, "scripts/MakeCoverageFigure.py", "--catalog", "/tmp/runall/datasets.json", "--output", "/tmp/runall/coverage-chart.png"])
+  figureCheck = subprocess.run(
+    [sys.executable, "scripts/MakeCoverageFigure.py", "--catalog", "/tmp/runall/datasets.json", "--output",
+     "/tmp/runall/coverage-chart.png"])
   badgeCheck = subprocess.run([sys.executable, "scripts/MakeDocBadges.py", "--output-dir", "/tmp/runall/badges"])
   if (figureCheck.returncode != 0):
     failedSteps.append("coverage figure")
@@ -105,7 +114,9 @@ def main():
       print("[ok] the %d-badge suite regenerates from the data" % (len(committedNames)))
 
   # STEP 4 — the sitemap regeneration check.
-  if (not RunStep("Sitemap regeneration", [sys.executable, "scripts/MakeSitemap.py", "--site-root", "Site", "--site-origin", "https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/"])):
+  if (not RunStep("Sitemap regeneration",
+                  [sys.executable, "scripts/MakeSitemap.py", "--site-root", "Site", "--site-origin",
+                   "https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/"])):
     failedSteps.append("sitemap")
 
   # STEP 5 — the site validation gate.
@@ -116,7 +127,8 @@ def main():
   if ("--with-docs" in sys.argv):
     # Install the pinned toolchain when it is missing.
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "docs/requirements.txt"], cwd=REPO_ROOT)
-    if (not RunStep("Documentation build (-W)", [sys.executable, "-m", "sphinx", "-W", "-b", "html", "docs", "docs/_build/html"])):
+    if (not RunStep("Documentation build (-W)",
+                    [sys.executable, "-m", "sphinx", "-W", "-b", "html", "docs", "docs/_build/html"])):
       failedSteps.append("docs build")
 
   # Report the summary.

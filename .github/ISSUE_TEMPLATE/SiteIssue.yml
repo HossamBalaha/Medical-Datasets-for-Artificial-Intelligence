@@ -1,7 +1,7 @@
 name: "🐛 Site issue"
 description: "Report anything reproducible against the catalog site — the search, the facets, the exports, or the generated pages."
 title: "[Site] <a short summary>"
-labels: ["site-issue"]
+labels: [ "site-issue" ]
 body:
   - type: markdown
     attributes:

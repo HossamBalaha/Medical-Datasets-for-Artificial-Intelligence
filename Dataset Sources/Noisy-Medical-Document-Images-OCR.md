@@ -27,14 +27,17 @@
 #### 🏷️ Task Details
 
 - **Classification**: Binary classification of document type (Bill vs. Discharge Summary).
-- **OCR & NER**: Extraction of structured fields (Hospital name, Patient DOB, MRN, Diagnosis, ICD-10 codes, CPT codes, Medications, Financials).
-- **Noise Profile**: Simulates real-world scanning artifacts including perspective warp, mail folds, uneven lighting, coffee stains, punch holes, blur, and JPEG compression.
+- **OCR & NER**: Extraction of structured fields (Hospital name, Patient DOB, MRN, Diagnosis, ICD-10 codes, CPT codes,
+  Medications, Financials).
+- **Noise Profile**: Simulates real-world scanning artifacts including perspective warp, mail folds, uneven lighting,
+  coffee stains, punch holes, blur, and JPEG compression.
 
 #### 💡 Usage Notes
 
 - ✅ Solves the "too clean" and "PHI/PII exposure" problems of existing medical document datasets.
 - ✅ Rich, nested JSON ground truth enables end-to-end Document AI and LayoutLM fine-tuning.
-- ✅ Clinical coherence is maintained (e.g., Type 2 Diabetes diagnoses are consistently paired with HbA1c tests and Metformin).
+- ✅ Clinical coherence is maintained (e.g., Type 2 Diabetes diagnoses are consistently paired with HbA1c tests and
+  Metformin).
 - 📚 Recommended to cite the original Kaggle repository.
 - 🔐 Distributed under CC BY-SA 4.0; attribution and share-alike required.
 
@@ -49,10 +52,13 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load metadata**: Parse the CSV files and deserialize the `json_data` column using `json.loads()`.
-2. **Image preprocessing**: Convert to grayscale or maintain RGB depending on the model; apply adaptive thresholding if using traditional OCR (e.g., Tesseract).
+2. **Image preprocessing**: Convert to grayscale or maintain RGB depending on the model; apply adaptive thresholding if
+   using traditional OCR (e.g., Tesseract).
 3. **Layout parsing**: For Vision-Language Models (VLMs), tokenize the JSON ground truth to align with document regions.
-4. **Augmentation **(training only): The dataset is already heavily noised; apply only mild geometric augmentations to avoid destroying text legibility.
-5. **Evaluation metrics**: Report Character Error Rate (CER) and Word Error Rate (WER) for OCR; F1-score for NER entity extraction.
+4. **Augmentation **(training only): The dataset is already heavily noised; apply only mild geometric augmentations to
+   avoid destroying text legibility.
+5. **Evaluation metrics**: Report Character Error Rate (CER) and Word Error Rate (WER) for OCR; F1-score for NER entity
+   extraction.
 
 #### 📚 Citation
 

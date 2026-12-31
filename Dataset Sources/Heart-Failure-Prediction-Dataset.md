@@ -9,11 +9,11 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction |
 | **❤️ Target Organ**     | Heart / Cardiovascular                                               |
 | **📅 Last Accessed**    | June 30, 2026                                                        |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                            |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                             |
 | **📐 Image Size**       | N/A (Tabular data)                                                   |
 | **📁 Data Format**      | CSV                                                                  |
-| **👥 Demographics**     | ✅ Age, Sex                                                           |
-| **🔄 Train/Test Split** | ❌ Not provided (918 observations)                                    |
+| **👥 Demographics**     | ✅ Age, Sex                                                          |
+| **🔄 Train/Test Split** | ❌ Not provided (918 observations)                                   |
 
 #### 📊 Dataset Composition
 
@@ -77,4 +77,3 @@ If you use this dataset, please cite:
 ```
 
 ---
-

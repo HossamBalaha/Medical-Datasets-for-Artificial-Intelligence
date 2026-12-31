@@ -7,19 +7,19 @@
 |-------------------------|-----------------------------------------------------------------|
 | **📛 Title**            | Monkeypox Detection Dataset, 2025                               |
 | **🔗 Source**           | https://www.kaggle.com/datasets/drsaeedmohsen/monkeypox-dataset |
-| **🩹 Target Organ**    | Skin                                                            |
+| **🩹 Target Organ**     | Skin                                                            |
 | **📅 Last Accessed**    | August 05, 2026                                                 |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                       |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                        |
 | **📐 Image Size**       | Variable                                                        |
 | **📁 Data Format**      | Images (JPG/PNG)                                                |
-| **👥 Demographics**     | ❌ Not specified                                                 |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)          |
+| **👥 Demographics**     | ❌ Not specified                                                |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)         |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                 |
 |-------------------------|-----------------------------------------|
-| **🖼️ Total Images**    | 1,140 images                            |
+| **🖼️ Total Images**     | 1,140 images                            |
 | **🔬 Imaging Modality** | Dermatology / Clinical Photography      |
 | **📦 Total Size**       | ~56.12 MB                               |
 | **📦 Data Sources**     | Web-scraped and curated clinical images |
@@ -35,7 +35,8 @@
 
 - ✅ Provides a focused, balanced dataset for binary dermatological disease detection.
 - ✅ Useful for rapid prototyping of skin lesion classification models.
-- ⚠️ The dataset lacks extensive metadata and formal clinical validation; results should be interpreted as proof-of-concept.
+- ⚠️ The dataset lacks extensive metadata and formal clinical validation; results should be interpreted as
+  proof-of-concept.
 - 🔐 License: Unknown (Verify terms of use on Kaggle before commercial application).
 
 #### ️ Usage Considerations
@@ -52,7 +53,8 @@
 2. **Standardization**: Resize all images to a uniform resolution (e.g., 224x224).
 3. **Background Removal**: Optionally apply a saliency detection model to isolate the skin lesion from the background.
 4. **Normalization**: Scale pixel values to [0, 1] and apply standard normalization.
-5. **Augmentation**: Use aggressive color augmentation and random cropping to simulate varying clinical photography conditions.
+5. **Augmentation**: Use aggressive color augmentation and random cropping to simulate varying clinical photography
+   conditions.
 
 #### 📚 Citation
 

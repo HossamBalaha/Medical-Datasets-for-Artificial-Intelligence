@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/adityamahimkar/iqothnccd-lung-cancer-dataset |
 | **🫁 Target Organ**     | Lungs                                                                        |
 | **📅 Last Accessed**    | August 14, 2026                                                              |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                 |
 | **📐 Image Size**       | Variable (extracted slices from DICOM)                                       |
 | **📁 Data Format**      | PNG (.png)                                                                   |
-| **👥 Demographics**     | ✅ 110 cases (varied gender, age, educational attainment, residence)          |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                       |
+| **👥 Demographics**     | ✅ 110 cases (varied gender, age, educational attainment, residence)         |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                      |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                               |
 |-------------------------|-----------------------------------------------------------------------|
-| **🖼️ Total Images**    | 1,190 CT scan slices                                                  |
+| **🖼️ Total Images**     | 1,190 CT scan slices                                                  |
 | **🏥 Imaging Modality** | Computed Tomography (CT)                                              |
 | **🔬 Scanner**          | SOMATOM (Siemens); 120 kV, 1 mm slice thickness                       |
 | **📦 Total Size**       | ~210.04 MB                                                            |
@@ -53,9 +53,11 @@
 
 1. **Load directory structure**: Ingest PNG slices and map them to their respective case IDs.
 2. **Standardize input format**: Resize slices to a fixed resolution (e.g., 224x224 or 512x512).
-3. **Apply intensity normalization**: Scale pixel values to [0, 1] or apply CT-specific windowing if raw HU values are reconstructed.
+3. **Apply intensity normalization**: Scale pixel values to [0, 1] or apply CT-specific windowing if raw HU values are
+   reconstructed.
 4. **Case-aware splitting**: Partition data by case ID, not by slice, to prevent severe data leakage.
-5. **Aggregation strategy**: Design a pipeline that aggregates slice-level predictions into a single case-level diagnosis.
+5. **Aggregation strategy**: Design a pipeline that aggregates slice-level predictions into a single case-level
+   diagnosis.
 6. **Stratified evaluation**: Report case-level accuracy, sensitivity, specificity, and AUC-ROC.
 
 #### 📚 Citation

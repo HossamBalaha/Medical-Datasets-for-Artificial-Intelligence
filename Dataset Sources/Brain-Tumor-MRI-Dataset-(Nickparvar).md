@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset |
 | **🧠 Target Organ**     | Brain                                                                    |
 | **📅 Last Accessed**    | July 19, 2026                                                            |
-| **🎯 Supported Tasks**  | 🏷️ Classification                                                       |
+| **🎯 Supported Tasks**  | 🏷️ Classification                                                        |
 | **📐 Image Size**       | Variable (preprocessing recommended)                                     |
 | **📁 Data Format**      | JPEG/PNG images organized in class-labeled directories                   |
-| **👥 Demographics**     | ❌ Not included                                                           |
-| **🔄 Train/Test Split** | ✅ Yes (5,600 Training / 1,600 Testing)                                   |
+| **👥 Demographics**     | ❌ Not included                                                          |
+| **🔄 Train/Test Split** | ✅ Yes (5,600 Training / 1,600 Testing)                                  |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                                               |
 |-------------------------|---------------------------------------------------------------------------------------|
-| **🖼️ Total Images**    | 7,200 human brain MRI images                                                          |
+| **🖼️ Total Images**     | 7,200 human brain MRI images                                                          |
 | **🏥 Imaging Modality** | Magnetic Resonance Imaging (MRI)                                                      |
 | **📦 Total Size**       | ~167.85 MB (Testing set) + Training set                                               |
 | **📦 Data Sources**     | Curated combination of figshare brain MRI dataset, SARTAJ dataset, and Br35H dataset. |
@@ -34,17 +34,19 @@
     - ✅ No tumor (Normal)
 
 **📊 Dataset Distribution**:
-| Split | Glioma | Meningioma | Pituitary | No Tumor | Total |
-|---------------|--------|------------|-----------|----------|-------|
-| **Training**  | 1,400 | 1,400 | 1,400 | 1,400 | 5,600 |
-| **Testing**   | 400 | 400 | 400 | 400 | 1,600 |
-| **Total**     | 1,800 | 1,800 | 1,800 | 1,800 | 7,200 |
+
+| Split        | Glioma | Meningioma | Pituitary | No Tumor | Total |
+|--------------|--------|------------|-----------|----------|-------|
+| **Training** | 1,400  | 1,400      | 1,400     | 1,400    | 5,600 |
+| **Testing**  | 400    | 400        | 400       | 400      | 1,600 |
+| **Total**    | 1,800  | 1,800      | 1,800     | 1,800    | 7,200 |
 
 #### 💡 Usage Notes
 
 - ✅ Perfectly balanced classes (1,400 train / 400 test per class) prevent bias during training.
 - ✅ Overlap between training and testing sets has been explicitly eliminated to prevent data leakage (Version 2 update).
-- ✅ Inconsistent glioma images from the original SARTAJ dataset were removed and replaced with verified images from the figshare dataset to improve label reliability.
+- ✅ Inconsistent glioma images from the original SARTAJ dataset were removed and replaced with verified images from the
+  figshare dataset to improve label reliability.
 - 📚 Recommended to cite the original Kaggle dataset when using this data in publications.
 - 🔐 License: Attribution 4.0 International (CC BY 4.0)
 
@@ -58,12 +60,18 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Load directory structure**: Utilize framework-native dataset utilities (e.g., `torchvision.datasets.ImageFolder`) to ingest labeled subfolders.
-2. **Standardize input format**: Convert all images to a consistent color space (e.g., single-channel grayscale or RGB) and fixed resolution (e.g., 224×224).
-3. **Margin removal **(optional): Crop or remove black margins from MRI scans to focus the model's attention on the brain region.
-4. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
-5. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model generalization.
-6. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score) in addition to overall accuracy to assess performance across all four categories.
+1. **Load directory structure**: Utilize framework-native dataset utilities (e.g., `torchvision.datasets.ImageFolder`)
+   to ingest labeled subfolders.
+2. **Standardize input format**: Convert all images to a consistent color space (e.g., single-channel grayscale or RGB)
+   and fixed resolution (e.g., 224×224).
+3. **Margin removal **(optional): Crop or remove black margins from MRI scans to focus the model's attention on the
+   brain region.
+4. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
+   deviation.
+5. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model
+   generalization.
+6. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score) in addition to overall accuracy to
+   assess performance across all four categories.
 
 ---
 
@@ -77,9 +85,12 @@
 
 ## ⚖️ License and Ethical Use
 
-- 📜 All datasets included in this repository are subject to the licenses and terms of use specified by their original publishers.
-- 🛡️ Users are responsible for ensuring compliance with ethical guidelines, institutional review board (IRB) requirements, and data usage agreements applicable to their research context.
-- 🔗 This repository does not host raw data files; it provides curated metadata and direct links to authoritative sources.
+- 📜 All datasets included in this repository are subject to the licenses and terms of use specified by their original
+  publishers.
+- 🛡️ Users are responsible for ensuring compliance with ethical guidelines, institutional review board (IRB)
+  requirements, and data usage agreements applicable to their research context.
+- 🔗 This repository does not host raw data files; it provides curated metadata and direct links to authoritative
+  sources.
 
 ---
 

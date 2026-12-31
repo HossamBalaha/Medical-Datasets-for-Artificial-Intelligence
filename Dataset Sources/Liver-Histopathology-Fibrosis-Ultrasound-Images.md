@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/vibhingupta028/liver-histopathology-fibrosis-ultrasound-images |
 | **🩺 Target Organ**     | Liver                                                                                          |
 | **📅 Last Accessed**    | August 27, 2026                                                                                |
-| **🎯 Supported Tasks**  | 🏷️ Multi-class Classification (Fibrosis Staging)                                              |
+| **🎯 Supported Tasks**  | 🏷️ Multi-class Classification (Fibrosis Staging)                                               |
 | **📐 Image Size**       | Variable (High-Resolution Ultrasound)                                                          |
 | **📁 Data Format**      | JPEG (.jpg)                                                                                    |
-| **👥 Demographics**     | ❌ Not explicitly detailed in public metadata                                                   |
-| **🔄 Train/Test Split** | ✅ Implicitly provided (Seoul St. Mary’s for train/val, Eunpyeong for test)                     |
+| **👥 Demographics**     | ❌ Not explicitly detailed in public metadata                                                  |
+| **🔄 Train/Test Split** | ✅ Implicitly provided (Seoul St. Mary’s for train/val, Eunpyeong for test)                    |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                   |
 |-------------------------|-----------------------------------------------------------|
-| **🖼️ Total Images**    | 6,323 files                                               |
+| **🖼️ Total Images**     | 6,323 files                                               |
 | **🏥 Imaging Modality** | Medical Ultrasound (Abdominal US)                         |
 | **📦 Total Size**       | ~1.89 GB                                                  |
 | **🏥 Source**           | Seoul St. Mary’s Hospital & Eunpyeong St. Mary’s Hospital |
@@ -51,11 +51,16 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Exploratory Analysis**: Visually inspect the speckle noise patterns and contrast levels across the different METAVIR classes.
-2. **Standardize input format**: Resize all images to a uniform dimension (e.g., 224x224 or 256x256) and convert to grayscale or 3-channel RGB as required by the backbone network.
-3. **Noise Reduction (Optional)**: Apply mild speckle noise reduction filters (e.g., Median or Anisotropic Diffusion) if the baseline model struggles with ultrasound artifacts.
-4. **Intensity Normalization**: Scale pixel values to [0, 1] or apply Contrast Limited Adaptive Histogram Equalization ( CLAHE) to enhance tissue boundary visibility.
-5. **Stratified Splitting**: If not using the hospital split, ensure stratified k-fold cross-validation to maintain the imbalanced class distribution across all folds.
+1. **Exploratory Analysis**: Visually inspect the speckle noise patterns and contrast levels across the different
+   METAVIR classes.
+2. **Standardize input format**: Resize all images to a uniform dimension (e.g., 224x224 or 256x256) and convert to
+   grayscale or 3-channel RGB as required by the backbone network.
+3. **Noise Reduction (Optional)**: Apply mild speckle noise reduction filters (e.g., Median or Anisotropic Diffusion) if
+   the baseline model struggles with ultrasound artifacts.
+4. **Intensity Normalization**: Scale pixel values to [0, 1] or apply Contrast Limited Adaptive Histogram Equalization
+   (CLAHE) to enhance tissue boundary visibility.
+5. **Stratified Splitting**: If not using the hospital split, ensure stratified k-fold cross-validation to maintain the
+   imbalanced class distribution across all folds.
 
 #### 📚 Citation
 

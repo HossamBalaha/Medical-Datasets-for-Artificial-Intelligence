@@ -1,27 +1,28 @@
 ### 🩸 ARCADE
 
-**Study**: Popov, et al. (2024). Dataset for Automatic Region-based Coronary Artery Disease Diagnostics Using X-Ray Angiography Images. Scientific Data.
+**Study**: Popov, et al. (2024). Dataset for Automatic Region-based Coronary Artery Disease Diagnostics Using X-Ray
+Angiography Images. Scientific Data.
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                  |
-|-------------------------|------------------------------------------|
-| **📛 Title**            | ARCADE |
+| Metadata                | Details                                 |
+|-------------------------|-----------------------------------------|
+| **📛 Title**            | ARCADE                                  |
 | **🔗 Source**           | https://doi.org/10.5281/zenodo.10390295 |
-| **🩸 Target Organ**     | Vascular System (Arteries and Veins) |
-| **📅 Last Accessed**    | December 18, 2026                        |
-| **🎯 Supported Tasks**  | ✂️ Segmentation (Vessel) |
-| **📐 Image Size**       | ❓ Not specified in the source record     |
-| **📁 Data Format**      | ❓ Not specified in the source record     |
-| **👥 Demographics**     | ❓ Not specified in the source record     |
-| **🔄 Train/Test Split** | ❓ Not specified in the source record    |
+| **🩸 Target Organ**     | Vascular System (Arteries and Veins)    |
+| **📅 Last Accessed**    | December 18, 2026                       |
+| **🎯 Supported Tasks**  | ✂️ Segmentation (Vessel)                |
+| **📐 Image Size**       | ❓ Not specified in the source record   |
+| **📁 Data Format**      | ❓ Not specified in the source record   |
+| **👥 Demographics**     | ❓ Not specified in the source record   |
+| **🔄 Train/Test Split** | ❓ Not specified in the source record   |
 
 #### 📊 Dataset Composition
 
-| Category                | Details                                  |
-|-------------------------|------------------------------------------|
-| **🖼️ Total Images**    | 1500 |
+| Category                | Details                    |
+|-------------------------|----------------------------|
+| **🖼️ Total Images**     | 1500                       |
 | **🏥 Imaging Modality** | Radiographic X-ray Imaging |
-| **🔐 License**          | CC Zero v1.0 Universal |
+| **🔐 License**          | CC Zero v1.0 Universal     |
 
 #### 🏷️ Segmentation Task Details
 
@@ -36,17 +37,21 @@
 
 #### ⚠️ Usage Considerations
 
-| Aspect | Recommendation |
-| --- | --- |
-| **Structure Balance** | The target structures differ in size and prevalence; report per-structure Dice and surface distances, not only the case-level mean. |
-| **Split Discipline** | Follow the publisher's official train/validation/test split when one ships with the data; for challenge collections, keep the held-out set untouched for leaderboard comparability. |
+| Aspect                | Recommendation                                                                                                                                                                      |
+|-----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Structure Balance** | The target structures differ in size and prevalence; report per-structure Dice and surface distances, not only the case-level mean.                                                 |
+| **Split Discipline**  | Follow the publisher's official train/validation/test split when one ships with the data; for challenge collections, keep the held-out set untouched for leaderboard comparability. |
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Preserve the Metadata**: Load the images with the publisher's reference reader and keep the original spacing, orientation, and label definitions.
-2. **Normalize per Modality**: Apply the modality's standard intensity scheme (windowing for CT, per-volume z-scoring for MRI, stain normalization for histology).
-3. **Resample and Patch**: Resample to the model's working resolution, pad or crop to a coherent patch grid, and keep the original resolution for final metric computation.
-4. **Validate the Labels**: Reconcile the label set against the source record before training; unexpected label values usually indicate a silent reader or encoding mismatch.
+1. **Preserve the Metadata**: Load the images with the publisher's reference reader and keep the original spacing,
+   orientation, and label definitions.
+2. **Normalize per Modality**: Apply the modality's standard intensity scheme (windowing for CT, per-volume z-scoring
+   for MRI, stain normalization for histology).
+3. **Resample and Patch**: Resample to the model's working resolution, pad or crop to a coherent patch grid, and keep
+   the original resolution for final metric computation.
+4. **Validate the Labels**: Reconcile the label set against the source record before training; unexpected label values
+   usually indicate a silent reader or encoding mismatch.
 
 #### 📚 Citation
 

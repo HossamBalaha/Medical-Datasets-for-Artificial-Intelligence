@@ -26,13 +26,15 @@
 
 #### 🏷️ Task Details
 
-- **Task 1: Classification**: 5 categories of myopic maculopathy severity (no macular lesions, tessellated fundus, diffuse chorioretinal atrophy, patchy chorioretinal atrophy, macular atrophy).
+- **Task 1: Classification**: 5 categories of myopic maculopathy severity (no macular lesions, tessellated fundus,
+  diffuse chorioretinal atrophy, patchy chorioretinal atrophy, macular atrophy).
 - **Task 2: Segmentation**: Segmentation of 3 "Plus" lesions (lacquer cracks, choroidal neovascularization, Fuchs spot).
 - **Task 3: Regression**: Prediction of spherical equivalent to assess myopia risk.
 
 #### 💡 Usage Notes
 
-- ✅ First dataset to comprehensively cover classification, segmentation, and spherical equivalent prediction for myopic maculopathy.
+- ✅ First dataset to comprehensively cover classification, segmentation, and spherical equivalent prediction for myopic
+  maculopathy.
 - ✅ Provides a rigorous benchmark for automated analysis of high myopia complications.
 - ✅ Official train/test splits ensure fair comparison with state-of-the-art challenge submissions.
 - 📚 Required to cite the challenge overview paper and relevant MICCAI 2023 proceedings.
@@ -48,11 +50,14 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Task-specific loading**: Isolate data relevant to the chosen task (e.g., masks for segmentation, metadata for regression).
+1. **Task-specific loading**: Isolate data relevant to the chosen task (e.g., masks for segmentation, metadata for
+   regression).
 2. **Standardize input**: Resize fundus images to a fixed resolution (e.g., 512×512) while preserving aspect ratio.
-3. **Intensity normalization**: Apply fundus-specific preprocessing (e.g., illumination correction, contrast enhancement).
+3. **Intensity normalization**: Apply fundus-specific preprocessing (e.g., illumination correction, contrast
+   enhancement).
 4. **Augmentation **(training only): Incorporate rotation, flipping, and color jittering to improve generalization.
-5. **Stratified evaluation**: Report task-specific metrics (e.g., Quadratic Weighted Kappa for classification, Dice/IoU for segmentation, MAE for regression).
+5. **Stratified evaluation**: Report task-specific metrics (e.g., Quadratic Weighted Kappa for classification, Dice/IoU
+   for segmentation, MAE for regression).
 
 #### 📚 Citation
 

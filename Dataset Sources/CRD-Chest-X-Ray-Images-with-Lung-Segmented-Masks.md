@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/mrunalnshah/crd-chest-x-ray-images-with-lung-segmented-masks |
 | **🫁 Target Organ**     | Lungs / Chest                                                                                |
 | **📅 Last Accessed**    | August 31, 2026                                                                              |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification, 🎭 Semantic Segmentation                                          |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification, 🎭 Semantic Segmentation                                           |
 | **📐 Image Size**       | Variable (standardization recommended)                                                       |
 | **📁 Data Format**      | PNG (.png) for both images and masks                                                         |
-| **👥 Demographics**     | ❌ Not included (de-identified clinical images)                                               |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                       |
+| **👥 Demographics**     | ❌ Not included (de-identified clinical images)                                              |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                      |
 
 #### 📊 Dataset Composition
 
 | Category                   | Details                                                                       |
 |----------------------------|-------------------------------------------------------------------------------|
-| **🖼️ Total Images**       | 3,311 chest X-ray images + 3,311 corresponding segmentation masks             |
+| **🖼️ Total Images**        | 3,311 chest X-ray images + 3,311 corresponding segmentation masks             |
 | **🏥 Imaging Modality**    | Radiographic X-ray (Frontal)                                                  |
 | **📦 Total Size**          | ~2.55 GB (compressed)                                                         |
 | **🏥 Source Institutions** | Aggregated from Darwin (2,607), Montgomery (138), and Shenzhen (566) datasets |
@@ -35,7 +35,8 @@
 #### 💡 Usage Notes
 
 - ✅ Unique dataset providing both radio-density classification labels and lung segmentation masks.
-- ✅ Aggregated from three well-known public datasets, offering a diverse set of imaging protocols and patient demographics.
+- ✅ Aggregated from three well-known public datasets, offering a diverse set of imaging protocols and patient
+  demographics.
 - ✅ Perfectly balanced classification targets (1,691 vs. 1,620) support stable training without aggressive resampling.
 - 📚 Recommended to cite the original Kaggle repository and the constituent source datasets when using this data.
 - 🔐 License: CC0: Public Domain.
@@ -51,11 +52,14 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load directory structure**: Ingest images and corresponding masks from their respective folders.
-2. **Standardize geometry**: Resize images and masks to uniform dimensions (e.g., 256×256 or 512×512) while preserving aspect ratio.
+2. **Standardize geometry**: Resize images and masks to uniform dimensions (e.g., 256×256 or 512×512) while preserving
+   aspect ratio.
 3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve lung boundary integrity.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve lung
+   boundary integrity.
 5. **Stratified splitting**: Partition data by source dataset to evaluate cross-domain generalization.
-6. **Evaluation metrics**: Report Dice/IoU for segmentation, and accuracy, sensitivity, specificity, and AUC-ROC for classification.
+6. **Evaluation metrics**: Report Dice/IoU for segmentation, and accuracy, sensitivity, specificity, and AUC-ROC for
+   classification.
 
 #### 📚 Citation
 

@@ -21,9 +21,9 @@ import sys
 import zipfile
 from pathlib import Path
 
-
 # Directory names that must never ride along in a release archive.
-EXCLUDED_DIRECTORY_NAMES = (".git", ".idea", ".vscode", "__pycache__", "node_modules", ".pytest_cache", ".venv", "venv", "target", "agents", "Agents", "dist", "docs/_build")
+EXCLUDED_DIRECTORY_NAMES = (".git", ".idea", ".vscode", "__pycache__", "node_modules", ".pytest_cache", ".venv", "venv",
+                            "target", "agents", "Agents", "dist", "docs/_build")
 # File-name patterns that must never ride along in a release archive.
 EXCLUDED_FILE_SUFFIXES = (".pyc", ".pyo", ".log", ".tmp", ".DS_Store", ".class")
 # Root-level files that are session-local rather than releasable content.
@@ -32,6 +32,7 @@ EXCLUDED_FILE_NAMES = (".env",)
 
 def BuildExclusionPredicate():
   """Return a predicate deciding whether a path is excluded from the archive."""
+
   # Define the closure that answers the exclusion question for one path.
   def IsExcluded(relativePath):
     # Skip anything inside an excluded directory at any depth.
@@ -45,6 +46,7 @@ def BuildExclusionPredicate():
       return True
     # Everything else ships.
     return False
+
   # Return the predicate for the collector.
   return IsExcluded
 
@@ -104,11 +106,13 @@ def main():
   # Parse the command line arguments.
   parser = argparse.ArgumentParser(description="Build the clean, deterministic release archive.")
   # The project name for the archive naming contract.
-  parser.add_argument("--project-name", dest="projectName", default="MedicalDatasets", help="the project name for the archive file name")
+  parser.add_argument("--project-name", dest="projectName", default="MedicalDatasets",
+                      help="the project name for the archive file name")
   # The task name for the archive naming contract.
   parser.add_argument("--task-name", dest="taskName", default="Release", help="the task name for the archive file name")
   # The output directory for the archive.
-  parser.add_argument("--output-directory", dest="outputDirectory", default="dist", help="the directory the archive is written into")
+  parser.add_argument("--output-directory", dest="outputDirectory", default="dist",
+                      help="the directory the archive is written into")
   # Read the parsed arguments.
   args = parser.parse_args()
   # Resolve the repository root as this script's parent directory.

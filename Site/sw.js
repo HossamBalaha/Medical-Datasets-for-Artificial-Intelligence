@@ -18,7 +18,7 @@ self.addEventListener("install", (event) => {
       .then((cache) =>
         Promise.allSettled(
           PRECACHE_URLS.map((url) =>
-            cache.add(new Request(url, { cache: "reload" })).catch(() => {
+            cache.add(new Request(url, {cache: "reload"})).catch(() => {
               // A missing optional asset is skipped — the install proceeds with what exists.
             })
           )
@@ -53,7 +53,8 @@ self.addEventListener("fetch", (event) => {
           // Only a successful response enters the cache.
           if (response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {
+            });
           }
           return response;
         })
@@ -71,7 +72,8 @@ self.addEventListener("fetch", (event) => {
         // Only a successful response enters the cache — never a transient error page.
         if (response.ok) {
           const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {
+          });
         }
         return response;
       });
