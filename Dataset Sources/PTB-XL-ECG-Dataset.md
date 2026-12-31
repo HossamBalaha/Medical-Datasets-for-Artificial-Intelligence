@@ -39,8 +39,7 @@
 
 - ✅ The largest freely accessible, comprehensively annotated ECG dataset for machine learning.
 - ✅ Includes rich metadata: demographics, infarction characteristics, likelihoods, and signal quality metrics.
-- ✅ Provides recommended 10-fold stratified cross-validation splits that respect patient assignments (no patient
-  leakage).
+- ✅ Provides recommended 10-fold stratified cross-validation splits that respect patient assignments (no patient leakage).
 - 📚 Required to cite the original *Scientific Data* publication and the PhysioNet citation.
 - 🔐 Distributed under Creative Commons Attribution 4.0 International Public License.
 
@@ -55,13 +54,10 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load WFDB data**: Use libraries like `wfdb` (Python) to read the 12-lead waveform data and header metadata.
-2. **Filter by quality**: Optionally exclude records with high `noise`, `baseline_drift`, or `electrodes_problems`
-   flags.
-3. **Resampling & Truncation**: Resample to a consistent frequency (e.g., 100 Hz) and pad/truncate to a fixed length
-   (e.g., 1000 samples).
+2. **Filter by quality**: Optionally exclude records with high `noise`, `baseline_drift`, or `electrodes_problems` flags.
+3. **Resampling & Truncation**: Resample to a consistent frequency (e.g., 100 Hz) and pad/truncate to a fixed length (e.g., 1000 samples).
 4. **Normalization**: Apply z-score normalization per lead to standardize amplitude variations.
-5. **Stratified evaluation**: Report macro-averaged AUC-ROC and F1-score across the 5 diagnostic superclasses or 71
-   SCP-ECG statements.
+5. **Stratified evaluation**: Report macro-averaged AUC-ROC and F1-score across the 5 diagnostic superclasses or 71 SCP-ECG statements.
 
 #### 📚 Citation
 

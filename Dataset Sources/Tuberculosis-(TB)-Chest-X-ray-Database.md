@@ -11,17 +11,17 @@ Visualization. *IEEE Access*, 8, 191586-191601.
 | **🔗 Source**           | https://www.kaggle.com/datasets/tawsifurrahman/tuberculosis-tb-chest-xray-dataset |
 | **🫁 Target Organ**     | Lungs / Chest                                                                     |
 | **📅 Last Accessed**    | June 24, 2026                                                                     |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                                          |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                                         |
 | **📐 Image Size**       | Variable (Chest X-rays)                                                           |
 | **📁 Data Format**      | Images (folders), metadata.xlsx                                                   |
-| **👥 Demographics**     | ❌ Not included                                                                   |
-| **🔄 Train/Test Split** | ❌ Not provided (700 public TB, 2800 NIAID TB, 3500 Normal)                       |
+| **👥 Demographics**     | ❌ Not included                                                                    |
+| **🔄 Train/Test Split** | ❌ Not provided (700 public TB, 2800 NIAID TB, 3500 Normal)                        |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                                            |
 |-------------------------|------------------------------------------------------------------------------------|
-| **🖼️ Total Images**     | 4,200 publicly accessible chest X-rays                                             |
+| **🖼️ Total Images**    | 4,200 publicly accessible chest X-rays                                             |
 | **🏥 Imaging Modality** | Radiographic X-ray (Frontal)                                                       |
 | **🎨 Color Format**     | Grayscale / RGB (scan-dependent)                                                   |
 | **📦 Sources**          | NLM (Montgomery, Shenzhen), Belarus Set, NIAID TB Portal, RSNA Pneumonia Challenge |
@@ -37,7 +37,7 @@ Visualization. *IEEE Access*, 8, 191586-191601.
 
 | Class           | Image Count | Notes                                                         |
 |-----------------|-------------|---------------------------------------------------------------|
-| ✅ Normal       | 3,500       | Aggregated from multiple sources                              |
+| ✅ Normal        | 3,500       | Aggregated from multiple sources                              |
 | 🫁 Tuberculosis | 700         | Publicly accessible; 2,800 more available via NIAID agreement |
 | **Total**       | **4,200**   | —                                                             |
 
@@ -60,23 +60,17 @@ Visualization. *IEEE Access*, 8, 191586-191601.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Load directory structure**: Utilize framework-native utilities to ingest the `Normal` and `Tuberculosis`
-   subfolders.
-2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed
-   resolution (e.g., 224x224 or 256x256).
-3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
-   deviation.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model
-   generalization.
-5. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score, AUC-ROC) to assess performance
-   given the class imbalance.
+1. **Load directory structure**: Utilize framework-native utilities to ingest the `Normal` and `Tuberculosis` subfolders.
+2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed resolution (e.g., 224x224 or 256x256).
+3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model generalization.
+5. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score, AUC-ROC) to assess performance given the class imbalance.
 
 #### 🔗 Associated Resources
 
 - **Kaggle Repository**: https://www.kaggle.com/datasets/tawsifurrahman/tuberculosis-tb-chest-xray-dataset
 - **NIAID TB Portal**: https://tbportals.niaid.nih.gov/download-data (for additional 2,800 TB images)
-- **Related Publications**: Rahman et al., "Reliable Tuberculosis Detection using Chest X-ray with Deep Learning,
-  Segmentation and Visualization," *IEEE Access*, 2020.
+- **Related Publications**: Rahman et al., "Reliable Tuberculosis Detection using Chest X-ray with Deep Learning, Segmentation and Visualization," *IEEE Access*, 2020.
 
 #### 📚 Citation
 
@@ -95,3 +89,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

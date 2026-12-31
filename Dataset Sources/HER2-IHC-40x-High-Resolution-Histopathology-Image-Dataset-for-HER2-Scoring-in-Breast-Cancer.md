@@ -1,7 +1,7 @@
 ### 🔬 HER2-IHC-40x: High-Resolution Histopathology Image Dataset for HER2 Scoring in Breast Cancer
 
-**Study**: Nabi, M. S., Fauzi, M. F. A., Rehman, Z. U., Karim, H. B. A., Cheah, P. L., Chiew, S. F., & Looi, L. M.
-(2025). HER2-IHC-40x: A High-Resolution Histopathology Dataset for HER2 IHC Scoring in Breast Cancer. *Data in Brief*,
+**Study**: Nabi, M. S., Fauzi, M. F. A., Rehman, Z. U., Karim, H. B. A., Cheah, P. L., Chiew, S. F., & Looi, L. M. (
+2025). HER2-IHC-40x: A High-Resolution Histopathology Dataset for HER2 IHC Scoring in Breast Cancer. *Data in Brief*,
 
 111922.
 
@@ -13,22 +13,22 @@
 | **🔗 Source**           | https://doi.org/10.5281/zenodo.15179608                                                      |
 | **🎀 Target Organ**     | Breast                                                                                       |
 | **📅 Last Accessed**    | May 08, 2026                                                                                 |
-| **🎯 Supported Tasks**  | 🏷️ Ordinal Classification (HER2 IHC Scoring)                                                 |
+| **🎯 Supported Tasks**  | 🏷️ Ordinal Classification (HER2 IHC Scoring)                                                |
 | **📐 Image Size**       | 1024 × 1024 pixels (fixed patch size)                                                        |
 | **📁 Data Format**      | PNG/JPEG patches extracted from Whole Slide Images (.svs); ROI masks in PNG                  |
-| **👥 Demographics**     | ❌ Not included (de-identified archival samples; N=107 patients)                             |
-| **🔄 Train/Test Split** | ✅ Yes (80/20 split; two variants: WSI-level and patch-level partitioning)                   |
+| **👥 Demographics**     | ❌ Not included (de-identified archival samples; N=107 patients)                              |
+| **🔄 Train/Test Split** | ✅ Yes (80/20 split; two variants: WSI-level and patch-level partitioning)                    |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                                                                |
 |---------------------------|----------------------------------------------------------------------------------------|
-| **🖼️ Total Patches**      | Variant 1: 9,940 patches; Variant 2: 10,997 patches                                    |
+| **🖼️ Total Patches**     | Variant 1: 9,940 patches; Variant 2: 10,997 patches                                    |
 | **🔬 Imaging Modality**   | Brightfield immunohistochemistry (HER2-stained FFPE tissue sections)                   |
 | **🔍 Magnification**      | 40× objective (high-resolution)                                                        |
 | **📦 File Structure**     | Two ZIP archives: `her2-ihc-40x-patch.zip` (~1.7 GB), `her2-ihc-40x-wsi.zip` (~1.5 GB) |
 | **🏥 Source Institution** | Multimedia University, Malaysia; collaborating clinical centers                        |
-| **👨‍⚕️ Annotation**         | Expert pathologist-annotated ROIs using Cytomine platform                              |
+| **👨‍⚕️ Annotation**      | Expert pathologist-annotated ROIs using Cytomine platform                              |
 
 #### 🏷️ Classification Task Details
 
@@ -74,8 +74,7 @@
 
 1. **ROI Selection**: Manual tumor region annotation by board-certified pathologists using Cytomine.
 2. **Color Histogram Filtering**: HSV-based filtering to exclude non-tumor tissue, background, and low-quality patches.
-3. **Intensity Normalization**: Global intensity normalization applied across all patches to reduce staining
-   variability.
+3. **Intensity Normalization**: Global intensity normalization applied across all patches to reduce staining variability.
 4. **Patch Extraction**: Adaptive sliding-window extraction of 1024×1024 pixel patches from annotated ROIs.
 5. **Quality Assurance**: Expert review of sampled patches to verify label consistency and image quality.
 
@@ -102,34 +101,24 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Select variant**: Choose Variant 1 (`her2-ihc-40x-patch.zip`) for rigorous evaluation; Variant 2 for maximum patch
-   availability.
-2. **Organize directory structure**: Arrange patches into class-labeled subfolders within `Train/` and `Test/`
-   directories.
-3. **Standardize input**: Confirm uniform 1024×1024 dimensions; resize if model architecture requires smaller inputs
-   (e.g., 512×512).
-4. **Color normalization**: Apply stain normalization (e.g., Macenko or Vahadane) to mitigate inter-slide IHC staining
-   variability.
-5. **Ordinal-aware augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering;
-   preserve membrane staining integrity.
-6. **Stratified mini-batching**: Ensure each training batch contains samples from all four HER2 classes to stabilize
-   ordinal learning.
-7. **Evaluation metrics**: Report per-class precision/recall, weighted kappa for ordinal agreement, and macro-averaged
-   F1-score; include confusion matrices to assess 2+ misclassification patterns.
+1. **Select variant**: Choose Variant 1 (`her2-ihc-40x-patch.zip`) for rigorous evaluation; Variant 2 for maximum patch availability.
+2. **Organize directory structure**: Arrange patches into class-labeled subfolders within `Train/` and `Test/` directories.
+3. **Standardize input**: Confirm uniform 1024×1024 dimensions; resize if model architecture requires smaller inputs ( e.g., 512×512).
+4. **Color normalization**: Apply stain normalization (e.g., Macenko or Vahadane) to mitigate inter-slide IHC staining variability.
+5. **Ordinal-aware augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve membrane staining integrity.
+6. **Stratified mini-batching**: Ensure each training batch contains samples from all four HER2 classes to stabilize ordinal learning.
+7. **Evaluation metrics**: Report per-class precision/recall, weighted kappa for ordinal agreement, and macro-averaged F1-score; include confusion matrices to assess 2+ misclassification patterns.
 
 #### 🔗 Associated Resources
 
 - **Zenodo Repository**: https://doi.org/10.5281/zenodo.15179608
 - **Preprocessing Code**: https://github.com/seraju77/HER2-IHC-40x-data-preprocessing
 - **Related Publications**:
-    - Nabi et al. (2025). "Explainable deep learning models for HER2 IHC scoring in breast cancer diagnosis."
-      *Informatics in Medicine Unlocked*, 101700.
-    - Wolff et al. (2018). "Human Epidermal Growth Factor Receptor 2 Testing in Breast Cancer: ASCO/CAP Guideline
-      Update." *Journal of Clinical Oncology*.
+    - Nabi et al. (2025). "Explainable deep learning models for HER2 IHC scoring in breast cancer diagnosis." *Informatics in Medicine Unlocked*, 101700.
+    - Wolff et al. (2018). "Human Epidermal Growth Factor Receptor 2 Testing in Breast Cancer: ASCO/CAP Guideline Update." *Journal of Clinical Oncology*.
 - **Related Datasets**:
     - [BACH](https://bach.grand-challenge.org/) (Breast cancer histology classification)
-    - [BreakHis](https://web.inf.ufpr.br/vri/databases/breast-cancer-histological-images/) (Breast tumor microscopy
-      images)
+    - [BreakHis](https://web.inf.ufpr.br/vri/databases/breast-cancer-histological-images/) (Breast tumor microscopy images)
 
 #### 📚 Citation
 
@@ -158,3 +147,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

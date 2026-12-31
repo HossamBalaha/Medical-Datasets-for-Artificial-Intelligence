@@ -17,6 +17,7 @@ import time
 from pathlib import Path
 from xml.etree import ElementTree
 
+
 # The extensions that constitute addressable pages for the sitemap.
 PAGE_SUFFIXES = (".html",)
 # The conventional directory-index names that map to the bare directory URL.
@@ -93,8 +94,7 @@ def main():
   # Parse the command line arguments.
   parser = argparse.ArgumentParser(description="Generate sitemap.xml and robots.txt for the static site.")
   # The site root is the directory holding the addressable pages.
-  parser.add_argument("--site-root", dest="siteRoot", default=os.environ.get("SITE_ROOT"),
-                      help="directory holding the site pages (env: SITE_ROOT)")
+  parser.add_argument("--site-root", dest="siteRoot", default=os.environ.get("SITE_ROOT"), help="directory holding the site pages (env: SITE_ROOT)")
   # The site origin is the exact deployment origin (subpath included).
   parser.add_argument("--site-origin", dest="siteOrigin", required=True, help="e.g. https://user.github.io/repo/")
   # Read the parsed arguments.
@@ -120,8 +120,7 @@ def main():
     print("[FAIL] no addressable pages under `%s` — refusing to write an empty sitemap" % (siteRoot))
     return 1
   # Build the (url, lastmod) entries in scan order.
-  pageEntries = [(BuildPageUrl(siteRoot, pageFile, args.siteOrigin), BuildLastmodToken(pageFile)) for pageFile in
-                 pageFiles]
+  pageEntries = [(BuildPageUrl(siteRoot, pageFile, args.siteOrigin), BuildLastmodToken(pageFile)) for pageFile in pageFiles]
   # Render the sitemap document.
   sitemapText = RenderSitemap(pageEntries)
   # Compute the canonical sitemap URL from the origin.

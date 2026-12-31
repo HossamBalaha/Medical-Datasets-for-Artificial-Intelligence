@@ -32,14 +32,12 @@ Segmentation And Style Transfer. *Eurographics Workshop on Visual Computing for 
     - ⚫ Background (0)
     - 🟤 Liver (1)
     - 🔴 Liver Tumor (2)
-- **Annotation Targets**: Expert-segmented masks for the entire liver volume and intra-hepatic tumors, aligned to the
-  CBCT space.
+- **Annotation Targets**: Expert-segmented masks for the entire liver volume and intra-hepatic tumors, aligned to the CBCT space.
 
 #### 💡 Usage Notes
 
 - ✅ First large-scale, paired CBCT/CT dataset for liver segmentation, addressing the scarcity of annotated CBCT data.
-- ✅ Provides 5 different CBCT simulation quality levels, enabling robust research on domain adaptation and style
-  transfer.
+- ✅ Provides 5 different CBCT simulation quality levels, enabling robust research on domain adaptation and style transfer.
 - ✅ Builds directly upon the gold-standard LiTS (Liver Tumor Segmentation) benchmark.
 - 📚 Required to cite both this CBCTLiTS publication and the original LiTS dataset.
 - 🔐 Distributed under CC BY-NC-ND 4.0 (Non-commercial, no derivatives).
@@ -55,15 +53,11 @@ Segmentation And Style Transfer. *Eurographics Workshop on Visual Computing for 
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load 3D volumes**: Use `nibabel` or `MONAI` to read the paired `.nii` files for images and masks.
-2. **Intensity normalization**: Apply CT-specific Hounsfield Unit (HU) windowing (e.g., liver window: -50 to 150 HU) and
-   clip to [0, 1].
+2. **Intensity normalization**: Apply CT-specific Hounsfield Unit (HU) windowing (e.g., liver window: -50 to 150 HU) and clip to [0, 1].
 3. **Resampling**: Resample all volumes to a common isotropic voxel spacing (e.g., 1.5 × 1.5 × 1.5 mm).
-4. **Spatial alignment**: Ensure the CBCT, CT, and mask volumes are perfectly spatially aligned (provided in this
-   dataset).
-5. **Augmentation **(training only): Apply 3D random cropping, flipping, and Gaussian noise injection (especially for
-   CBCT branches).
-6. **Evaluation metrics**: Report Dice Similarity Coefficient (DSC) and Normalized Surface Distance (NSD) for both liver
-   and tumor classes.
+4. **Spatial alignment**: Ensure the CBCT, CT, and mask volumes are perfectly spatially aligned (provided in this dataset).
+5. **Augmentation **(training only): Apply 3D random cropping, flipping, and Gaussian noise injection (especially for CBCT branches).
+6. **Evaluation metrics**: Report Dice Similarity Coefficient (DSC) and Normalized Surface Distance (NSD) for both liver and tumor classes.
 
 #### 📚 Citation
 

@@ -11,17 +11,17 @@ Greece [Data set]. Zenodo.
 | **🔗 Source**           | https://zenodo.org/records/834910                            |
 | **🎀 Target Organ**     | Breast                                                       |
 | **📅 Last Accessed**    | July 03, 2026                                                |
-| **🎯 Supported Tasks**  | 🏷️ Ordinal Classification (Tumor Grading)                    |
+| **🎯 Supported Tasks**  | 🏷️ Ordinal Classification (Tumor Grading)                   |
 | **📐 Image Size**       | 1280 × 960 pixels                                            |
 | **📁 Data Format**      | Image files (ZIP)                                            |
 | **👥 Demographics**     | 21 patients                                                  |
-| **🔄 Train/Test Split** | ❌ Not provided                                              |
+| **🔄 Train/Test Split** | ❌ Not provided                                               |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                                 |
 |---------------------------|---------------------------------------------------------|
-| **🖼️ Total Images**       | 300 annotated histological images                       |
+| **🖼️ Total Images**      | 300 annotated histological images                       |
 | **🔬 Imaging Modality**   | Brightfield histopathology (H&E stained)                |
 | **🏥 Source Institution** | "Agios Pavlos" General Hospital of Thessaloniki, Greece |
 | **📦 Total Size**         | ~373.8 MB (compressed)                                  |
@@ -38,8 +38,7 @@ Greece [Data set]. Zenodo.
 
 - ✅ Suitable for benchmarking traditional ML and CNN architectures for breast cancer grading
 - ✅ Images are grouped into folders corresponding to grades 1-3
-- ✅ Relatively small dataset size (300 images) ideal for few-shot learning, transfer learning, or data augmentation
-  studies
+- ✅ Relatively small dataset size (300 images) ideal for few-shot learning, transfer learning, or data augmentation studies
 - 📚 Required to cite the original Zenodo repository and the associated PLOS ONE publication
 - 🔐 Distributed under CC BY 4.0; attribution required
 
@@ -55,19 +54,16 @@ Greece [Data set]. Zenodo.
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Extract archive**: Unzip the `Dataset.zip` file containing the grade-labeled folders.
-2. **Standardize resolution**: Resize images to a uniform dimension (e.g., 224×224 or 512×512) while preserving aspect
-   ratio.
+2. **Standardize resolution**: Resize images to a uniform dimension (e.g., 224×224 or 512×512) while preserving aspect ratio.
 3. **Color normalization**: Apply stain normalization (e.g., Macenko method) to mitigate inter-slide H&E variability.
 4. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering.
 5. **Cross-validation**: Use k-fold cross-validation due to the small dataset size.
-6. **Evaluation metrics**: Report per-class precision/recall, weighted kappa for ordinal agreement, and macro-averaged
-   F1-score.
+6. **Evaluation metrics**: Report per-class precision/recall, weighted kappa for ordinal agreement, and macro-averaged F1-score.
 
 #### 🔗 Associated Resources
 
 - **Zenodo Repository**: https://zenodo.org/records/834910
-- **Related Publication**: Dimitropoulos, K., et al. "Grading of invasive breast carcinoma through Grassmannian VLAD
-  encoding." *PLOS ONE* (2017).
+- **Related Publication**: Dimitropoulos, K., et al. "Grading of invasive breast carcinoma through Grassmannian VLAD encoding." *PLOS ONE* (2017).
 
 #### 📚 Citation
 
@@ -85,3 +81,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

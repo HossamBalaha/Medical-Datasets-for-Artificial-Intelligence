@@ -9,19 +9,19 @@ Deep Learning Methods. *arXiv preprint arXiv:2312.08255*.
 |-------------------------|-----------------------------------------------------------------------------|
 | **📛 Title**            | OCTDL: Retinal OCT Images Dataset                                           |
 | **🔗 Source**           | https://www.kaggle.com/datasets/shakilrana/octdl-retinal-oct-images-dataset |
-| **👁️ Target Organ**     | Eye (Retina)                                                                |
+| **👁️ Target Organ**    | Eye (Retina)                                                                |
 | **📅 Last Accessed**    | October 03, 2026                                                            |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                               |
 | **📐 Image Size**       | Variable (includes width/height metadata)                                   |
 | **📁 Data Format**      | Images + CSV metadata file                                                  |
-| **👥 Demographics**     | ✅ Patient ID, Eye, Sex, Year included in metadata                          |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                     |
+| **👥 Demographics**     | ✅ Patient ID, Eye, Sex, Year included in metadata                           |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                      |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                       |
 |-------------------------|-----------------------------------------------|
-| **🖼️ Total Images**     | 2,064 OCT images                              |
+| **🖼️ Total Images**    | 2,064 OCT images                              |
 | **🔬 Imaging Modality** | Optical Coherence Tomography (OCT)            |
 | **📦 Total Size**       | ~407.3 MB                                     |
 | **🏥 Source**           | Curated for image-based deep learning methods |
@@ -61,8 +61,7 @@ Deep Learning Methods. *arXiv preprint arXiv:2312.08255*.
 3. **Standardize geometry**: Resize images to uniform dimensions while preserving aspect ratio.
 4. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
 5. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering.
-6. **Stratified evaluation**: Report per-class precision, recall, F1-score, and macro-averaged metrics to account for
-   imbalance.
+6. **Stratified evaluation**: Report per-class precision, recall, F1-score, and macro-averaged metrics to account for imbalance.
 
 #### 📚 Citation
 

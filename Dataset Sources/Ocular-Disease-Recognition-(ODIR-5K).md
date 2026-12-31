@@ -7,19 +7,19 @@
 |-------------------------|-----------------------------------------------------------------------------|
 | **📛 Title**            | Ocular Disease Recognition (ODIR-5K)                                        |
 | **🔗 Source**           | https://www.kaggle.com/datasets/andrewmvd/ocular-disease-recognition-odir5k |
-| **👁️ Target Organ**     | Eye (Retina / Fundus)                                                       |
+| **👁️ Target Organ**    | Eye (Retina / Fundus)                                                       |
 | **📅 Last Accessed**    | June 30, 2026                                                               |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass / Multi-label Classification                                  |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass / Multi-label Classification                                 |
 | **📐 Image Size**       | Variable (varied camera resolutions)                                        |
 | **📁 Data Format**      | JPEG/PNG (images), CSV (metadata/labels)                                    |
-| **👥 Demographics**     | ✅ Age, Sex (Male 54%, Female 46%)                                          |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                     |
+| **👥 Demographics**     | ✅ Age, Sex (Male 54%, Female 46%)                                           |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                      |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                                             |
 |---------------------------|---------------------------------------------------------------------|
-| **🖼️ Total Images**       | 10,000 color fundus photographs (5,000 patients, left & right eyes) |
+| **🖼️ Total Images**      | 10,000 color fundus photographs (5,000 patients, left & right eyes) |
 | **🏥 Imaging Modality**   | Color fundus photography                                            |
 | **🎨 Color Format**       | RGB                                                                 |
 | **📦 Total Size**         | ~2.03 GB (compressed)                                               |
@@ -85,3 +85,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

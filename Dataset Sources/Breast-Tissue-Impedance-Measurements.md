@@ -9,11 +9,11 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/tarktunataalt/breast-tissue-impedance-measurements |
 | **🎀 Target Organ**     | Breast                                                                             |
 | **📅 Last Accessed**    | October 06, 2026                                                                   |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🔍 Clustering                                        |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🔍 Clustering                                       |
 | **📐 Image Size**       | N/A (Tabular multivariate data)                                                    |
 | **📁 Data Format**      | CSV                                                                                |
-| **👥 Demographics**     | ❌ Not included                                                                    |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                            |
+| **👥 Demographics**     | ❌ Not included                                                                     |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                             |
 
 #### 📊 Dataset Composition
 
@@ -34,17 +34,13 @@
     - 🟢 Glandular (gla)
     - 🔵 Connective (con)
     - ⚪ Adipose (adi)
-- **Features Included**: I0 (Impedivity at zero frequency), PA500 (Phase angle at 500 KHz), HFS (High-frequency slope),
-  DA (Impedance distance), AREA, A/DA, MAX IP, DR, P.
+- **Features Included**: I0 (Impedivity at zero frequency), PA500 (Phase angle at 500 KHz), HFS (High-frequency slope), DA (Impedance distance), AREA, A/DA, MAX IP, DR, P.
 
 #### 💡 Usage Notes
 
-- ✅ Unique tabular dataset exploring the application of Electrical Impedance Spectroscopy (EIS) for breast tissue
-  characterization.
-- ✅ Suitable for benchmarking traditional machine learning classifiers (e.g., SVM, Random Forest) and clustering
-  algorithms.
-- ✅ Classes can be merged into 4 categories (merging fibro-adenoma, mastopathy, and glandular) for simplified
-  classification tasks, as noted by the original authors.
+- ✅ Unique tabular dataset exploring the application of Electrical Impedance Spectroscopy (EIS) for breast tissue characterization.
+- ✅ Suitable for benchmarking traditional machine learning classifiers (e.g., SVM, Random Forest) and clustering algorithms.
+- ✅ Classes can be merged into 4 categories (merging fibro-adenoma, mastopathy, and glandular) for simplified classification tasks, as noted by the original authors.
 - 📚 Required to cite the original UCI Machine Learning Repository in publications.
 - 🔐 Distributed under CC BY-SA 4.0.
 
@@ -60,13 +56,10 @@
 
 1. **Load CSV**: Parse the dataset using pandas.
 2. **Handle categorical target**: One-hot encode or label-encode the 'Class' column.
-3. **Feature scaling**: Apply StandardScaler to all 9 impedance features to ensure equal weighting in distance-based
-   algorithms.
+3. **Feature scaling**: Apply StandardScaler to all 9 impedance features to ensure equal weighting in distance-based algorithms.
 4. **Dimensionality reduction **(optional): Apply PCA to visualize the impedance spectrum clusters in 2D/3D space.
-5. **Stratified cross-validation**: Use stratified k-fold (or LOOCV) to maintain class proportions and obtain robust
-   performance estimates.
-6. **Evaluation metrics**: Report macro-averaged precision, recall, and F1-score due to the multiclass nature and
-   potential imbalance.
+5. **Stratified cross-validation**: Use stratified k-fold (or LOOCV) to maintain class proportions and obtain robust performance estimates.
+6. **Evaluation metrics**: Report macro-averaged precision, recall, and F1-score due to the multiclass nature and potential imbalance.
 
 #### 📚 Citation
 

@@ -10,17 +10,17 @@ Histopathological Image Classification. *IEEE Transactions on Biomedical Enginee
 | **🔗 Source**           | https://www.kaggle.com/datasets/ambarishganguly/breakhis |
 | **🎀 Target Organ**     | Breast                                                   |
 | **📅 Last Accessed**    | August 14, 2026                                          |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                             |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                            |
 | **📐 Image Size**       | 700 × 460 pixels                                         |
 | **📁 Data Format**      | PNG (.png), 3-channel RGB, 8-bit depth                   |
-| **👥 Demographics**     | ❌ Not included (82 patients)                            |
-| **🔄 Train/Test Split** | ✅ Yes (65% Train / 35% Test, provided in Folds.csv)     |
+| **👥 Demographics**     | ❌ Not included (82 patients)                             |
+| **🔄 Train/Test Split** | ✅ Yes (65% Train / 35% Test, provided in Folds.csv)      |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                                 |
 |-------------------------|-------------------------------------------------------------------------|
-| **🖼️ Total Images**     | 9,109 microscopic images of breast tumor tissue                         |
+| **🖼️ Total Images**    | 9,109 microscopic images of breast tumor tissue                         |
 | **🏥 Imaging Modality** | Brightfield histopathology (H&E stained)                                |
 | **🔬 Magnification**    | 40X, 100X, 200X, and 400X                                               |
 | **📦 Total Size**       | ~4.28 GB                                                                |
@@ -56,8 +56,7 @@ Histopathological Image Classification. *IEEE Transactions on Biomedical Enginee
 1. **Parse metadata**: Load `Folds.csv` to map image paths to labels, magnification, and cross-validation folds.
 2. **Standardize input format**: Resize images to a uniform dimension (e.g., 224x224) while preserving aspect ratio.
 3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using ImageNet statistics.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and color jittering; avoid aggressive distortions
-   that alter cellular morphology.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and color jittering; avoid aggressive distortions that alter cellular morphology.
 5. **Stratified evaluation**: Report patient-level accuracy, alongside per-class precision, recall, and F1-score.
 
 #### 📚 Citation

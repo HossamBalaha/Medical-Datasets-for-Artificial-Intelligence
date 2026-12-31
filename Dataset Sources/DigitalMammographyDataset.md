@@ -10,17 +10,17 @@ for Breast Cancer Diagnosis Research (DMID) [Data set]. Figshare.
 | **🔗 Source**           | https://doi.org/10.6084/m9.figshare.24522883                            |
 | **🎀 Target Organ**     | Breast                                                                  |
 | **📅 Last Accessed**    | August 05, 2026                                                         |
-| **🎯 Supported Tasks**  | 🏷️ Classification,  Segmentation                                        |
+| **🎯 Supported Tasks**  | 🏷️ Classification,  Segmentation                                       |
 | **📐 Image Size**       | Variable (High-resolution DICOM and TIFF formats)                       |
 | ** Data Format**        | DICOM, TIFF, PNG (masks), XLSX (metadata)                               |
-| **👥 Demographics**     | ❌ Not explicitly detailed in the primary metadata                      |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                 |
+| **👥 Demographics**     | ❌ Not explicitly detailed in the primary metadata                       |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                  |
 
 #### Dataset Composition
 
 | Category              | Details                                                                  |
 |-----------------------|--------------------------------------------------------------------------|
-| **🖼️ Total Images**   | Mammograms (Exact count varies by split; includes DCM and TIFF variants) |
+| **🖼️ Total Images**  | Mammograms (Exact count varies by split; includes DCM and TIFF variants) |
 | ** Imaging Modality** | Digital Mammography (X-ray)                                              |
 | **📦 Total Size**     | ~10.92 GB (Compressed archives)                                          |
 | **📦 Data Sources**   | Clinical mammography records (de-identified)                             |
@@ -49,14 +49,10 @@ for Breast Cancer Diagnosis Research (DMID) [Data set]. Figshare.
 #### Suggested Preprocessing Pipeline
 
 1. **Format Conversion**: Convert DICOM files to standardized 16-bit or 8-bit grayscale TIFF/PNG formats.
-2. **Windowing/Normalization**: Apply mammographic windowing (e.g., breast window) and normalize pixel intensities
-   to [0, 1].
-3. **Mask Alignment**: Ensure pixel-level segmentation masks are perfectly aligned with the corresponding image
-   dimensions.
-4. **Region of Interest (ROI) Extraction**: Crop or pad images to a fixed resolution (e.g., 512x512 or 1024x1024) while
-   preserving aspect ratio.
-5. **Augmentation**: Utilize geometric transformations (rotation, flipping) carefully, ensuring masks are transformed
-   identically to images.
+2. **Windowing/Normalization**: Apply mammographic windowing (e.g., breast window) and normalize pixel intensities to [0, 1].
+3. **Mask Alignment**: Ensure pixel-level segmentation masks are perfectly aligned with the corresponding image dimensions.
+4. **Region of Interest (ROI) Extraction**: Crop or pad images to a fixed resolution (e.g., 512x512 or 1024x1024) while preserving aspect ratio.
+5. **Augmentation**: Utilize geometric transformations (rotation, flipping) carefully, ensuring masks are transformed identically to images.
 
 #### 📚 Citation
 

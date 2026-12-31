@@ -10,17 +10,17 @@ for 3D MRI Image Alzheimer's Disease Classification. arXiv preprint arXiv:2012.0
 | **🔗 Source**           | https://github.com/mvrl/alzheimer-project                         |
 | **🧠 Target Organ**     | Brain                                                             |
 | **📅 Last Accessed**    | October 06, 2026                                                  |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                          |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                         |
 | **📐 Image Size**       | Variable (Derived from 3D MRI volumes)                            |
 | **📁 Data Format**      | NumPy arrays (.npy) or NIfTI (.nii)                               |
-| **👥 Demographics**     | ❌ Not explicitly detailed (Derived from ADNI)                    |
-| **🔄 Train/Test Split** | ✅ Yes (5-fold cross-validation splits provided)                  |
+| **👥 Demographics**     | ❌ Not explicitly detailed (Derived from ADNI)                     |
+| **🔄 Train/Test Split** | ✅ Yes (5-fold cross-validation splits provided)                   |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                   |
 |-------------------------|-----------------------------------------------------------|
-| **🖼️ Total Samples**    | Processed dynamic images derived from ADNI 3D MRI volumes |
+| **🖼️ Total Samples**   | Processed dynamic images derived from ADNI 3D MRI volumes |
 | **🏥 Imaging Modality** | Magnetic Resonance Imaging (MRI)                          |
 | **📦 Total Size**       | Variable (Dependent on Google Drive download)             |
 | **🏥 Source**           | Alzheimer's Disease Neuroimaging Initiative (ADNI)        |
@@ -34,9 +34,7 @@ for 3D MRI Image Alzheimer's Disease Classification. arXiv preprint arXiv:2012.0
 
 #### 💡 Usage Notes
 
-- ✅ Introduces the "Dynamic Image" representation for 3D MRI, collapsing volumetric data into a single 2D image that
-  encodes spatiotemporal or multi-slice appearance changes, significantly reducing computational cost compared to
-  3D-CNNs.
+- ✅ Introduces the "Dynamic Image" representation for 3D MRI, collapsing volumetric data into a single 2D image that encodes spatiotemporal or multi-slice appearance changes, significantly reducing computational cost compared to 3D-CNNs.
 - ✅ Based on the widely validated ADNI cohort, ensuring high clinical relevance.
 - ✅ Includes ready-to-use 5-fold cross-validation splitting scripts.
 - 📚 Required to cite the original arXiv publication and acknowledge the ADNI initiative.
@@ -52,10 +50,8 @@ for 3D MRI Image Alzheimer's Disease Classification. arXiv preprint arXiv:2012.0
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Data Conversion**: If starting from raw .nii files, use the provided `ADNI2_MRI_AD_niiData.ipynb` scripts to
-   convert volumes to .npy format.
-2. **Dynamic Image Generation**: Apply the adapted dynamic image Python script to encode the 3D volume into a 2D
-   representation.
+1. **Data Conversion**: If starting from raw .nii files, use the provided `ADNI2_MRI_AD_niiData.ipynb` scripts to convert volumes to .npy format.
+2. **Dynamic Image Generation**: Apply the adapted dynamic image Python script to encode the 3D volume into a 2D representation.
 3. **Intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
 4. **2D Augmentation **(training only): Incorporate standard 2D rotations, flipping, and intensity jittering.
 5. **Stratified evaluation**: Report accuracy, sensitivity, specificity, and AUC-ROC across the 5 folds.

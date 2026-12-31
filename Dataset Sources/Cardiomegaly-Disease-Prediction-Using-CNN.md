@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/rahimanshu/cardiomegaly-disease-prediction-using-cnn |
 | **❤️ Target Organ**     | Heart / Cardiovascular                                                               |
 | **📅 Last Accessed**    | August 13, 2026                                                                      |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                                             |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                                            |
 | **📐 Image Size**       | 128 × 128 pixels (preprocessed)                                                      |
 | **📁 Data Format**      | JPEG/PNG (.jpg/.png)                                                                 |
-| **👥 Demographics**     | ❌ Not included                                                                      |
-| **🔄 Train/Test Split** | ✅ Yes (1:1 ratio between training and testing sets)                                 |
+| **👥 Demographics**     | ❌ Not included                                                                       |
+| **🔄 Train/Test Split** | ✅ Yes (1:1 ratio between training and testing sets)                                  |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                                |
 |-------------------------|------------------------------------------------------------------------|
-| **🖼️ Total Images**     | 5,552 files                                                            |
+| **🖼️ Total Images**    | 5,552 files                                                            |
 | **🏥 Imaging Modality** | Radiographic X-ray (Derived from the original NIH Chest X-ray Dataset) |
 | **📦 Total Size**       | ~63.76 MB                                                              |
 | **🏥 Source**           | NIH Clinical Center (via Kaggle adaptation)                            |
@@ -34,8 +34,7 @@
 #### 💡 Usage Notes
 
 - ✅ Preprocessed with Contrast Limited Adaptive Histogram Equalization (CLAHE) to enhance local contrast.
-- ✅ Resized to a uniform 128x128 resolution, making it lightweight and ideal for rapid prototyping or edge-device
-  deployment.
+- ✅ Resized to a uniform 128x128 resolution, making it lightweight and ideal for rapid prototyping or edge-device deployment.
 - ✅ Balanced 1:1 train/test split simplifies initial model training and evaluation.
 - 📚 Recommended to cite the original Kaggle repository and acknowledge the NIH Chest X-ray source.
 - 🔐 License: CC0: Public Domain
@@ -51,14 +50,10 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load directory structure**: Ingest the `train` and `test` folders using standard framework utilities.
-2. **Verify dimensions**: Confirm all images are 128x128; resize if your specific architecture requires a different
-   input size.
-3. **Intensity normalization**: Scale pixel values to [0, 1]. Since CLAHE is already applied, avoid aggressive contrast
-   adjustments.
-4. **Augmentation**: Incorporate slight rotation, flipping, and translation to improve robustness to patient
-   positioning.
-5. **Stratified evaluation**: Report accuracy, sensitivity, specificity, and AUC-ROC to comprehensively assess
-   diagnostic performance.
+2. **Verify dimensions**: Confirm all images are 128x128; resize if your specific architecture requires a different input size.
+3. **Intensity normalization**: Scale pixel values to [0, 1]. Since CLAHE is already applied, avoid aggressive contrast adjustments.
+4. **Augmentation**: Incorporate slight rotation, flipping, and translation to improve robustness to patient positioning.
+5. **Stratified evaluation**: Report accuracy, sensitivity, specificity, and AUC-ROC to comprehensively assess diagnostic performance.
 
 #### 📚 Citation
 

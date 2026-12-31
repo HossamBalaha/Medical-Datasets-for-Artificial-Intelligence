@@ -23,6 +23,7 @@ except ImportError:
   print("[FAIL] Pillow, cairosvg, and qrcode are required: pip install Pillow cairosvg qrcode")
   sys.exit(2)
 
+
 # The canonical brand gradient endpoints shared by the logo, the OG card, and the theme.
 BRAND_GRADIENT_START = "#667eea"
 BRAND_GRADIENT_END = "#764ba2"
@@ -78,9 +79,7 @@ def ComposeMaskable(source, size):
   endRgb = tuple(int(BRAND_GRADIENT_END[i:i + 2], 16) for i in (1, 3, 5))
   for (row) in (range(size)):
     # Interpolate both gradient channels for this row.
-    mixed = tuple(
-      int(startRgb[channel] + (endRgb[channel] - startRgb[channel]) * (row / max(1, size - 1))) for channel in
-      range(3)) + (255,)
+    mixed = tuple(int(startRgb[channel] + (endRgb[channel] - startRgb[channel]) * (row / max(1, size - 1))) for channel in range(3)) + (255,)
     drawer.line([(0, row), (size, row)], fill=mixed)
   # Scale the logo into the maskable safe zone (80% of the tile).
   innerSize = int(size * 0.62)
@@ -111,8 +110,7 @@ def ComposeOgCard(logo):
   card = Image.alpha_composite(card, veil)
   drawer = ImageDraw.Draw(card)
   # Resolve a font that renders the card text from the system font directories.
-  fontPaths = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-               "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"]
+  fontPaths = ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"]
   textFont = None
   for (fontPath) in (fontPaths):
     try:
@@ -134,10 +132,8 @@ def ComposeOgCard(logo):
       continue
   if (subFont is None):
     subFont = ImageFont.load_default()
-  drawer.text((98, 310), "A curated catalog of 107 medical imaging and clinical datasets", font=subFont,
-              fill=(226, 226, 245, 255))
-  drawer.text((98, 366), "Search, filter, and export task-specific data for AI research", font=subFont,
-              fill=(190, 190, 220, 255))
+  drawer.text((98, 310), "A curated catalog of 107 medical imaging and clinical datasets", font=subFont, fill=(226, 226, 245, 255))
+  drawer.text((98, 366), "Search, filter, and export task-specific data for AI research", font=subFont, fill=(190, 190, 220, 255))
   # Draw the author line at the bottom.
   drawer.text((98, 540), "Hossam Magdy Balaha", font=subFont, fill=(255, 255, 255, 235))
   # Paste the logo at the top-left of the card.
@@ -153,9 +149,7 @@ def main():
   # The output assets directory.
   parser.add_argument("--output", dest="output", default="Site/Assets", help="output assets directory")
   # The funding URL the QR code encodes.
-  parser.add_argument("--funding-url", dest="fundingUrl",
-                      default=os.environ.get("FUNDING_URL", "https://www.buymeacoffee.com/hossammbalaha"),
-                      help="the funding URL the QR code encodes (env: FUNDING_URL)")
+  parser.add_argument("--funding-url", dest="fundingUrl", default=os.environ.get("FUNDING_URL", "https://www.buymeacoffee.com/hossammbalaha"), help="the funding URL the QR code encodes (env: FUNDING_URL)")
   # Read the parsed arguments.
   args = parser.parse_args()
   # Resolve the output directories.

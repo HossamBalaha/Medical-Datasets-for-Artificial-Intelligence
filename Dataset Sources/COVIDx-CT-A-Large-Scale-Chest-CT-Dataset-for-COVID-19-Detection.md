@@ -13,17 +13,17 @@ Bigger, More Diverse Learning. *Frontiers in Medicine*, 8, 729287.
 | **🔗 Source**           | https://www.kaggle.com/datasets/hgunraj/covidxct         |
 | **🫁 Target Organ**     | Lungs / Chest                                            |
 | **📅 Last Accessed**    | June 20, 2026                                            |
-| **🎯 Supported Tasks**  | 🏷️ Classification, 📍 Localization                       |
+| **🎯 Supported Tasks**  | 🏷️ Classification, 📍 Localization                      |
 | **📐 Image Size**       | Variable (CT slices)                                     |
 | **📁 Data Format**      | Images (PNG/JPG) and TXT label files with bounding boxes |
-| **👥 Demographics**     | ❌ Not included (de-identified)                          |
-| **🔄 Train/Test Split** | ✅ Yes (Train/Val/Test)                                  |
+| **👥 Demographics**     | ❌ Not included (de-identified)                           |
+| **🔄 Train/Test Split** | ✅ Yes (Train/Val/Test)                                   |
 
 #### 📊 Dataset Composition
 
 | Category                   | Details                                                                            |
 |----------------------------|------------------------------------------------------------------------------------|
-| **🖼️ Total Images**        | 425,024 CT slices (CT-3A) / 431,205 CT slices (CT-3B) from 5,312 / 6,068 patients  |
+| **🖼️ Total Images**       | 425,024 CT slices (CT-3A) / 431,205 CT slices (CT-3B) from 5,312 / 6,068 patients  |
 | **🔬 Imaging Modality**    | Computed Tomography (CT)                                                           |
 | **🎨 Color Format**        | Grayscale                                                                          |
 | **📦 Variants**            | "A" (confirmed diagnoses) and "B" (includes weakly verified cases, train set only) |
@@ -40,16 +40,14 @@ Bigger, More Diverse Learning. *Frontiers in Medicine*, 8, 729287.
 #### 📍 Localization Task Details
 
 - **Task Type**: Bounding box localization for the body region
-- **Annotation Format**: `filename class xmin ymin xmax ymax` in TXT files (classes are zero-indexed: Normal=0,
-  Pneumonia=1, COVID-19=2)
+- **Annotation Format**: `filename class xmin ymin xmax ymax` in TXT files (classes are zero-indexed: Normal=0, Pneumonia=1, COVID-19=2)
 
 **📊 Dataset Distribution (CT-3A Image Count)**:
-
-| Split | Normal | Pneumonia | COVID-19 | Total   |
+| Split | Normal | Pneumonia | COVID-19 | Total |
 |-------|--------|-----------|----------|---------|
-| Train | 35,996 | 26,970    | 294,552  | 357,518 |
-| Val   | 17,570 | 8,008     | 8,147    | 33,725  |
-| Test  | 17,922 | 7,965     | 7,894    | 33,781  |
+| Train | 35,996 | 26,970 | 294,552 | 357,518 |
+| Val | 17,570 | 8,008 | 8,147 | 33,725 |
+| Test | 17,922 | 7,965 | 7,894 | 33,781 |
 
 > **ℹ️ Note**: The "B" variant adds weakly verified cases exclusively to the training set (300,733 COVID-19 images).
 > Validation and testing sets remain identical to the "A" variant.
@@ -76,17 +74,12 @@ Bigger, More Diverse Learning. *Frontiers in Medicine*, 8, 729287.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Parse metadata**: Read `{train,val,test}_COVIDx_CT-3A.txt` to map image filenames to classes and bounding box
-   coordinates.
-2. **Standardize geometry**: Resize CT slices to uniform dimensions while preserving aspect ratio; consider windowing
-   (e.g., Hounsfield units) if raw DICOM/HU data is reconstructed.
+1. **Parse metadata**: Read `{train,val,test}_COVIDx_CT-3A.txt` to map image filenames to classes and bounding box coordinates.
+2. **Standardize geometry**: Resize CT slices to uniform dimensions while preserving aspect ratio; consider windowing ( e.g., Hounsfield units) if raw DICOM/HU data is reconstructed.
 3. **Handle bounding boxes**: Scale bounding box coordinates proportionally to match the resized image dimensions.
-4. **Intensity normalization**: Apply standard CT windowing (e.g., lung window or mediastinal window) and scale pixel
-   values to [0, 1] or [-1, 1].
-5. **Class-aware augmentation **(training only): Incorporate rotation, flipping, and elastic deformations; apply
-   stronger augmentation to minority classes (Normal, Pneumonia).
-6. **Stratified evaluation**: Report per-class precision, recall, F1-score, and mAP (mean Average Precision) for
-   bounding box localization.
+4. **Intensity normalization**: Apply standard CT windowing (e.g., lung window or mediastinal window) and scale pixel values to [0, 1] or [-1, 1].
+5. **Class-aware augmentation **(training only): Incorporate rotation, flipping, and elastic deformations; apply stronger augmentation to minority classes (Normal, Pneumonia).
+6. **Stratified evaluation**: Report per-class precision, recall, F1-score, and mAP (mean Average Precision) for bounding box localization.
 
 #### 🔗 Associated Resources
 
@@ -123,3 +116,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

@@ -9,29 +9,28 @@ Indian Diabetic Retinopathy Image Dataset (IDRiD). IEEE DataPort.
 |-------------------------|---------------------------------------------------------------------------------------|
 | **📛 Title**            | IDRiD: Diabetic Retinopathy – Grading (Indian Dataset)                                |
 | **🔗 Source**           | https://ieee-dataport.org/open-access/indian-diabetic-retinopathy-image-dataset-idrid |
-| **👁️ Target Organ**     | Retina / Fundus                                                                       |
+| **👁️ Target Organ**    | Retina / Fundus                                                                       |
 | **📅 Last Accessed**    | May 24, 2026                                                                          |
-| **🎯 Supported Tasks**  | 🏷️ Ordinal Classification, 🎭 Segmentation, 📍 Localization                           |
+| **🎯 Supported Tasks**  | 🏷️ Ordinal Classification, 🎭 Segmentation, 📍 Localization                          |
 | **📐 Image Size**       | 4288 × 2848 pixels (native); 50º field of view                                        |
 | **📁 Data Format**      | JPG (fundus images), TIFF (segmentation masks), CSV (labels)                          |
-| **👥 Demographics**     | ❌ Not included (de-identified clinical images from Indian population)                |
-| **🔄 Train/Test Split** | ✅ Yes (Grading: 413 Train / 103 Test; Segmentation: variable split)                  |
+| **👥 Demographics**     | ❌ Not included (de-identified clinical images from Indian population)                 |
+| **🔄 Train/Test Split** | ✅ Yes (Grading: 413 Train / 103 Test; Segmentation: variable split)                   |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                                                             |
 |---------------------------|-------------------------------------------------------------------------------------|
-| **🖼️ Total Images**       | 516 color fundus photographs (Disease Grading task)                                 |
+| **🖼️ Total Images**      | 516 color fundus photographs (Disease Grading task)                                 |
 | **🔬 Imaging Modality**   | Color fundus photography (retinal imaging)                                          |
 | **🎨 Color Format**       | RGB, high-resolution (4288 × 2848 pixels)                                           |
 | **📦 Total Size**         | ~962 MB compressed (three ZIP archives: Segmentation, Grading, Localization)        |
 | **🏥 Source Institution** | Medical research centers in India                                                   |
-| **👨‍⚕️ Annotation**         | Expert ophthalmologist-annotated lesions, severity grades, and anatomical landmarks |
+| **👨‍⚕️ Annotation**      | Expert ophthalmologist-annotated lesions, severity grades, and anatomical landmarks |
 
 #### 🏷️ Classification Task Details (Disease Grading)
 
-- **Task Type**: Ordinal multiclass classification of diabetic retinopathy (DR) and diabetic macular edema (DME)
-  severity
+- **Task Type**: Ordinal multiclass classification of diabetic retinopathy (DR) and diabetic macular edema (DME) severity
 - **Number of Classes**:
     - **DR Severity**: 5️⃣ ordinal grades (0–4)
     - **DME Severity**: 3️⃣ ordinal grades (0–2)
@@ -44,7 +43,7 @@ Indian Diabetic Retinopathy Image Dataset (IDRiD). IEEE DataPort.
 | 🟡 1  | Mild DR          | Microaneurysms only                                |
 | 🟠 2  | Moderate DR      | Microaneurysms + hemorrhages/exudates              |
 | 🔴 3  | Severe DR        | Extensive hemorrhages, venous beading, IRMA        |
-| ⚫ 4  | Proliferative DR | Neovascularization, vitreous/preretinal hemorrhage |
+| ⚫ 4   | Proliferative DR | Neovascularization, vitreous/preretinal hemorrhage |
 
 **📊 Diabetic Macular Edema (DME) Severity Grades**:
 
@@ -122,16 +121,11 @@ Indian Diabetic Retinopathy Image Dataset (IDRiD). IEEE DataPort.
 
 1. **Download and extract**: Obtain all three ZIP archives (Segmentation, Grading, Localization) from IEEE DataPort.
 2. **Parse metadata**: Load CSV label files to map image filenames to DR grade, DME grade, and landmark coordinates.
-3. **Standardize resolution**: Resize high-resolution images to model-compatible dimensions (e.g., 512×512 or 1024×1024)
-   while preserving aspect ratio.
-4. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics;
-   consider CLAHE for contrast enhancement.
-5. **Load segmentation masks**: Use libraries supporting TIFF format (e.g., `tifffile`, `Pillow`) to read binary
-   annotation masks.
-6. **Coordinate normalization**: Convert landmark coordinates from pixel space to normalized [0, 1] range if required by
-   model architecture.
-7. **Stratified evaluation**: Report per-class metrics for DR/DME grading; compute Dice/IoU for segmentation; measure
-   Euclidean error for localization.
+3. **Standardize resolution**: Resize high-resolution images to model-compatible dimensions (e.g., 512×512 or 1024×1024) while preserving aspect ratio.
+4. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics; consider CLAHE for contrast enhancement.
+5. **Load segmentation masks**: Use libraries supporting TIFF format (e.g., `tifffile`, `Pillow`) to read binary annotation masks.
+6. **Coordinate normalization**: Convert landmark coordinates from pixel space to normalized [0, 1] range if required by model architecture.
+7. **Stratified evaluation**: Report per-class metrics for DR/DME grading; compute Dice/IoU for segmentation; measure Euclidean error for localization.
 
 #### 🔗 Associated Resources
 
@@ -139,12 +133,10 @@ Indian Diabetic Retinopathy Image Dataset (IDRiD). IEEE DataPort.
 - **Kaggle Mirror**: https://www.kaggle.com/datasets/mariaherrerot/idrid-dataset
 - **Grand Challenge Website**: https://idrid.grand-challenge.org/
 - **ISBI 2018 Challenge**: https://biomedicalimaging.org/2018/challenges/
-- **Data Descriptor Publication**: Porwal, P., et al. (2018). "IDRiD: Diabetic Retinopathy Segmentation and Grading
-  Challenge." *Medical Image Analysis*.
+- **Data Descriptor Publication**: Porwal, P., et al. (2018). "IDRiD: Diabetic Retinopathy Segmentation and Grading Challenge." *Medical Image Analysis*.
 - **Related Datasets**:
     - [Messidor-2](https://www.adcis.net/en/third-party/messidor/) (French cohort, DR grading)
-    - [RFMiD](https://ieee-dataport.org/documents/retinal-fundus-multi-disease-image-dataset-rfmid) (Multi-disease
-      retinal dataset)
+    - [RFMiD](https://ieee-dataport.org/documents/retinal-fundus-multi-disease-image-dataset-rfmid) (Multi-disease retinal dataset)
     - [APTOS 2019](https://www.kaggle.com/competitions/aptos2019-blindness-detection) (Blindness detection challenge)
 
 #### 📚 Citation
@@ -174,3 +166,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

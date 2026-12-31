@@ -10,17 +10,17 @@
 | **🔗 Source**           | https://doi.org/10.6084/m9.figshare.1512427                   |
 | **🧠 Target Organ**     | Brain                                                         |
 | **📅 Last Accessed**    | June 20, 2026                                                 |
-| **🎯 Supported Tasks**  | 🏷️ Classification                                             |
+| **🎯 Supported Tasks**  | 🏷️ Classification                                            |
 | **📐 Image Size**       | Variable (original .mat files; standardization recommended)   |
 | **📁 Data Format**      | .mat files (MATLAB), convertible to JPG/PNG via provided code |
-| **👥 Demographics**     | ❌ Not included (de-identified)                               |
-| **🔄 Train/Test Split** | ✅ Yes (Cross-validation indices provided in `cvind.mat`)     |
+| **👥 Demographics**     | ❌ Not included (de-identified)                                |
+| **🔄 Train/Test Split** | ✅ Yes (Cross-validation indices provided in `cvind.mat`)      |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                        |
 |-------------------------|----------------------------------------------------------------|
-| **🖼️ Total Images**     | 3,064 T1-weighted contrast-enhanced MRI scans                  |
+| **🖼️ Total Images**    | 3,064 T1-weighted contrast-enhanced MRI scans                  |
 | **🏥 Imaging Modality** | T1-weighted contrast-enhanced Magnetic Resonance Imaging (MRI) |
 | **🎨 Color Format**     | Grayscale                                                      |
 | **📦 Total Size**       | ~838.77 MB (compressed across 4 ZIP archives)                  |
@@ -55,15 +55,11 @@
 
 1. **Load .mat files**: Use `scipy.io.loadmat` in Python or native MATLAB functions to extract image data.
 2. **Convert formats **(optional): Use the provided MATLAB script or a Python equivalent to save images as JPG/PNG.
-3. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed
-   resolution (e.g., 224x224 or 256x256).
-4. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
-   deviation.
+3. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed resolution (e.g., 224x224 or 256x256).
+4. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
 5. **Cross-validation splitting**: Load `cvind.mat` to assign images to specific folds for training and validation.
-6. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model
-   generalization.
-7. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score) to assess performance across tumor
-   subtypes.
+6. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model generalization.
+7. **Stratified evaluation**: Report per-class metrics (precision, recall, F1-score) to assess performance across tumor subtypes.
 
 #### 🔗 Associated Resources
 
@@ -87,3 +83,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

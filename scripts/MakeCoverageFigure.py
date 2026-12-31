@@ -35,7 +35,6 @@ from pathlib import Path
 
 try:
   import matplotlib
-
   matplotlib.use("Agg")
   import matplotlib.font_manager
   import matplotlib.pyplot as plt
@@ -139,8 +138,7 @@ def styleBars(axis, names, values, total, colorMap):
   axis.barh(names, values, color=barColors, height=0.68, zorder=3, edgecolor="white", linewidth=0.6)
   # The value and share labels beside every bar.
   for (index, value) in (enumerate(values)):
-    axis.text(value + max(values) * 0.015, index, "%d · %.1f%%" % (value, value / total * 100), va="center", ha="left",
-              fontsize=VALUE_SIZE, color=INK_COLOR, zorder=4)
+    axis.text(value + max(values) * 0.015, index, "%d · %.1f%%" % (value, value / total * 100), va="center", ha="left", fontsize=VALUE_SIZE, color=INK_COLOR, zorder=4)
   # The house style: dashed x grid, no spines, no top ticks.
   axis.grid(axis="x", linestyle=(0, (1, 2.4)), linewidth=0.7, alpha=0.5, color=MUTED_COLOR, zorder=1)
   axis.set_axisbelow(True)
@@ -190,35 +188,25 @@ def buildFigure(records):
   legendAxis = figure.add_subplot(rightTop[1, 0])
   legendAxis.axis("off")
   # The left panel: the full modality distribution.
-  styleBars(modalityAxis, [name for (name, count) in (reversed(modalities))],
-            [count for (name, count) in (reversed(modalities))], total, colorMap)
-  modalityAxis.set_title("Datasets by modality (all %d)" % (len(modalities)), fontsize=TITLE_SIZE, fontweight="bold",
-                         color=INK_COLOR, pad=10, loc="left")
+  styleBars(modalityAxis, [name for (name, count) in (reversed(modalities))], [count for (name, count) in (reversed(modalities))], total, colorMap)
+  modalityAxis.set_title("Datasets by modality (all %d)" % (len(modalities)), fontsize=TITLE_SIZE, fontweight="bold", color=INK_COLOR, pad=10, loc="left")
   # The right-bottom panel: the full task-type distribution.
-  styleBars(taskAxis, [name for (name, count) in (reversed(tasks))], [count for (name, count) in (reversed(tasks))],
-            total, colorMap)
-  taskAxis.set_title("Datasets by task type (all %d)" % (len(tasks)), fontsize=TITLE_SIZE, fontweight="bold",
-                     color=INK_COLOR, pad=10, loc="left")
+  styleBars(taskAxis, [name for (name, count) in (reversed(tasks))], [count for (name, count) in (reversed(tasks))], total, colorMap)
+  taskAxis.set_title("Datasets by task type (all %d)" % (len(tasks)), fontsize=TITLE_SIZE, fontweight="bold", color=INK_COLOR, pad=10, loc="left")
   # The right-top panel: the class-structure donut — a real donut (wedge
   # width 0.42), so the center total sits on the white hole.
   wedgeValues = [count for (name, count) in (classes)]
-  wedges, _, autotexts = classAxis.pie(wedgeValues, colors=DONUT_COLORS[:len(wedgeValues)], startangle=90,
-                                       counterclock=False,
-                                       wedgeprops={"width": 0.42, "linewidth": 1.4, "edgecolor": "white"},
-                                       autopct=lambda share: ("%.1f%%" % (share)) if (share >= 4.0) else "",
-                                       pctdistance=0.78)
+  wedges, _, autotexts = classAxis.pie(wedgeValues, colors=DONUT_COLORS[:len(wedgeValues)], startangle=90, counterclock=False, wedgeprops={"width": 0.42, "linewidth": 1.4, "edgecolor": "white"}, autopct=lambda share: ("%.1f%%" % (share)) if (share >= 4.0) else "", pctdistance=0.78)
   for (autotext) in (autotexts):
     autotext.set_color("#ffffff")
     autotext.set_fontsize(DONUT_PCT_SIZE)
     autotext.set_fontweight("bold")
   # The donut hole carries the catalog's total.
-  classAxis.text(0, 0.06, str(total), ha="center", va="center", fontsize=DONUT_CENTER_SIZE, fontweight="bold",
-                 color=INK_COLOR)
+  classAxis.text(0, 0.06, str(total), ha="center", va="center", fontsize=DONUT_CENTER_SIZE, fontweight="bold", color=INK_COLOR)
   classAxis.text(0, -0.26, "datasets", ha="center", va="center", fontsize=DONUT_SUB_SIZE, color=MUTED_COLOR)
   classAxis.set_title("Class structure", fontsize=TITLE_SIZE, fontweight="bold", color=INK_COLOR, pad=10, loc="left")
   # The legend lives in its own reserved row below the ring.
-  legendAxis.legend(wedges, ["%s — %d" % (name, count) for (name, count) in (classes)], loc="center", ncol=3,
-                    frameon=False, fontsize=LEGEND_SIZE, handlelength=1.0, columnspacing=1.2, handletextpad=0.5)
+  legendAxis.legend(wedges, ["%s — %d" % (name, count) for (name, count) in (classes)], loc="center", ncol=3, frameon=False, fontsize=LEGEND_SIZE, handlelength=1.0, columnspacing=1.2, handletextpad=0.5)
   # The figure's header, drawn into the reserved strip and aligned to the
   # content: a first pass lays the panels out, the leftmost category label's
   # edge is measured, and the header is placed to match it exactly.
@@ -226,18 +214,13 @@ def buildFigure(records):
   renderer = figure.canvas.get_renderer()
   labelEdge = min((label.get_window_extent(renderer).x0 for label in modalityAxis.get_yticklabels()), default=0.0)
   headerX = min(max(labelEdge / figure.bbox.width, 0.0), 1.0)
-  figure.text(headerX, 0.982, "Medical AI Datasets — Coverage Profile", fontsize=SUPTITLE_SIZE, fontweight="bold",
-              color=INK_COLOR, ha="left", va="top")
+  figure.text(headerX, 0.982, "Medical AI Datasets — Coverage Profile", fontsize=SUPTITLE_SIZE, fontweight="bold", color=INK_COLOR, ha="left", va="top")
   catalogDate = readCatalogDate()
   dateLabel = ("catalog dated %s · " % (catalogDate)) if (catalogDate) else ""
-  figure.text(headerX, 0.935,
-              "%s counted live from datasets.json — %d datasets, %d modalities, %d task types, %d class structures" % (
-                dateLabel, total, len(modalities), len(tasks), len(classes)), fontsize=SUBTITLE_SIZE, color=MUTED_COLOR,
-              ha="left", va="top")
+  figure.text(headerX, 0.935, "%s counted live from datasets.json — %d datasets, %d modalities, %d task types, %d class structures" % (dateLabel, total, len(modalities), len(tasks), len(classes)), fontsize=SUBTITLE_SIZE, color=MUTED_COLOR, ha="left", va="top")
   # The axes the audit walks: the three panels plus the legend row.
   axes = {"modality": modalityAxis, "task": taskAxis, "class": classAxis, "legend": legendAxis}
-  info = {"total"  : total, "modalities": len(modalities), "tasks": len(tasks), "classes": len(classes),
-          "headerX": headerX}
+  info = {"total": total, "modalities": len(modalities), "tasks": len(tasks), "classes": len(classes), "headerX": headerX}
   return (figure, axes, info)
 
 
@@ -246,8 +229,7 @@ def main():
   # Parse the command line arguments.
   parser = argparse.ArgumentParser(description="Generate the coverage figure from the real catalog data.")
   # The catalog data file.
-  parser.add_argument("--catalog", dest="catalog", default="Site/Assets/Data/datasets.json",
-                      help="the datasets.json file to count from")
+  parser.add_argument("--catalog", dest="catalog", default="Site/Assets/Data/datasets.json", help="the datasets.json file to count from")
   # The output figure path.
   parser.add_argument("--output", dest="output", default="docs/_static/coverage-chart.png", help="the output PNG path")
   # Read the parsed arguments.
@@ -280,26 +262,18 @@ def main():
   anatomyGrid = anatomyFigure.add_gridspec(1, 2, width_ratios=[1.12, 1.0])
   anatomyAxis = anatomyFigure.add_subplot(anatomyGrid[0, 0])
   hostAxis = anatomyFigure.add_subplot(anatomyGrid[0, 1])
-  styleBars(anatomyAxis, [name for (name, count) in (reversed(anatomies))],
-            [count for (name, count) in (reversed(anatomies))], info["total"], colorMap)
-  anatomyAxis.set_title("Datasets by anatomy and organ (all %d)" % (len(anatomies)), fontsize=TITLE_SIZE,
-                        fontweight="bold", color=INK_COLOR, pad=10, loc="left")
-  styleBars(hostAxis, [name for (name, count) in (reversed(hosts[:16]))],
-            [count for (name, count) in (reversed(hosts[:16]))], info["total"], colorMap)
-  hostAxis.set_title("Top 16 source hosts (of %d)" % (len(hosts)), fontsize=TITLE_SIZE, fontweight="bold",
-                     color=INK_COLOR, pad=10, loc="left")
+  styleBars(anatomyAxis, [name for (name, count) in (reversed(anatomies))], [count for (name, count) in (reversed(anatomies))], info["total"], colorMap)
+  anatomyAxis.set_title("Datasets by anatomy and organ (all %d)" % (len(anatomies)), fontsize=TITLE_SIZE, fontweight="bold", color=INK_COLOR, pad=10, loc="left")
+  styleBars(hostAxis, [name for (name, count) in (reversed(hosts[:16]))], [count for (name, count) in (reversed(hosts[:16]))], info["total"], colorMap)
+  hostAxis.set_title("Top 16 source hosts (of %d)" % (len(hosts)), fontsize=TITLE_SIZE, fontweight="bold", color=INK_COLOR, pad=10, loc="left")
   anatomyFigure.canvas.draw()
   renderer2 = anatomyFigure.canvas.get_renderer()
   labelEdge2 = min((label.get_window_extent(renderer2).x0 for label in anatomyAxis.get_yticklabels()), default=0.0)
   headerX2 = min(max(labelEdge2 / anatomyFigure.bbox.width, 0.0), 1.0)
-  anatomyFigure.text(headerX2, 0.985, "Medical AI Datasets — Anatomy and Source Profile", fontsize=SUPTITLE_SIZE,
-                     fontweight="bold", color=INK_COLOR, ha="left", va="top")
+  anatomyFigure.text(headerX2, 0.985, "Medical AI Datasets — Anatomy and Source Profile", fontsize=SUPTITLE_SIZE, fontweight="bold", color=INK_COLOR, ha="left", va="top")
   catalogDate = readCatalogDate()
   dateLabel = ("catalog dated %s · " % (catalogDate)) if (catalogDate) else ""
-  anatomyFigure.text(headerX2, 0.938,
-                     "%s counted live from datasets.json — %d anatomies, %d source hosts" % (dateLabel, len(anatomies),
-                                                                                             len(hosts)),
-                     fontsize=SUBTITLE_SIZE, color=MUTED_COLOR, ha="left", va="top")
+  anatomyFigure.text(headerX2, 0.938, "%s counted live from datasets.json — %d anatomies, %d source hosts" % (dateLabel, len(anatomies), len(hosts)), fontsize=SUBTITLE_SIZE, color=MUTED_COLOR, ha="left", va="top")
   anatomyOutputPath = outputPath.parent / "anatomy-chart.png"
   anatomyFigure.savefig(anatomyOutputPath, dpi=200, facecolor="white")
   plt.close(anatomyFigure)
@@ -307,21 +281,19 @@ def main():
 
   # Write the deterministic counts sidecar CI diffs against (pixel bytes vary across renderer versions; counts do not).
   sidecar = {
-    "Datasets"      : info["total"],
-    "Modalities"    : {name: count for (name, count) in (modalities)},
-    "TaskTypes"     : {name: count for (name, count) in (tasks)},
+    "Datasets": info["total"],
+    "Modalities": {name: count for (name, count) in (modalities)},
+    "TaskTypes": {name: count for (name, count) in (tasks)},
     "ClassStructure": {name: count for (name, count) in (classes)},
-    "Anatomies"     : {name: count for (name, count) in (anatomies)},
-    "SourceHosts"   : {name: count for (name, count) in (hosts)},
+    "Anatomies": {name: count for (name, count) in (anatomies)},
+    "SourceHosts": {name: count for (name, count) in (hosts)},
   }
   sidecarPath = outputPath.parent / "coverage-counts.json"
   sidecarPath.write_text(json.dumps(sidecar, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
   print("Sidecar written: %s" % (sidecarPath))
   # Report the counted values so the docs can cite them.
   print("Figure written: %s" % (outputPath))
-  print(
-    "Counted from %d records: %d modalities, %d task types, %d class structures" % (info["total"], info["modalities"],
-                                                                                    info["tasks"], info["classes"]))
+  print("Counted from %d records: %d modalities, %d task types, %d class structures" % (info["total"], info["modalities"], info["tasks"], info["classes"]))
   print("Leading modalities: %s" % (", ".join("%s (%d)" % (entry) for entry in (modalities[:5]))))
   print("Leading tasks: %s" % (", ".join("%s (%d)" % (entry) for entry in (tasks[:5]))))
   # Return success.

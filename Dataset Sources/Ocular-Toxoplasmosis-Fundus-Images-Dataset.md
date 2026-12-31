@@ -35,8 +35,7 @@ Brief*, 48, 109056.
 #### 💡 Usage Notes
 
 - ✅ First publicly available dataset dedicated to the automated diagnosis of ocular toxoplasmosis chorioretinitis.
-- ✅ Includes a rigorously benchmarked "Processed" subset with denoising, normalization, contrast enhancement, and
-  illumination equalization.
+- ✅ Includes a rigorously benchmarked "Processed" subset with denoising, normalization, contrast enhancement, and illumination equalization.
 - ✅ Annotated by three expert ophthalmologists specializing in toxoplasmosis.
 - 📚 Required to cite the original *Data in Brief* publication and the benchmarking paper.
 - 🔐 Distributed under CC BY 4.0; attribution required.
@@ -51,14 +50,11 @@ Brief*, 48, 109056.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Select subset**: Use the `Data_Processed_Paper` folder for binary classification to leverage the optimized
-   preprocessing pipeline.
+1. **Select subset**: Use the `Data_Processed_Paper` folder for binary classification to leverage the optimized preprocessing pipeline.
 2. **Standardize input**: Resize images to a fixed resolution (e.g., 224×224 or 512×512).
 3. **Intensity normalization**: Scale pixel values to [0, 1] or standardize using ImageNet statistics.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and mild color jittering to simulate varied fundus
-   imaging conditions.
-5. **Stratified evaluation**: Report AUC-ROC, sensitivity, and specificity, prioritizing sensitivity for disease
-   detection.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and mild color jittering to simulate varied fundus imaging conditions.
+5. **Stratified evaluation**: Report AUC-ROC, sensitivity, and specificity, prioritizing sensitivity for disease detection.
 
 #### 📚 Citation
 

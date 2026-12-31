@@ -10,17 +10,17 @@ from UT Southwestern/UT Dallas for Viable and Necrotic Tumor Assessment. The Can
 | **🔗 Source**           | https://www.cancerimagingarchive.net/collection/osteosarcoma-tumor-assessment/ |
 | **🦴 Target Organ**     | Bone (Appendicular and axial skeleton)                                         |
 | **📅 Last Accessed**    | August 13, 2026                                                                |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                   |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                                                  |
 | **📐 Image Size**       | 1024 × 1024 pixels (at 10X resolution)                                         |
 | **📁 Data Format**      | JPEG (.jpg) for images, CSV (.csv) for machine learning features               |
-| **👥 Demographics**     | ❌ Not included (4 patients selected from 50 archival samples)                 |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                        |
+| **👥 Demographics**     | ❌ Not included (4 patients selected from 50 archival samples)                  |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                         |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                  |
 |-------------------------|----------------------------------------------------------|
-| **🖼️ Total Images**     | 1,144 histopathological image tiles                      |
+| **🖼️ Total Images**    | 1,144 histopathological image tiles                      |
 | **🏥 Imaging Modality** | Brightfield histopathology (Hematoxylin & Eosin stained) |
 | **📦 Total Size**       | ~196.84 MB                                               |
 | **🏥 Source**           | University of Texas Southwestern Medical Center, Dallas  |
@@ -36,8 +36,7 @@ from UT Southwestern/UT Dallas for Viable and Necrotic Tumor Assessment. The Can
 #### 💡 Usage Notes
 
 - ✅ Annotated by two board-certified medical experts based on the diversity of tumor specimens post-surgical resection.
-- ✅ Includes a companion CSV file (`ML_Features_1144.csv`) containing 65 pre-extracted machine learning features per
-  tile.
+- ✅ Includes a companion CSV file (`ML_Features_1144.csv`) containing 65 pre-extracted machine learning features per tile.
 - ✅ Explicitly designed for benchmarking convolutional neural networks on viable vs. necrotic tumor discrimination.
 - 📚 Required to cite the original TCIA collection and associated publications.
 - 🔐 License: CC BY 3.0
@@ -53,12 +52,10 @@ from UT Southwestern/UT Dallas for Viable and Necrotic Tumor Assessment. The Can
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Parse metadata**: Load `ML_Features_1144.csv` to map image filenames to ground-truth labels and pre-extracted
-   features.
+1. **Parse metadata**: Load `ML_Features_1144.csv` to map image filenames to ground-truth labels and pre-extracted features.
 2. **Standardize input**: Resize images to a uniform dimension while preserving the aspect ratio.
 3. **Color normalization**: Apply stain normalization (e.g., Macenko method) to mitigate H&E inter-slide variability.
-4. **Augmentation**: Incorporate rotation, flipping, and intensity jittering to improve generalization on the small
-   patient cohort.
+4. **Augmentation**: Incorporate rotation, flipping, and intensity jittering to improve generalization on the small patient cohort.
 5. **Stratified evaluation**: Report per-class precision, recall, and F1-score, alongside a confusion matrix.
 
 #### 📚 Citation

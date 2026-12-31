@@ -4,24 +4,23 @@
 Hernández-Pérez, C., et al. (2024)...
 
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
-
-| Metadata                | Details                                                   |
-|-------------------------|-----------------------------------------------------------|
+| Metadata | Details |
+|-------------------------|-------------------------------------------------------------------------|
 | **📛 Title**            | ISIC 2019: Skin Lesion Analysis Toward Melanoma Detection |
-| **🔗 Source**           | https://challenge.isic-archive.com/data/#2019             |
-| **🩹 Target Organ**     | Skin                                                      |
-| **📅 Last Accessed**    | June 30, 2026                                             |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                              |
-| **📐 Image Size**       | Variable (dermoscopic and clinical images)                |
-| **📁 Data Format**      | JPEG (images), CSV (metadata/labels)                      |
-| **👥 Demographics**     | ✅ Age, Sex, Anatomical site                              |
-| **🔄 Train/Test Split** | ✅ Yes (25,331 Training / 8,238 Test)                     |
+| **🔗 Source**           | https://challenge.isic-archive.com/data/#2019                           |
+| **🩹 Target Organ**    | Skin |
+| **📅 Last Accessed**    | June 30, 2026 |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification |
+| **📐 Image Size**       | Variable (dermoscopic and clinical images)                              |
+| **📁 Data Format**      | JPEG (images), CSV (metadata/labels)                                    |
+| **👥 Demographics**     | ✅ Age, Sex, Anatomical site |
+| **🔄 Train/Test Split** | ✅ Yes (25,331 Training / 8,238 Test)                                    |
 
 #### 📊 Dataset Composition
 
 | Category                   | Details                              |
 |----------------------------|--------------------------------------|
-| **🖼️ Total Images**        | 33,569 skin lesion images            |
+| **🖼️ Total Images**       | 33,569 skin lesion images            |
 | **🏥 Imaging Modality**    | Dermoscopic and clinical photography |
 | **🎨 Color Format**        | RGB                                  |
 | **📦 Total Size**          | ~12.7 GB (compressed)                |
@@ -68,8 +67,7 @@ Hernández-Pérez, C., et al. (2024)...
 #### 🔗 Associated Resources
 
 - **ISIC Archive**: https://challenge.isic-archive.com/data/#2019
-- **Related Datasets**: [PAD-UFES-20](https://www.kaggle.com/datasets/andrewmvd/padufes-20) for additional skin lesion
-  images
+- **Related Datasets**: [PAD-UFES-20](https://www.kaggle.com/datasets/andrewmvd/padufes-20) for additional skin lesion images
 
 #### 📚 Citation
 
@@ -86,3 +84,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

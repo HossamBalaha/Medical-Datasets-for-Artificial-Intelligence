@@ -9,11 +9,11 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/mysarahmadbhat/lung-cancer |
 | **🫁 Target Organ**     | Lungs                                                      |
 | **📅 Last Accessed**    | August 21, 2026                                            |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                   |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                  |
 | **📐 Image Size**       | N/A (Tabular clinical data)                                |
 | **📁 Data Format**      | CSV                                                        |
-| **👥 Demographics**     | ✅ Gender, Age                                             |
-| **🔄 Train/Test Split** | ❌ Not provided (284 instances)                            |
+| **👥 Demographics**     | ✅ Gender, Age                                              |
+| **🔄 Train/Test Split** | ❌ Not provided (284 instances)                             |
 
 #### 📊 Dataset Composition
 
@@ -30,15 +30,12 @@
 - **Number of Classes**: 2️⃣
     - ✅ NO (No Lung Cancer)
     - ⚠️ YES (Lung Cancer Present)
-- **Key Features**: Gender, Age, Smoking, Yellow fingers, Anxiety, Peer pressure, Chronic Disease, Fatigue, Allergy,
-  Wheezing, Alcohol, Coughing, Shortness of Breath, Swallowing Difficulty, Chest pain.
+- **Key Features**: Gender, Age, Smoking, Yellow fingers, Anxiety, Peer pressure, Chronic Disease, Fatigue, Allergy, Wheezing, Alcohol, Coughing, Shortness of Breath, Swallowing Difficulty, Chest pain.
 
 #### 💡 Usage Notes
 
-- ✅ Suitable for benchmarking tabular machine learning models (e.g., Random Forest, XGBoost, Logistic Regression) for
-  healthcare risk prediction.
-- ✅ Provides a lightweight, accessible dataset for educational purposes and rapid prototyping of symptom-based
-  diagnostic tools.
+- ✅ Suitable for benchmarking tabular machine learning models (e.g., Random Forest, XGBoost, Logistic Regression) for healthcare risk prediction.
+- ✅ Provides a lightweight, accessible dataset for educational purposes and rapid prototyping of symptom-based diagnostic tools.
 - 📚 Recommended to cite the original Kaggle repository when using this dataset.
 - 🔐 License: CC0: Public Domain
 
@@ -54,14 +51,11 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load CSV**: Parse the dataset using pandas or similar libraries.
-2. **Handle Encoding**: Convert categorical variables (e.g., Gender) and binary indicators into appropriate numerical
-   formats.
+2. **Handle Encoding**: Convert categorical variables (e.g., Gender) and binary indicators into appropriate numerical formats.
 3. **Scale Features**: Apply StandardScaler or MinMaxScaler to numerical features like Age.
 4. **Address Imbalance**: Check the target distribution; apply class weighting or resampling techniques if necessary.
-5. **Cross-validation**: Use stratified k-fold cross-validation to ensure robust performance estimation given the small
-   dataset size.
-6. **Evaluation metrics**: Report accuracy, precision, recall, F1-score, and AUC-ROC, prioritizing recall to minimize
-   false negatives in a medical context.
+5. **Cross-validation**: Use stratified k-fold cross-validation to ensure robust performance estimation given the small dataset size.
+6. **Evaluation metrics**: Report accuracy, precision, recall, F1-score, and AUC-ROC, prioritizing recall to minimize false negatives in a medical context.
 
 #### 📚 Citation
 

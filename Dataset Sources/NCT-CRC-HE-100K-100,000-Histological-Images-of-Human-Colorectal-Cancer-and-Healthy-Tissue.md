@@ -5,15 +5,15 @@ healthy tissue, April 2018. URL https://doi.org/10.5281/zenodo.1214456.
 
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                                             |
-|-------------------------|---------------------------------------------------------------------|
-| **📛 Title**            | NCT-CRC-HE-100K: Colorectal Cancer Histology Patches                |
-| **🔗 Source**           | https://doi.org/10.5281/zenodo.1214456                              |
-| **🩺 Target Organ**     | Colorectal / Colon                                                  |
-| **📅 Last Accessed**    | April 11, 2026                                                      |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🔍 Content-Based Retrieval            |
-| **📐 Image Size**       | 224 × 224 pixels @ 0.5 µm/pixel (fixed)                             |
-| **📁 Data Format**      | JPEG (.jpg), color-normalized (Macenko method) or raw               |
+| Metadata                | Details                                                            |
+|-------------------------|--------------------------------------------------------------------|
+| **📛 Title**            | NCT-CRC-HE-100K: Colorectal Cancer Histology Patches               |
+| **🔗 Source**           | https://doi.org/10.5281/zenodo.1214456                             |
+| **🩺 Target Organ**     | Colorectal / Colon                                                 |
+| **📅 Last Accessed**    | April 11, 2026                                                     |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification, 🔍 Content-Based Retrieval          |
+| **📐 Image Size**       | 224 × 224 pixels @ 0.5 µm/pixel (fixed)                            |
+| **📁 Data Format**      | JPEG (.jpg), color-normalized (Macenko method) or raw              |
 | **👥 Demographics**     | ❌ Not included (anonymized archival samples; N=136 patients total) |
 | **🔄 Train/Test Split** | ✅ Yes (100K training patches + 7K validation patches)              |
 
@@ -21,7 +21,7 @@ healthy tissue, April 2018. URL https://doi.org/10.5281/zenodo.1214456.
 
 | Category                   | Details                                                                                                                                                                       |
 |----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| **🖼️ Total Images**        | 107,180 histopathological image patches                                                                                                                                       |
+| **🖼️ Total Images**       | 107,180 histopathological image patches                                                                                                                                       |
 | **🔬 Imaging Modality**    | Brightfield histopathology (H&E-stained FFPE tissue sections)                                                                                                                 |
 | **📦 Variants**            | • `NCT-CRC-HE-100K.zip`: Color-normalized (11.7 GB)<br>• `NCT-CRC-HE-100K-NONORM.zip`: Raw staining (11.7 GB)<br>• `CRC-VAL-HE-7K.zip`: Independent validation set (800.3 MB) |
 | **🏥 Source Institutions** | National Center for Tumor Diseases (NCT), Heidelberg; University Medical Center Mannheim (UMM), Germany                                                                       |
@@ -76,29 +76,20 @@ healthy tissue, April 2018. URL https://doi.org/10.5281/zenodo.1214456.
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Select variant**: Choose color-normalized (`NCT-CRC-HE-100K.zip`) for reduced stain variability, or raw (`NONORM`)
-   for domain adaptation research.
-2. **Organize directory structure**: Arrange images by class label for compatibility with framework-native loaders
-   (e.g., `torchvision.datasets.ImageFolder`).
+1. **Select variant**: Choose color-normalized (`NCT-CRC-HE-100K.zip`) for reduced stain variability, or raw (`NONORM`) for domain adaptation research.
+2. **Organize directory structure**: Arrange images by class label for compatibility with framework-native loaders ( e.g., `torchvision.datasets.ImageFolder`).
 3. **Load validation set separately**: Keep `CRC-VAL-HE-7K.zip` isolated to prevent accidental training contamination.
-4. **Apply augmentations **(training only): Incorporate rotation, flipping, and mild intensity jittering; avoid
-   geometric distortions that alter tissue architecture.
-5. **Normalization**: Scale pixel values to [0, 1] or standardize using ImageNet statistics if using pretrained
-   backbones.
-6. **Stratified evaluation**: Report per-class precision, recall, F1-score, and confusion matrices; compute
-   macro-averaged metrics to account for class imbalance.
-7. **Aggregation **(optional): For slide-level prediction, implement majority voting, attention-based pooling, or
-   multiple-instance learning over patch predictions.
+4. **Apply augmentations **(training only): Incorporate rotation, flipping, and mild intensity jittering; avoid geometric distortions that alter tissue architecture.
+5. **Normalization**: Scale pixel values to [0, 1] or standardize using ImageNet statistics if using pretrained backbones.
+6. **Stratified evaluation**: Report per-class precision, recall, F1-score, and confusion matrices; compute macro-averaged metrics to account for class imbalance.
+7. **Aggregation **(optional): For slide-level prediction, implement majority voting, attention-based pooling, or multiple-instance learning over patch predictions.
 
 #### 🔗 Associated Resources
 
-- **Primary Publication**: Kather et al., "Predicting survival from colorectal cancer histology slides using deep
-  learning: A retrospective multicenter study," *PLOS Medicine*,
-  2019. [DOI](https://doi.org/10.1371/journal.pmed.1002730)
-- **Color Normalization Reference**: Macenko et al., "A method for normalizing histology slides for quantitative
-  analysis," *ISBI*, 2009. [DOI](https://doi.org/10.1109/ISBI.2009.5193250)
-- **GitHub Implementations**: Multiple open-source repositories implement benchmarks on this dataset; search "
-  NCT-CRC-HE-100K" on GitHub for reference code.
+- **Primary Publication**: Kather et al., "Predicting survival from colorectal cancer histology slides using deep learning: A retrospective multicenter study," *PLOS Medicine*,
+    2019. [DOI](https://doi.org/10.1371/journal.pmed.1002730)
+- **Color Normalization Reference**: Macenko et al., "A method for normalizing histology slides for quantitative analysis," *ISBI*, 2009. [DOI](https://doi.org/10.1109/ISBI.2009.5193250)
+- **GitHub Implementations**: Multiple open-source repositories implement benchmarks on this dataset; search " NCT-CRC-HE-100K" on GitHub for reference code.
 - **Related Datasets**:
     - [CRC-HGD-v1](https://data.mendeley.com/datasets/yfp5sfj47m/2) (grading-focused)
     - [HunCRC](https://doi.org/10.1038/s41597-022-01450-y) (Hungarian colorectal cancer dataset)
@@ -132,3 +123,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

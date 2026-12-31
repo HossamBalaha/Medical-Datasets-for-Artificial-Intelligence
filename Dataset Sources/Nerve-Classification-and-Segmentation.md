@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://figshare.com/articles/dataset/Nerve_Classification_and_Segmentation/20787751/1 |
 | **🧠 Target Organ**     | Nervous System (Peripheral Nerves)                                                     |
 | **📅 Last Accessed**    | October 06, 2026                                                                       |
-| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Semantic Segmentation                                            |
+| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Semantic Segmentation                                           |
 | **📐 Image Size**       | Variable                                                                               |
 | **📁 Data Format**      | ZIP archive (Images and corresponding masks)                                           |
-| **👥 Demographics**     | ❌ Not included                                                                        |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                |
+| **👥 Demographics**     | ❌ Not included                                                                         |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                                 |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                               |
 |-------------------------|-----------------------------------------------------------------------|
-| **🖼️ Total Images**     | Collection of medical images featuring peripheral nerves              |
+| **🖼️ Total Images**    | Collection of medical images featuring peripheral nerves              |
 | **🏥 Imaging Modality** | Medical Imaging (Typically Ultrasound or MRI for nerve visualization) |
 | **📦 Total Size**       | ~2.71 GB (compressed)                                                 |
 | **🏥 Source**           | Figshare Health Informatics repository                                |
@@ -31,8 +31,7 @@
 
 #### 💡 Usage Notes
 
-- ✅ Valuable resource for developing automated nerve identification and segmentation tools, which are critical for
-  regional anesthesia and surgical planning.
+- ✅ Valuable resource for developing automated nerve identification and segmentation tools, which are critical for regional anesthesia and surgical planning.
 - ✅ Supports joint classification and segmentation workflows.
 - 📚 Required to cite the original Figshare repository (DOI: 10.6084/m9.figshare.20787751.v1) in publications.
 - 🔐 Distributed under CC BY 4.0; attribution required.
@@ -48,13 +47,10 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Extract archives**: Unzip the dataset to access paired images and segmentation masks.
-2. **Standardize geometry**: Resize images and corresponding masks to a uniform dimension (e.g., 256×256 or 512×512).
-   Use nearest-neighbor interpolation for masks.
+2. **Standardize geometry**: Resize images and corresponding masks to a uniform dimension (e.g., 256×256 or 512×512). Use nearest-neighbor interpolation for masks.
 3. **Intensity normalization**: Scale image pixel values to [0, 1] or standardize using dataset-wide statistics.
-4. **Augmentation **(training only): Apply synchronized geometric transformations (rotation, flipping, elastic
-   deformations) to both images and masks to simulate anatomical variance.
-5. **Stratified evaluation**: Report Dice Similarity Coefficient (DSC) and Intersection over Union (IoU) for
-   segmentation accuracy.
+4. **Augmentation **(training only): Apply synchronized geometric transformations (rotation, flipping, elastic deformations) to both images and masks to simulate anatomical variance.
+5. **Stratified evaluation**: Report Dice Similarity Coefficient (DSC) and Intersection over Union (IoU) for segmentation accuracy.
 
 #### 📚 Citation
 

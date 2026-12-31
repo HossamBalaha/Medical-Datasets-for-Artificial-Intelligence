@@ -23,29 +23,29 @@ A curated, metadata-only catalog of **479 medical imaging and clinical datasets*
 
 ## 🗺️ The Documentation Map
 
-| When you want to…                                                    | Read                                                                                                                      |
-|----------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|
-| 🔍 Find a dataset for your task in five minutes                      | {doc}`getting-started`                                                                                                    |
-| 🧭 Understand every column, facet, and control of the catalog        | {doc}`catalog-reference`                                                                                                  |
-| ⚙️ Look up a setting and its default                                 | {doc}`settings-reference`                                                                                                 |
-| 🧬 Read or extend the dataset record schema                          | {doc}`data-model`                                                                                                         |
-| ♿ Know exactly what the accessibility suite does and does not solve | {doc}`accessibility`                                                                                                      |
-| 🤝 Contribute a dataset or run the local gates                       | [CONTRIBUTING.md](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/CONTRIBUTING.md) |
-| 🩺 Check a behavior that looks like a defect                         | [KNOWN-ISSUES.md](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/KNOWN-ISSUES.md) |
+| When you want to… | Read |
+| --- | --- |
+| 🔍 Find a dataset for your task in five minutes | {doc}`getting-started` |
+| 🧭 Understand every column, facet, and control of the catalog | {doc}`catalog-reference` |
+| ⚙️ Look up a setting and its default | {doc}`settings-reference` |
+| 🧬 Read or extend the dataset record schema | {doc}`data-model` |
+| ♿ Know exactly what the accessibility suite does and does not solve | {doc}`accessibility` |
+| 🤝 Contribute a dataset or run the local gates | [CONTRIBUTING.md](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/CONTRIBUTING.md) |
+| 🩺 Check a behavior that looks like a defect | [KNOWN-ISSUES.md](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/KNOWN-ISSUES.md) |
 
 ## 📊 The Catalog at a Glance
 
 Every number on this page is counted from the catalog data by `scripts/MakeCoverageFigure.py` — never hand-typed.
 
-| Facet                       | Count |
-|-----------------------------|-------|
-| 🗂️ Datasets                 | 479   |
-| 📡 Modalities               | 26    |
-| 🫀 Anatomies and organs     | 33    |
-| 🎯 Task types               | 29    |
-| 🔗 Source hosts             | 67    |
-| 📚 BibTeX citations carried | 432   |
-| 📄 Standalone dataset pages | 479   |
+| Facet | Count |
+| --- | --- |
+| 🗂️ Datasets | 479 |
+| 📡 Modalities | 26 |
+| 🫀 Anatomies and organs | 33 |
+| 🎯 Task types | 29 |
+| 🔗 Source hosts | 67 |
+| 📚 BibTeX citations carried | 432 |
+| 📄 Standalone dataset pages | 479 |
 
 ```{figure} _static/coverage-chart.png
 :alt: A three-panel coverage profile: the full 33-value modality distribution and the full 29-value task-type distribution as ranked horizontal bar charts colored on a teal-to-blue medical ramp, plus a class-structure donut with the 479-dataset total in its center.
@@ -75,29 +75,21 @@ flowchart LR
   Deploy --> Sitemap["MakeSitemap.py<br/>sitemap.xml + robots.txt"]
 ```
 
-The chain is one-directional on purpose: the Markdown sources are the content of record, every downstream surface is
-generated, and CI rebuilds and diffs the generated files so a hand edit can never silently drift.
+The chain is one-directional on purpose: the Markdown sources are the content of record, every downstream surface is generated, and CI rebuilds and diffs the generated files so a hand edit can never silently drift.
 
 ## 👤 The Author
 
-**Hossam Magdy Balaha** — Ph.D. candidate and graduate teaching assistant in the Bioengineering Department at the
-University of Louisville, and assistant lecturer in the Computer Engineering and Control Systems Department at Mansoura
-University. Research covers medical image analysis, deep learning, and computer vision, with 50+ journal papers, a U.S.
-patent, and best-student-paper recognition at ICPR 2024.
+**Hossam Magdy Balaha** — Ph.D. candidate and graduate teaching assistant in the Bioengineering Department at the University of Louisville, and assistant lecturer in the Computer Engineering and Control Systems Department at Mansoura University. Research covers medical image analysis, deep learning, and computer vision, with 50+ journal papers, a U.S. patent, and best-student-paper recognition at ICPR 2024.
 
-| The companion projects                   | The link                                                                                                    |
-|------------------------------------------|-------------------------------------------------------------------------------------------------------------|
+| The companion projects | The link |
+| --- | --- |
 | 🏗️ Advanced Vision Architecture Pipeline | [GitHub](https://github.com/HossamBalaha/Advanced-Vision-Architecture-Classification-and-Analysis-Pipeline) |
-| 🧰 HMB Helpers Package                   | [GitHub](https://github.com/HossamBalaha/HMB-Helpers-Package)                                               |
-| 🌐 The author's portfolio and CV         | [hossambalaha.github.io](https://hossambalaha.github.io/)                                                   |
+| 🧰 HMB Helpers Package | [GitHub](https://github.com/HossamBalaha/HMB-Helpers-Package) |
+| 🌐 The author's portfolio and CV | [hossambalaha.github.io](https://hossambalaha.github.io/) |
 
 ## ⚖️ Licensing and Citation
 
-The repository's own content is
-licensed [CC BY-NC 4.0](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/LICENSE);
-every dataset listed remains under its publisher's terms. When you use a dataset, cite its original source first — the
-machine-readable entry for the catalog itself lives
-in [CITATION.cff](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/CITATION.cff).
+The repository's own content is licensed [CC BY-NC 4.0](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/LICENSE); every dataset listed remains under its publisher's terms. When you use a dataset, cite its original source first — the machine-readable entry for the catalog itself lives in [CITATION.cff](https://github.com/HossamBalaha/Medical-Datasets-for-Artificial-Intelligence/blob/main/CITATION.cff).
 
 ## 📖 The Pages
 

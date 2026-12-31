@@ -19,27 +19,28 @@ import unicodedata
 from pathlib import Path
 from urllib.parse import urlparse
 
+
 # The metadata-table rows parsed from each Markdown source, keyed by the label text after the emoji.
 METADATA_KEYS = {
-  "Title"           : "Title",
-  "Source"          : "SourceUrl",
-  "Target Organ"    : "TargetOrgan",
-  "Last Accessed"   : "LastAccessed",
-  "Supported Tasks" : "SupportedTasks",
-  "Image Size"      : "ImageSize",
-  "Data Format"     : "DataFormat",
-  "Demographics"    : "Demographics",
+  "Title": "Title",
+  "Source": "SourceUrl",
+  "Target Organ": "TargetOrgan",
+  "Last Accessed": "LastAccessed",
+  "Supported Tasks": "SupportedTasks",
+  "Image Size": "ImageSize",
+  "Data Format": "DataFormat",
+  "Demographics": "Demographics",
   "Train/Test Split": "TrainTestSplit",
-  "Availability"    : "AvailabilityNote",
+  "Availability": "AvailabilityNote",
 }
 # The composition-table rows parsed from each Markdown source, keyed by the label text after the emoji.
 COMPOSITION_KEYS = {
-  "Total Images"    : "TotalImages",
-  "Total Records"   : "TotalImages",
-  "Total Videos"    : "TotalImages",
-  "Total Size"      : "TotalSize",
+  "Total Images": "TotalImages",
+  "Total Records": "TotalImages",
+  "Total Videos": "TotalImages",
+  "Total Size": "TotalSize",
   "Imaging Modality": "ImagingModality",
-  "Color Format"    : "ColorFormat",
+  "Color Format": "ColorFormat",
 }
 
 
@@ -63,7 +64,7 @@ def NormalizeSlug(sourceName):
 # Aliases for legacy table links that drifted from the Markdown source file names.
 LEGACY_SLUG_ALIASES = {
   "CBCT-Liver-and-Liver-Tumor-Segmentation-CBCTLiTS": "CBCT-Liver-and-Liver-Tumor-Segmentation-Train-Data",
-  "Rare-Neurological-Diseases-MRI-Curated"          : "Rare-Neurological-Diseases-MRI-Curated-Edition",
+  "Rare-Neurological-Diseases-MRI-Curated": "Rare-Neurological-Diseases-MRI-Curated-Edition",
 }
 
 
@@ -154,25 +155,24 @@ def ParseLegacyTable(legacySourcePath):
     # Flatten the textual cells for the remaining columns.
     plainCells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", cell)).strip() for cell in cells]
     # Extract the source URL of the dataset (the href precedes the class attribute in the legacy markup).
-    sourceMatch = re.search(r'<a[^>]*href="([^"]+)"[^>]*class="source-link"', rowHtml) or re.search(
-      r'class="source-link"[^>]*href="([^"]+)"', rowHtml)
+    sourceMatch = re.search(r'<a[^>]*href="([^"]+)"[^>]*class="source-link"', rowHtml) or re.search(r'class="source-link"[^>]*href="([^"]+)"', rowHtml)
     sourceUrl = sourceMatch.group(1) if (sourceMatch) else ""
     # Assemble the legacy row record.
     legacyRows[slug] = {
-      "LegacyName"       : name.strip(),
-      "LegacyIcon"       : icon.strip(),
-      "AnatomyIcon"      : anatomyIcon.strip(),
-      "AnatomyName"      : anatomyName.strip(),
-      "AnatomyTitle"     : anatomyTitle,
-      "ModalityIcon"     : modalityIcon.strip(),
-      "ModalityName"     : modalityName.strip(),
-      "ModalityTitle"    : modalityTitle,
+      "LegacyName": name.strip(),
+      "LegacyIcon": icon.strip(),
+      "AnatomyIcon": anatomyIcon.strip(),
+      "AnatomyName": anatomyName.strip(),
+      "AnatomyTitle": anatomyTitle,
+      "ModalityIcon": modalityIcon.strip(),
+      "ModalityName": modalityName.strip(),
+      "ModalityTitle": modalityTitle,
       "HasClassification": hasClassification,
-      "HasSegmentation"  : hasSegmentation,
-      "Classes"          : plainCells[7] if (len(plainCells) > 7) else "",
-      "OtherTasks"       : plainCells[6] if (len(plainCells) > 6) else "",
-      "LastAccessed"     : plainCells[8] if (len(plainCells) > 8) else "",
-      "SourceUrl"        : sourceUrl,
+      "HasSegmentation": hasSegmentation,
+      "Classes": plainCells[7] if (len(plainCells) > 7) else "",
+      "OtherTasks": plainCells[6] if (len(plainCells) > 6) else "",
+      "LastAccessed": plainCells[8] if (len(plainCells) > 8) else "",
+      "SourceUrl": sourceUrl,
     }
   # Return the slug-keyed legacy rows.
   return legacyRows
@@ -201,8 +201,7 @@ def CleanTaskToken(rawToken):
     return "Image Translation"
   if ("Feature Extraction" in cleaned):
     return "Feature Extraction"
-  if (
-    "OCR" in cleaned or "NER" in cleaned or "Named Entity Recognition" in cleaned or "Table Extraction" in cleaned or "Extraction" == cleaned):
+  if ("OCR" in cleaned or "NER" in cleaned or "Named Entity Recognition" in cleaned or "Table Extraction" in cleaned or "Extraction" == cleaned):
     return "Text Extraction (OCR)"
   if ("Localization" in cleaned or "ROI Annotation" in cleaned):
     return "Localization"
@@ -292,14 +291,11 @@ def main():
   # Parse the command line arguments.
   parser = argparse.ArgumentParser(description="Build the structured catalog data file for the dataset explorer.")
   # The directory holding the dataset Markdown sources.
-  parser.add_argument("--source-root", dest="sourceRoot", default=os.environ.get("DATASET_SOURCES", "Dataset Sources"),
-                      help="directory holding the dataset Markdown sources (env: DATASET_SOURCES)")
+  parser.add_argument("--source-root", dest="sourceRoot", default=os.environ.get("DATASET_SOURCES", "Dataset Sources"), help="directory holding the dataset Markdown sources (env: DATASET_SOURCES)")
   # The legacy catalog page used for reconciliation.
-  parser.add_argument("--legacy-index", dest="legacyIndex", default="scripts/LegacyCatalogTable.json",
-                      help="the legacy catalog table (the committed JSON or the historical index.html)")
+  parser.add_argument("--legacy-index", dest="legacyIndex", default="scripts/LegacyCatalogTable.json", help="the legacy catalog table (the committed JSON or the historical index.html)")
   # The output JSON path.
-  parser.add_argument("--output", dest="output", default="Site/Assets/Data/datasets.json",
-                      help="output datasets.json path")
+  parser.add_argument("--output", dest="output", default="Site/Assets/Data/datasets.json", help="output datasets.json path")
   # Read the parsed arguments.
   args = parser.parse_args()
   # Resolve the source root.
@@ -340,10 +336,8 @@ def main():
     if (legacyRow):
       record["CatalogIcon"] = legacyRow["LegacyIcon"]
       record["CatalogName"] = legacyRow["LegacyName"]
-      record["Anatomy"] = {"Icon" : legacyRow["AnatomyIcon"], "Label": legacyRow["AnatomyName"],
-                           "Title": legacyRow["AnatomyTitle"]}
-      record["Modality"] = {"Icon" : legacyRow["ModalityIcon"], "Label": legacyRow["ModalityName"],
-                            "Title": legacyRow["ModalityTitle"]}
+      record["Anatomy"] = {"Icon": legacyRow["AnatomyIcon"], "Label": legacyRow["AnatomyName"], "Title": legacyRow["AnatomyTitle"]}
+      record["Modality"] = {"Icon": legacyRow["ModalityIcon"], "Label": legacyRow["ModalityName"], "Title": legacyRow["ModalityTitle"]}
       record["Classes"] = legacyRow["Classes"]
       record["ClassType"] = DeriveClassType(legacyRow["Classes"])
       # Fill an empty or missing source URL from the legacy row.
@@ -353,8 +347,7 @@ def main():
       record["CatalogIcon"] = ""
       record["CatalogName"] = record.get("Title", record["Slug"].replace("-", " "))
       record["Anatomy"] = {"Icon": "", "Label": record.get("TargetOrgan", ""), "Title": record.get("TargetOrgan", "")}
-      record["Modality"] = {"Icon" : "", "Label": record.get("ImagingModality", ""),
-                            "Title": record.get("ImagingModality", "")}
+      record["Modality"] = {"Icon": "", "Label": record.get("ImagingModality", ""), "Title": record.get("ImagingModality", "")}
       record["Classes"] = ""
       record["ClassType"] = "Unspecified"
       record["SourceUrl"] = record.get("SourceUrl", "")
@@ -388,9 +381,7 @@ def main():
   outputPath.write_text(payloadJson + "\n", encoding="utf-8")
   # Write the script-tag twin the application reads when opened from the file system (where fetch is blocked).
   twinPath = outputPath.parent / "CatalogData.js"
-  twinPath.write_text(
-    "// The embedded catalog data — the script-tag twin of datasets.json, generated by the same run.\n// Browsers block fetch on file:// origins, so the application reads this payload first.\n\"use strict\";\nwindow.CatalogData = " + payloadJson + ";\n",
-    encoding="utf-8")
+  twinPath.write_text("// The embedded catalog data — the script-tag twin of datasets.json, generated by the same run.\n// Browsers block fetch on file:// origins, so the application reads this payload first.\n\"use strict\";\nwindow.CatalogData = " + payloadJson + ";\n", encoding="utf-8")
   # Report the extraction summary.
   print("Sources parsed:  %d" % (len(sourcePages)))
   print("Legacy rows:    %d" % (len(legacyRows)))

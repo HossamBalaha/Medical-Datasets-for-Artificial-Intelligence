@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/andrewmvd/covid19-ct-scans |
 | **🫁 Target Organ**     | Lungs / Chest                                              |
 | **📅 Last Accessed**    | August 21, 2026                                            |
-| **🎯 Supported Tasks**  | 🎭 Semantic Segmentation, 🏷️ Classification                |
+| **🎯 Supported Tasks**  | 🎭 Semantic Segmentation, 🏷️ Classification               |
 | **📐 Image Size**       | Variable (3D NIfTI volumes)                                |
 | **📁 Data Format**      | NIfTI (.nii) for images and masks, CSV (metadata)          |
-| **👥 Demographics**     | ❌ Not included (de-identified)                            |
-| **🔄 Train/Test Split** | ❌ Not provided (20 CT scans total)                        |
+| **👥 Demographics**     | ❌ Not included (de-identified)                             |
+| **🔄 Train/Test Split** | ❌ Not provided (20 CT scans total)                         |
 
 #### 📊 Dataset Composition
 
 | Category                   | Details                                            |
 |----------------------------|----------------------------------------------------|
-| **🖼️ Total Scans**         | 20 3D CT scans of patients diagnosed with COVID-19 |
+| **🖼️ Total Scans**        | 20 3D CT scans of patients diagnosed with COVID-19 |
 | **🏥 Imaging Modality**    | Computed Tomography (CT)                           |
 | **📦 Total Size**          | ~7.91 GB                                           |
 | **🏥 Source Institutions** | Coronacases.org & Radiopaedia.org                  |
@@ -34,14 +34,10 @@
 
 #### 💡 Usage Notes
 
-- ✅ High-quality, expert-annotated dataset specifically tailored for COVID-19 severity assessment and infection
-  localization.
-- ✅ Plays a supportive role in optimizing diagnosis and treatment, especially in regions with a shortage of expert
-  radiologists.
-- ✅ Provided in NIfTI format, preserving the native 3D spatial resolution and Hounsfield Unit (HU) values critical for
-  medical analysis.
-- 📚 Required to credit the original data sources (Coronacases, Radiopaedia) and the annotation authors (Ma Jun, et al.)
-  in publications.
+- ✅ High-quality, expert-annotated dataset specifically tailored for COVID-19 severity assessment and infection localization.
+- ✅ Plays a supportive role in optimizing diagnosis and treatment, especially in regions with a shortage of expert radiologists.
+- ✅ Provided in NIfTI format, preserving the native 3D spatial resolution and Hounsfield Unit (HU) values critical for medical analysis.
+- 📚 Required to credit the original data sources (Coronacases, Radiopaedia) and the annotation authors (Ma Jun, et al.) in publications.
 - 🔐 Licenses: Coronacases (CC BY-NC 3.0), Radiopaedia (CC BY-NC-SA 3.0), Annotations (CC BY 4.0).
 
 #### ⚠️ Usage Considerations
@@ -55,14 +51,10 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load NIfTI data**: Use `nibabel` or `SimpleITK` to read the 3D CT volumes and corresponding expert masks.
-2. **Apply HU Windowing**: Clip Hounsfield Units to a lung/mediastinal window (e.g., -1000 to 400 HU) and normalize
-   to [0, 1].
-3. **Resampling**: Resample all volumes to a consistent isotropic voxel spacing (e.g., 1.0 × 1.0 × 1.0 mm) and crop/pad
-   to a fixed bounding box (e.g., 128x128x128).
-4. **Synchronized 3D Augmentation**: Apply 3D rotations, flips, and elastic deformations identically to the image and
-   all mask channels.
-5. **Evaluation metrics**: Report per-class 3D Dice coefficient and Volumetric IoU for both lung and infection
-   segmentation tasks.
+2. **Apply HU Windowing**: Clip Hounsfield Units to a lung/mediastinal window (e.g., -1000 to 400 HU) and normalize to [0, 1].
+3. **Resampling**: Resample all volumes to a consistent isotropic voxel spacing (e.g., 1.0 × 1.0 × 1.0 mm) and crop/pad to a fixed bounding box (e.g., 128x128x128).
+4. **Synchronized 3D Augmentation**: Apply 3D rotations, flips, and elastic deformations identically to the image and all mask channels.
+5. **Evaluation metrics**: Report per-class 3D Dice coefficient and Volumetric IoU for both lung and infection segmentation tasks.
 
 #### 📚 Citation
 

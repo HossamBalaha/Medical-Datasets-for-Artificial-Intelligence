@@ -54,12 +54,9 @@ models for auto detection of kidney cyst, stone and tumor from CT-radiography. *
 
 1. **Load directory structure**: Utilize framework-native utilities to ingest the class-labeled subfolders.
 2. **Standardize input format**: Resize all images to a consistent resolution (e.g., 224×224 or 512×512).
-3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
-   deviation.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model
-   generalization.
-5. **Stratified evaluation**: Report per-class precision, recall, F1-score, and a confusion matrix to assess diagnostic
-   performance across all four conditions.
+3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and intensity jittering to improve model generalization.
+5. **Stratified evaluation**: Report per-class precision, recall, F1-score, and a confusion matrix to assess diagnostic performance across all four conditions.
 
 #### 📚 Citation
 

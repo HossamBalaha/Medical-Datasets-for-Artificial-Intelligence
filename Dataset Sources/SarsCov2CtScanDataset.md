@@ -10,17 +10,17 @@ large dataset of real patients CT scans for SARS-CoV-2 identification. medRxiv.
 | ** Source**             | https://www.kaggle.com/datasets/plameneduardo/sarscov2-ctscan-dataset |
 | **🫁 Target Organ**     | Lungs / Chest                                                         |
 | **📅 Last Accessed**    | August 05, 2026                                                       |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                              |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                             |
 | **📐 Image Size**       | Variable (CT slices)                                                  |
 | **📁 Data Format**      | Images (PNG)                                                          |
-| **👥 Demographics**     | ❌ Not included (de-identified patient data from Sao Paulo, Brazil)   |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)               |
+| **👥 Demographics**     | ❌ Not included (de-identified patient data from Sao Paulo, Brazil)    |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)                |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                         |
 |-------------------------|-------------------------------------------------|
-| **🖼️ Total Images**     | 2,482 CT scans (1,252 Positive, 1,230 Negative) |
+| **🖼️ Total Images**    | 2,482 CT scans (1,252 Positive, 1,230 Negative) |
 | **🔬 Imaging Modality** | Computed Tomography (CT)                        |
 | **📦 Total Size**       | ~242.23 MB                                      |
 | **📦 Data Sources**     | Hospitals in Sao Paulo, Brazil                  |
@@ -50,11 +50,9 @@ large dataset of real patients CT scans for SARS-CoV-2 identification. medRxiv.
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Volume Reconstruction **(Optional): Group 2D slices by patient ID if 3D CNNs or RNNs are to be utilized.
-2. **Lung Segmentation**: Apply a pre-trained lung segmentation model to isolate the lung parenchyma and remove
-   surrounding tissue/bone.
+2. **Lung Segmentation**: Apply a pre-trained lung segmentation model to isolate the lung parenchyma and remove surrounding tissue/bone.
 3. **Standardization**: Resize slices to a fixed resolution (e.g., 224x224 or 512x512).
-4. **Normalization**: Apply Hounsfield Unit (HU) windowing (e.g., lung window: -1000 to 400 HU) if raw DICOM data is
-   available, or standard min-max scaling for PNGs.
+4. **Normalization**: Apply Hounsfield Unit (HU) windowing (e.g., lung window: -1000 to 400 HU) if raw DICOM data is available, or standard min-max scaling for PNGs.
 5. **Augmentation**: Utilize elastic deformations and random rotations to simulate varying patient positioning.
 
 #### Citation

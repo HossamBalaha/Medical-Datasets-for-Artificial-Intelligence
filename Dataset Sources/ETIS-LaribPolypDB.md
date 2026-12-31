@@ -14,14 +14,14 @@ WCE images for early diagnosis of colorectal cancer. *International Journal of C
 | **🎯 Supported Tasks**  | 🎭 Semantic Segmentation                                            |
 | **📐 Image Size**       | Variable (typically ~1000 × 1000 pixels)                            |
 | **📁 Data Format**      | PNG (.png) for both original images and ground truth masks          |
-| **👥 Demographics**     | ❌ Not included (de-identified clinical colonoscopy frames)         |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)             |
+| **👥 Demographics**     | ❌ Not included (de-identified clinical colonoscopy frames)          |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)              |
 
 #### 📊 Dataset Composition
 
 | Category                  | Details                                  |
 |---------------------------|------------------------------------------|
-| **🖼️ Total Images**       | 196 colonoscopy frames containing polyps |
+| **🖼️ Total Images**      | 196 colonoscopy frames containing polyps |
 | **🏥 Imaging Modality**   | White-light endoscopy (WLE)              |
 | **📦 Total Size**         | ~185 MB (compressed)                     |
 | **🏥 Source Institution** | Hôpital Lariboisière, Paris, France      |
@@ -30,16 +30,13 @@ WCE images for early diagnosis of colorectal cancer. *International Journal of C
 
 - **Task Type**: Binary semantic segmentation of colorectal polyps
 - **Annotation Targets**: Pixel-wise mask corresponding to the polyp region.
-- **Annotation Protocol**: Manually annotated by medical experts, known for containing particularly challenging polyps
-  (e.g., small, flat, or low-contrast lesions).
+- **Annotation Protocol**: Manually annotated by medical experts, known for containing particularly challenging polyps ( e.g., small, flat, or low-contrast lesions).
 
 #### 💡 Usage Notes
 
 - ✅ Highly regarded benchmark dataset for evaluating the robustness of polyp segmentation models on difficult cases.
-- ✅ Frequently used in cross-dataset evaluation protocols to test model generalization beyond easier datasets like
-  Kvasir-SEG.
-- 📚 Required to cite the original *International Journal of Computer Assisted Radiology and Surgery* publication when
-  using this dataset.
+- ✅ Frequently used in cross-dataset evaluation protocols to test model generalization beyond easier datasets like Kvasir-SEG.
+- 📚 Required to cite the original *International Journal of Computer Assisted Radiology and Surgery* publication when using this dataset.
 - 🔐 License: Verify specific terms on the hosting platform; typically restricted to research and educational purposes.
 
 #### ⚠️ Usage Considerations
@@ -55,10 +52,8 @@ WCE images for early diagnosis of colorectal cancer. *International Journal of C
 1. **Load directory structure**: Ingest images and corresponding masks from their respective folders.
 2. **Standardize geometry**: Resize images and masks to uniform dimensions while preserving aspect ratio.
 3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve polyp
-   boundary integrity.
-5. **Evaluation metrics**: Report Dice coefficient and Intersection over Union (IoU) as the primary segmentation
-   metrics.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering; preserve polyp boundary integrity.
+5. **Evaluation metrics**: Report Dice coefficient and Intersection over Union (IoU) as the primary segmentation metrics.
 
 #### 📚 Citation
 

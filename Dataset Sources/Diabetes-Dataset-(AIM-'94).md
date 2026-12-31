@@ -9,11 +9,11 @@
 | **🔗 Source**           | https://archive.ics.uci.edu/dataset/34/diabetes |
 | **🩸 Target Organ**     | Blood / Metabolic                               |
 | **📅 Last Accessed**    | June 30, 2026                                   |
-| **🎯 Supported Tasks**  | 📊 Time-Series Analysis, 🏷️ Classification      |
+| **🎯 Supported Tasks**  | 📊 Time-Series Analysis, 🏷️ Classification     |
 | **📐 Image Size**       | N/A (Tabular time-series data)                  |
 | **📁 Data Format**      | TXT / CSV                                       |
-| **👥 Demographics**     | ❌ Not specified                                |
-| **🔄 Train/Test Split** | ❌ Not provided (Single patient record)         |
+| **👥 Demographics**     | ❌ Not specified                                 |
+| **🔄 Train/Test Split** | ❌ Not provided (Single patient record)          |
 
 #### 📊 Dataset Composition
 
@@ -79,3 +79,4 @@ If you use this dataset, please cite:
 ```
 
 ---
+

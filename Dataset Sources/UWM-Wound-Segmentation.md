@@ -5,15 +5,15 @@ Yu, Z. (2020). Fully Automatic Wound Segmentation with Deep Convolutional Neural
 10:21897.
 [🔝 Back to Summary](https://HossamBalaha.github.io/Medical-Datasets-for-Artificial-Intelligence/)
 
-| Metadata                | Details                                                 |
-|-------------------------|---------------------------------------------------------|
-| **📛 Title**            | UWM Wound Segmentation                                  |
-| **🔗 Source**           | https://github.com/uwm-bigdata/wound-segmentation/      |
-| **🩹 Target Organ**     | Skin                                                    |
-| **📅 Last Accessed**    | August 14, 2026                                         |
-| **🎯 Supported Tasks**  | 🎭 Semantic Segmentation                                |
-| **📐 Image Size**       | Variable (cropped and zero-padded natural images)       |
-| **📁 Data Format**      | JPEG/PNG (images), JSON/Mask (segmentation)             |
+| Metadata                | Details                                                |
+|-------------------------|--------------------------------------------------------|
+| **📛 Title**            | UWM Wound Segmentation                                 |
+| **🔗 Source**           | https://github.com/uwm-bigdata/wound-segmentation/     |
+| **🩹 Target Organ**    | Skin                                                   |
+| **📅 Last Accessed**    | August 14, 2026                                        |
+| **🎯 Supported Tasks**  | 🎭 Semantic Segmentation                               |
+| **📐 Image Size**       | Variable (cropped and zero-padded natural images)      |
+| **📁 Data Format**      | JPEG/PNG (images), JSON/Mask (segmentation)            |
 | **👥 Demographics**     | ❌ Not included (de-identified clinical images)         |
 | **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended) |
 
@@ -21,7 +21,7 @@ Yu, Z. (2020). Fully Automatic Wound Segmentation with Deep Convolutional Neural
 
 | Category                | Details                                                            |
 |-------------------------|--------------------------------------------------------------------|
-| **🖼️ Total Images**     | Variable (built by UWM lab and AZH Wound and Vascular Center)      |
+| **🖼️ Total Images**    | Variable (built by UWM lab and AZH Wound and Vascular Center)      |
 | **🏥 Imaging Modality** | Clinical Photography (natural images in clinical settings)         |
 | **📦 Total Size**       | Variable                                                           |
 | **🏥 Source**           | Advancing the Zenith of Healthcare (AZH) Wound and Vascular Center |
@@ -34,8 +34,7 @@ Yu, Z. (2020). Fully Automatic Wound Segmentation with Deep Convolutional Neural
 
 #### 💡 Usage Notes
 
-- ✅ Suitable for benchmarking deep learning models (U-Net, MobileNetV2, Mask-RCNN, SegNet, VGG16) for wound area
-  segmentation.
+- ✅ Suitable for benchmarking deep learning models (U-Net, MobileNetV2, Mask-RCNN, SegNet, VGG16) for wound area segmentation.
 - ✅ Preprocessed with cropping and zero-padding to standardize input for clinical setting images.
 - ✅ Expert-annotated by wound care professionals ensuring high label reliability.
 - 📚 Required to cite the original *Scientific Reports* publication when using this dataset.
@@ -54,8 +53,7 @@ Yu, Z. (2020). Fully Automatic Wound Segmentation with Deep Convolutional Neural
 1. **Load directory structure**: Ingest images and corresponding segmentation masks.
 2. **Standardize input format**: Resize images and masks to a consistent dimension (e.g., 256x256 or 512x512).
 3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide statistics.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and color jittering to simulate varied clinical
-   lighting.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and color jittering to simulate varied clinical lighting.
 5. **Stratified evaluation**: Report Dice coefficient and Intersection over Union (IoU) for segmentation performance.
 
 #### 📚 Citation

@@ -28,428 +28,116 @@ const SiteMeta = {
 // The theme registry: one entry per CSS variable block — the picker, the quick
 // menu, and the settings rows all read THIS list, so a theme joins everywhere at once.
 const ThemeRegistry = [
-  {
-    "Id": "modern-light",
-    "Name": "Clinical Light",
-    "Kind": "light",
-    "Swatch": "linear-gradient(135deg, #0d9488 0%, #2563eb 100%)"
-  },
-  {
-    "Id": "modern-dark",
-    "Name": "Clinical Dark",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #0d222c 0%, #2dd4bf 100%)"
-  },
-  {
-    "Id": "solarized-light",
-    "Name": "Clinic Paper",
-    "Kind": "light",
-    "Swatch": "linear-gradient(135deg, #faf6ec 0%, #0f766e 100%)"
-  },
-  {
-    "Id": "solarized-dark",
-    "Name": "Night Ward",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #031a21 0%, #22d3ee 100%)"
-  },
-  {
-    "Id": "monokai",
-    "Name": "Scrub Green",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #0b2b21 0%, #10b981 100%)"
-  },
-  {
-    "Id": "github-dark",
-    "Name": "Radiology Dark",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #0a141e 0%, #38bdf8 100%)"
-  },
-  {"Id": "nord", "Name": "ICU Frost", "Kind": "dark", "Swatch": "linear-gradient(135deg, #2e3440 0%, #8fbcbb 100%)"},
-  {
-    "Id": "dracula",
-    "Name": "Anesthesia",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #161328 0%, #a5b4fc 100%)"
-  },
-  {
-    "Id": "cyberpunk",
-    "Name": "Telemetry Neon",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #020817 0%, #22d3ee 100%)"
-  },
-  {
-    "Id": "retro-arcade",
-    "Name": "Vitals Amber",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #171106 0%, #f59e0b 100%)"
-  },
-  {
-    "Id": "high-contrast-light",
-    "Name": "Chart Paper",
-    "Kind": "light",
-    "Swatch": "linear-gradient(135deg, #ffffff 0%, #0000cc 100%)"
-  },
-  {
-    "Id": "high-contrast-dark",
-    "Name": "Ink Contrast",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #000000 0%, #8ab4ff 100%)"
-  },
-  {
-    "Id": "hospital-white",
-    "Name": "Hospital White",
-    "Kind": "light",
-    "Swatch": "linear-gradient(135deg, #ffffff 0%, #0f766e 100%)"
-  },
-  {
-    "Id": "clinic-mint",
-    "Name": "Clinic Mint",
-    "Kind": "light",
-    "Swatch": "linear-gradient(135deg, #e8f8f2 0%, #0d9488 100%)"
-  },
-  {
-    "Id": "breast-care-pink",
-    "Name": "Breast Care Pink",
-    "Kind": "light",
-    "Swatch": "linear-gradient(135deg, #fde9f1 0%, #db2777 100%)"
-  },
-  {
-    "Id": "pediatric-ward",
-    "Name": "Pediatric Ward",
-    "Kind": "light",
-    "Swatch": "linear-gradient(135deg, #eef4ff 0%, #7c3aed 100%)"
-  },
-  {
-    "Id": "oncology-night",
-    "Name": "Oncology Ward",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #26102a 0%, #c084fc 100%)"
-  },
-  {
-    "Id": "emergency-bay",
-    "Name": "Emergency Bay",
-    "Kind": "dark",
-    "Swatch": "linear-gradient(135deg, #2b0a0e 0%, #ef4444 100%)"
-  }
+  { "Id": "modern-light", "Name": "Clinical Light", "Kind": "light", "Swatch": "linear-gradient(135deg, #0d9488 0%, #2563eb 100%)" },
+  { "Id": "modern-dark", "Name": "Clinical Dark", "Kind": "dark", "Swatch": "linear-gradient(135deg, #0d222c 0%, #2dd4bf 100%)" },
+  { "Id": "solarized-light", "Name": "Clinic Paper", "Kind": "light", "Swatch": "linear-gradient(135deg, #faf6ec 0%, #0f766e 100%)" },
+  { "Id": "solarized-dark", "Name": "Night Ward", "Kind": "dark", "Swatch": "linear-gradient(135deg, #031a21 0%, #22d3ee 100%)" },
+  { "Id": "monokai", "Name": "Scrub Green", "Kind": "dark", "Swatch": "linear-gradient(135deg, #0b2b21 0%, #10b981 100%)" },
+  { "Id": "github-dark", "Name": "Radiology Dark", "Kind": "dark", "Swatch": "linear-gradient(135deg, #0a141e 0%, #38bdf8 100%)" },
+  { "Id": "nord", "Name": "ICU Frost", "Kind": "dark", "Swatch": "linear-gradient(135deg, #2e3440 0%, #8fbcbb 100%)" },
+  { "Id": "dracula", "Name": "Anesthesia", "Kind": "dark", "Swatch": "linear-gradient(135deg, #161328 0%, #a5b4fc 100%)" },
+  { "Id": "cyberpunk", "Name": "Telemetry Neon", "Kind": "dark", "Swatch": "linear-gradient(135deg, #020817 0%, #22d3ee 100%)" },
+  { "Id": "retro-arcade", "Name": "Vitals Amber", "Kind": "dark", "Swatch": "linear-gradient(135deg, #171106 0%, #f59e0b 100%)" },
+  { "Id": "high-contrast-light", "Name": "Chart Paper", "Kind": "light", "Swatch": "linear-gradient(135deg, #ffffff 0%, #0000cc 100%)" },
+  { "Id": "high-contrast-dark", "Name": "Ink Contrast", "Kind": "dark", "Swatch": "linear-gradient(135deg, #000000 0%, #8ab4ff 100%)" },
+  { "Id": "hospital-white", "Name": "Hospital White", "Kind": "light", "Swatch": "linear-gradient(135deg, #ffffff 0%, #0f766e 100%)" },
+  { "Id": "clinic-mint", "Name": "Clinic Mint", "Kind": "light", "Swatch": "linear-gradient(135deg, #e8f8f2 0%, #0d9488 100%)" },
+  { "Id": "breast-care-pink", "Name": "Breast Care Pink", "Kind": "light", "Swatch": "linear-gradient(135deg, #fde9f1 0%, #db2777 100%)" },
+  { "Id": "pediatric-ward", "Name": "Pediatric Ward", "Kind": "light", "Swatch": "linear-gradient(135deg, #eef4ff 0%, #7c3aed 100%)" },
+  { "Id": "oncology-night", "Name": "Oncology Ward", "Kind": "dark", "Swatch": "linear-gradient(135deg, #26102a 0%, #c084fc 100%)" },
+  { "Id": "emergency-bay", "Name": "Emergency Bay", "Kind": "dark", "Swatch": "linear-gradient(135deg, #2b0a0e 0%, #ef4444 100%)" }
 ];
 
 // The author's featured projects promoted inside the catalog's About view.
 const FeaturedProjects = [
-  {
-    "Name": "Advanced Vision Architecture Pipeline",
-    "Url": "https://github.com/HossamBalaha/Advanced-Vision-Architecture-Classification-and-Analysis-Pipeline",
-    "Pitch": "A production-grade PyTorch pipeline covering 30+ vision architectures (ViTs, CNNs, KANs, hybrids) with an explainable-AI suite."
-  },
-  {
-    "Name": "HMB Helpers Package",
-    "Url": "https://github.com/HossamBalaha/HMB-Helpers-Package",
-    "Pitch": "Tested Python utility modules that speed up research in computer vision, deep learning, and text analytics (PyTorch and TensorFlow)."
-  },
-  {
-    "Name": "AnatoLab",
-    "Url": "https://github.com/HossamBalaha/AnatoLab",
-    "Pitch": "An anatomy and physiology study environment with real-body 3D, live labs, quiz modes, and a classroom, for browser and desktop."
-  },
-  {
-    "Name": "HViT Medical",
-    "Url": "https://github.com/HossamBalaha/HViT-Medical",
-    "Pitch": "The code for the HViT medical imaging paper — hierarchical vision transformers with explainability for clinical images."
-  },
-  {
-    "Name": "HMBD v1",
-    "Url": "https://github.com/HossamBalaha/HMBD-v1",
-    "Pitch": "An Arabic historical handwritten text dataset built for recognition and analysis research."
-  }
+  { "Name": "Advanced Vision Architecture Pipeline", "Url": "https://github.com/HossamBalaha/Advanced-Vision-Architecture-Classification-and-Analysis-Pipeline", "Pitch": "A production-grade PyTorch pipeline covering 30+ vision architectures (ViTs, CNNs, KANs, hybrids) with an explainable-AI suite." },
+  { "Name": "HMB Helpers Package", "Url": "https://github.com/HossamBalaha/HMB-Helpers-Package", "Pitch": "Tested Python utility modules that speed up research in computer vision, deep learning, and text analytics (PyTorch and TensorFlow)." },
+  { "Name": "AnatoLab", "Url": "https://github.com/HossamBalaha/AnatoLab", "Pitch": "An anatomy and physiology study environment with real-body 3D, live labs, quiz modes, and a classroom, for browser and desktop." },
+  { "Name": "HViT Medical", "Url": "https://github.com/HossamBalaha/HViT-Medical", "Pitch": "The code for the HViT medical imaging paper — hierarchical vision transformers with explainability for clinical images." },
+  { "Name": "HMBD v1", "Url": "https://github.com/HossamBalaha/HMBD-v1", "Pitch": "An Arabic historical handwritten text dataset built for recognition and analysis research." }
 ];
 
 // The keyboard shortcuts the catalog ships, shown in the settings and the palette footer.
 const ShortcutsList = [
-  {"Keys": "Ctrl + K", "Action": "Open the command palette"},
-  {"Keys": "/", "Action": "Focus the search field"},
-  {"Keys": "Esc", "Action": "Close the topmost layer (palette, dialog, or menu)"},
-  {"Keys": "Arrow Keys", "Action": "Move within menus, lists, and palette results"},
-  {"Keys": "Enter", "Action": "Open the focused row, item, or command"},
-  {"Keys": "?", "Action": "Open the keyboard shortcuts reference"},
-  {"Keys": "T", "Action": "Cycle between the light and dark themes"}
+  { "Keys": "Ctrl + K", "Action": "Open the command palette" },
+  { "Keys": "/", "Action": "Focus the search field" },
+  { "Keys": "Esc", "Action": "Close the topmost layer (palette, dialog, or menu)" },
+  { "Keys": "Arrow Keys", "Action": "Move within menus, lists, and palette results" },
+  { "Keys": "Enter", "Action": "Open the focused row, item, or command" },
+  { "Keys": "?", "Action": "Open the keyboard shortcuts reference" },
+  { "Keys": "T", "Action": "Cycle between the light and dark themes" }
 ];
 
 // The settings schema: every row that appears in the dialog, its tab, its
 // control shape, its options, and its default — the flat search and the
 // import/export validation all read THIS table.
 const SettingsSchema = [
-  {
-    "Id": "Theme",
-    "Tab": "Appearance",
-    "Name": "Interface theme",
-    "Hint": "The color palette of every surface; System follows the OS preference.",
-    "Control": "theme",
-    "Default": "modern-light"
-  },
-  {
-    "Id": "TextScale",
-    "Tab": "Appearance",
-    "Name": "Text size",
-    "Hint": "Make the whole interface smaller or larger, from 90% up to 130%.",
-    "Control": "select",
-    "Options": [{"Value": "90", "Label": "90%"}, {"Value": "100", "Label": "100% (default)"}, {
-      "Value": "110",
-      "Label": "110%"
-    }, {"Value": "125", "Label": "125%"}, {"Value": "130", "Label": "130%"}],
-    "Default": "100"
-  },
-  {
-    "Id": "Density",
-    "Tab": "Appearance",
-    "Name": "Layout density",
-    "Hint": "Comfortable spacing, or a compact layout that fits more rows on screen.",
-    "Control": "select",
-    "Options": [{"Value": "comfortable", "Label": "Comfortable (default)"}, {"Value": "compact", "Label": "Compact"}],
-    "Default": "comfortable"
-  },
-  {
-    "Id": "ShowEmojiIcons",
-    "Tab": "Appearance",
-    "Name": "Show emoji icons",
-    "Hint": "Show the small emoji icons (anatomy, modality, format) beside the labels — off gives a plain, text-only look.",
-    "Control": "switch",
-    "Default": true
-  },
-  {
-    "Id": "A11yHighContrast",
-    "Tab": "Accessibility",
-    "Name": "High contrast",
-    "Hint": "Stronger borders and darker text everywhere, for easier reading.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yVisibleFocus",
-    "Tab": "Accessibility",
-    "Name": "Enhanced focus outline",
-    "Hint": "Show a thicker focus ring on every control while navigating by keyboard.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yReduceMotion",
-    "Tab": "Accessibility",
-    "Name": "Reduce motion",
-    "Hint": "Turn off animations and transitions. The system-level preference is honored automatically.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yReduceTransparency",
-    "Tab": "Accessibility",
-    "Name": "Reduce transparency",
-    "Hint": "Render every translucent surface solid — no see-through panels.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yUnderlineLinks",
-    "Tab": "Accessibility",
-    "Name": "Underline links",
-    "Hint": "Add a clear underline to every hyperlink so the links stand out.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yReadableSpacing",
-    "Tab": "Accessibility",
-    "Name": "Readable spacing",
-    "Hint": "Relax the line height and word spacing for easier reading.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yDyslexiaFont",
-    "Tab": "Accessibility",
-    "Name": "Dyslexia-friendly font",
-    "Hint": "Switch to a hyperlegible font stack with wider letter spacing.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yMuteColors",
-    "Tab": "Accessibility",
-    "Name": "Mute colors",
-    "Hint": "Desaturate every surface for a calmer, low-stimulation palette.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yColorBlindPalette",
-    "Tab": "Accessibility",
-    "Name": "Color-blind safe palette",
-    "Hint": "Swap the red/green status colors for a blue/orange color-blind-safe pair.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yLargeTargets",
-    "Tab": "Accessibility",
-    "Name": "Large click targets",
-    "Hint": "Grow every interactive control to at least 44 pixels, easier to tap and click.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yAlignedNumbers",
-    "Tab": "Accessibility",
-    "Name": "Aligned numbers",
-    "Hint": "Align the numeric columns with tabular figures for easier comparison.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "A11yScreenReaderMode",
-    "Tab": "Accessibility",
-    "Name": "Screen reader descriptions",
-    "Hint": "Add extra helper descriptions to the controls for assistive technology.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "DefaultView",
-    "Tab": "Table and Data",
-    "Name": "Default view",
-    "Hint": "The layout the catalog opens with — the card grid, the mini grid, the compact list, the organ or task groups, or the table.",
-    "Control": "select",
-    "Options": [{"Value": "cards", "Label": "Cards (default)"}, {
-      "Value": "mini",
-      "Label": "Mini cards"
-    }, {"Value": "compact", "Label": "Compact list"}, {"Value": "organ", "Label": "Grouped by organ"}, {
-      "Value": "task",
-      "Label": "Grouped by task"
-    }, {"Value": "host", "Label": "Grouped by host"}, {"Value": "az", "Label": "A–Z index"}, {
-      "Value": "table",
-      "Label": "Table"
-    }],
-    "Default": "cards"
-  },
-  {
-    "Id": "PageSize",
-    "Tab": "Table and Data",
-    "Name": "Rows per page",
-    "Hint": "How many datasets one table page shows (15 by default).",
-    "Control": "select",
-    "Options": [{"Value": "15", "Label": "15 rows"}, {"Value": "25", "Label": "25 rows"}, {
-      "Value": "50",
-      "Label": "50 rows"
-    }, {"Value": "100", "Label": "100 rows"}, {"Value": "1000", "Label": "All rows"}],
-    "Default": "15"
-  },
-  {
-    "Id": "DefaultSort",
-    "Tab": "Table and Data",
-    "Name": "Default sort",
-    "Hint": "The ordering applied when the catalog loads.",
-    "Control": "select",
-    "Options": [{"Value": "name-asc", "Label": "Name, A to Z"}, {
-      "Value": "name-desc",
-      "Label": "Name, Z to A"
-    }, {"Value": "accessed-desc", "Label": "Last accessed, newest first"}, {
-      "Value": "accessed-asc",
-      "Label": "Last accessed, oldest first"
-    }, {"Value": "organ-asc", "Label": "Anatomy, A to Z"}, {"Value": "modality-asc", "Label": "Modality, A to Z"}],
-    "Default": "name-asc"
-  },
-  {
-    "Id": "StickyHeader",
-    "Tab": "Table and Data",
-    "Name": "Sticky table header",
-    "Hint": "Keep the column headers visible while the table scrolls.",
-    "Control": "switch",
-    "Default": true
-  },
-  {
-    "Id": "HighlightMatches",
-    "Tab": "Behavior",
-    "Name": "Highlight search matches",
-    "Hint": "Mark the matched search terms inside the table rows.",
-    "Control": "switch",
-    "Default": true
-  },
-  {
-    "Id": "RememberFilters",
-    "Tab": "Behavior",
-    "Name": "Remember filters between visits",
-    "Hint": "Restore the search, facets, and sort from the URL when the catalog reopens.",
-    "Control": "switch",
-    "Default": true
-  },
-  {
-    "Id": "ConfirmReset",
-    "Tab": "Behavior",
-    "Name": "Confirm before clearing filters",
-    "Hint": "Ask before a reset removes an active filter set.",
-    "Control": "switch",
-    "Default": false
-  },
-  {
-    "Id": "OpenInNewTab",
-    "Tab": "Behavior",
-    "Name": "Open dataset pages in a new tab",
-    "Hint": "Open the full dataset pages and source links in a new tab instead of the current one.",
-    "Control": "switch",
-    "Default": true
-  }
+  { "Id": "Theme", "Tab": "Appearance", "Name": "Interface theme", "Hint": "The color palette of every surface; System follows the OS preference.", "Control": "theme", "Default": "modern-light" },
+  { "Id": "TextScale", "Tab": "Appearance", "Name": "Text size", "Hint": "Make the whole interface smaller or larger, from 90% up to 130%.", "Control": "select", "Options": [{ "Value": "90", "Label": "90%" }, { "Value": "100", "Label": "100% (default)" }, { "Value": "110", "Label": "110%" }, { "Value": "125", "Label": "125%" }, { "Value": "130", "Label": "130%" }], "Default": "100" },
+  { "Id": "Density", "Tab": "Appearance", "Name": "Layout density", "Hint": "Comfortable spacing, or a compact layout that fits more rows on screen.", "Control": "select", "Options": [{ "Value": "comfortable", "Label": "Comfortable (default)" }, { "Value": "compact", "Label": "Compact" }], "Default": "comfortable" },
+  { "Id": "ShowEmojiIcons", "Tab": "Appearance", "Name": "Show emoji icons", "Hint": "Show the small emoji icons (anatomy, modality, format) beside the labels — off gives a plain, text-only look.", "Control": "switch", "Default": true },
+  { "Id": "A11yHighContrast", "Tab": "Accessibility", "Name": "High contrast", "Hint": "Stronger borders and darker text everywhere, for easier reading.", "Control": "switch", "Default": false },
+  { "Id": "A11yVisibleFocus", "Tab": "Accessibility", "Name": "Enhanced focus outline", "Hint": "Show a thicker focus ring on every control while navigating by keyboard.", "Control": "switch", "Default": false },
+  { "Id": "A11yReduceMotion", "Tab": "Accessibility", "Name": "Reduce motion", "Hint": "Turn off animations and transitions. The system-level preference is honored automatically.", "Control": "switch", "Default": false },
+  { "Id": "A11yReduceTransparency", "Tab": "Accessibility", "Name": "Reduce transparency", "Hint": "Render every translucent surface solid — no see-through panels.", "Control": "switch", "Default": false },
+  { "Id": "A11yUnderlineLinks", "Tab": "Accessibility", "Name": "Underline links", "Hint": "Add a clear underline to every hyperlink so the links stand out.", "Control": "switch", "Default": false },
+  { "Id": "A11yReadableSpacing", "Tab": "Accessibility", "Name": "Readable spacing", "Hint": "Relax the line height and word spacing for easier reading.", "Control": "switch", "Default": false },
+  { "Id": "A11yDyslexiaFont", "Tab": "Accessibility", "Name": "Dyslexia-friendly font", "Hint": "Switch to a hyperlegible font stack with wider letter spacing.", "Control": "switch", "Default": false },
+  { "Id": "A11yMuteColors", "Tab": "Accessibility", "Name": "Mute colors", "Hint": "Desaturate every surface for a calmer, low-stimulation palette.", "Control": "switch", "Default": false },
+  { "Id": "A11yColorBlindPalette", "Tab": "Accessibility", "Name": "Color-blind safe palette", "Hint": "Swap the red/green status colors for a blue/orange color-blind-safe pair.", "Control": "switch", "Default": false },
+  { "Id": "A11yLargeTargets", "Tab": "Accessibility", "Name": "Large click targets", "Hint": "Grow every interactive control to at least 44 pixels, easier to tap and click.", "Control": "switch", "Default": false },
+  { "Id": "A11yAlignedNumbers", "Tab": "Accessibility", "Name": "Aligned numbers", "Hint": "Align the numeric columns with tabular figures for easier comparison.", "Control": "switch", "Default": false },
+  { "Id": "A11yScreenReaderMode", "Tab": "Accessibility", "Name": "Screen reader descriptions", "Hint": "Add extra helper descriptions to the controls for assistive technology.", "Control": "switch", "Default": false },
+  { "Id": "DefaultView", "Tab": "Table and Data", "Name": "Default view", "Hint": "The layout the catalog opens with — the card grid, the mini grid, the compact list, the organ or task groups, or the table.", "Control": "select", "Options": [{ "Value": "cards", "Label": "Cards (default)" }, { "Value": "mini", "Label": "Mini cards" }, { "Value": "compact", "Label": "Compact list" }, { "Value": "organ", "Label": "Grouped by organ" }, { "Value": "task", "Label": "Grouped by task" }, { "Value": "host", "Label": "Grouped by host" }, { "Value": "az", "Label": "A–Z index" }, { "Value": "table", "Label": "Table" }], "Default": "cards" },
+  { "Id": "PageSize", "Tab": "Table and Data", "Name": "Rows per page", "Hint": "How many datasets one table page shows (15 by default).", "Control": "select", "Options": [{ "Value": "15", "Label": "15 rows" }, { "Value": "25", "Label": "25 rows" }, { "Value": "50", "Label": "50 rows" }, { "Value": "100", "Label": "100 rows" }, { "Value": "1000", "Label": "All rows" }], "Default": "15" },
+  { "Id": "DefaultSort", "Tab": "Table and Data", "Name": "Default sort", "Hint": "The ordering applied when the catalog loads.", "Control": "select", "Options": [{ "Value": "name-asc", "Label": "Name, A to Z" }, { "Value": "name-desc", "Label": "Name, Z to A" }, { "Value": "accessed-desc", "Label": "Last accessed, newest first" }, { "Value": "accessed-asc", "Label": "Last accessed, oldest first" }, { "Value": "organ-asc", "Label": "Anatomy, A to Z" }, { "Value": "modality-asc", "Label": "Modality, A to Z" }], "Default": "name-asc" },
+  { "Id": "StickyHeader", "Tab": "Table and Data", "Name": "Sticky table header", "Hint": "Keep the column headers visible while the table scrolls.", "Control": "switch", "Default": true },
+  { "Id": "HighlightMatches", "Tab": "Behavior", "Name": "Highlight search matches", "Hint": "Mark the matched search terms inside the table rows.", "Control": "switch", "Default": true },
+  { "Id": "RememberFilters", "Tab": "Behavior", "Name": "Remember filters between visits", "Hint": "Restore the search, facets, and sort from the URL when the catalog reopens.", "Control": "switch", "Default": true },
+  { "Id": "ConfirmReset", "Tab": "Behavior", "Name": "Confirm before clearing filters", "Hint": "Ask before a reset removes an active filter set.", "Control": "switch", "Default": false },
+  { "Id": "OpenInNewTab", "Tab": "Behavior", "Name": "Open dataset pages in a new tab", "Hint": "Open the full dataset pages and source links in a new tab instead of the current one.", "Control": "switch", "Default": true }
 ];
 
 // The settings tab definitions in rail order.
 const SettingsTabs = [
-  {"Id": "Appearance", "Icon": "🎨", "Name": "Appearance"},
-  {"Id": "Accessibility", "Icon": "♿", "Name": "Accessibility"},
-  {"Id": "Table and Data", "Icon": "🗂️", "Name": "Table and Data"},
-  {"Id": "Behavior", "Icon": "⚙️", "Name": "Behavior"},
-  {"Id": "Shortcuts", "Icon": "⌨️", "Name": "Shortcuts"},
-  {"Id": "About", "Icon": "ℹ️", "Name": "About"}
+  { "Id": "Appearance", "Icon": "🎨", "Name": "Appearance" },
+  { "Id": "Accessibility", "Icon": "♿", "Name": "Accessibility" },
+  { "Id": "Table and Data", "Icon": "🗂️", "Name": "Table and Data" },
+  { "Id": "Behavior", "Icon": "⚙️", "Name": "Behavior" },
+  { "Id": "Shortcuts", "Icon": "⌨️", "Name": "Shortcuts" },
+  { "Id": "About", "Icon": "ℹ️", "Name": "About" }
 ];
 
 // The facet group definitions: the data field each group filters on.
 const FacetGroups = [
-  {"Id": "Tasks", "Title": "Tasks", "Field": "Tasks", "Icon": "🎯"},
-  {"Id": "Modalities", "Title": "Modalities", "Field": "ModalityLabel", "Icon": "📡"},
-  {"Id": "Anatomy", "Title": "Anatomy and Organs", "Field": "AnatomyLabel", "Icon": "🫀"},
-  {"Id": "ClassTypes", "Title": "Class Structure", "Field": "ClassType", "Icon": "🏷️"},
-  {"Id": "Hosts", "Title": "Source Hosts", "Field": "SourceHost", "Icon": "🔗"}
+  { "Id": "Tasks", "Title": "Tasks", "Field": "Tasks", "Icon": "🎯" },
+  { "Id": "Modalities", "Title": "Modalities", "Field": "ModalityLabel", "Icon": "📡" },
+  { "Id": "Anatomy", "Title": "Anatomy and Organs", "Field": "AnatomyLabel", "Icon": "🫀" },
+  { "Id": "ClassTypes", "Title": "Class Structure", "Field": "ClassType", "Icon": "🏷️" },
+  { "Id": "Hosts", "Title": "Source Hosts", "Field": "SourceHost", "Icon": "🔗" }
 ];
 
 // The sortable column definitions for the table header.
 const SortColumns = [
-  {"Id": "name", "Label": "Dataset", "Field": "CatalogName"},
-  {"Id": "organ", "Label": "Anatomy", "Field": "AnatomyLabel"},
-  {"Id": "modality", "Label": "Modality", "Field": "ModalityLabel"},
-  {"Id": "classes", "Label": "Classes", "Field": "ClassType"},
-  {"Id": "accessed", "Label": "Last Accessed", "Field": "AccessedDate"}
+  { "Id": "name", "Label": "Dataset", "Field": "CatalogName" },
+  { "Id": "organ", "Label": "Anatomy", "Field": "AnatomyLabel" },
+  { "Id": "modality", "Label": "Modality", "Field": "ModalityLabel" },
+  { "Id": "classes", "Label": "Classes", "Field": "ClassType" },
+  { "Id": "accessed", "Label": "Last Accessed", "Field": "AccessedDate" }
 ];
 
 // The toggleable column inventory (the Dataset column always stays).
 const OptionalColumns = [
-  {"Id": "Index", "Label": "#"},
-  {"Id": "Anatomy", "Label": "Anatomy"},
-  {"Id": "Modality", "Label": "Modality"},
-  {"Id": "Tasks", "Label": "Tasks"},
-  {"Id": "Classes", "Label": "Classes"},
-  {"Id": "Accessed", "Label": "Last Accessed"}
+  { "Id": "Index", "Label": "#" },
+  { "Id": "Anatomy", "Label": "Anatomy" },
+  { "Id": "Modality", "Label": "Modality" },
+  { "Id": "Tasks", "Label": "Tasks" },
+  { "Id": "Classes", "Label": "Classes" },
+  { "Id": "Accessed", "Label": "Last Accessed" }
 ];
 
 // The month name map for parsing the catalog's access dates.
-const MonthNames = {
-  "January": 0,
-  "February": 1,
-  "March": 2,
-  "April": 3,
-  "May": 4,
-  "June": 5,
-  "July": 6,
-  "August": 7,
-  "September": 8,
-  "October": 9,
-  "November": 10,
-  "December": 11
-};
+const MonthNames = { "January": 0, "February": 1, "March": 2, "April": 3, "May": 4, "June": 5, "July": 6, "August": 7, "September": 8, "October": 9, "November": 10, "December": 11 };
 
 // The storage keys the application owns.
 const StorageKeys = {
@@ -602,7 +290,7 @@ function ShowToast(message, isError) {
 // Trigger a browser download for a generated text file.
 function DownloadTextFile(fileName, content, mimeType) {
   // Build the blob and object URL.
-  const blob = new Blob([content], {"type": mimeType + ";charset=utf-8"});
+  const blob = new Blob([content], { "type": mimeType + ";charset=utf-8" });
   const url = URL.createObjectURL(blob);
   // Trigger the download through a temporary anchor.
   const anchor = document.createElement("a");
@@ -871,7 +559,7 @@ function WireBackToTop() {
     return;
   }
   // The click scrolls the main page to the top.
-  backToTop.addEventListener("click", () => window.scrollTo({"top": 0, "behavior": "smooth"}));
+  backToTop.addEventListener("click", () => window.scrollTo({ "top": 0, "behavior": "smooth" }));
   // The scroll listener reacts only to the main page scroll, debounced through a frame.
   let scrollTick = false;
   window.addEventListener("scroll", () => {
@@ -885,5 +573,5 @@ function WireBackToTop() {
       backToTop.classList.toggle("is-visible", scrolled > 300);
       scrollTick = false;
     });
-  }, {"passive": true});
+  }, { "passive": true });
 }

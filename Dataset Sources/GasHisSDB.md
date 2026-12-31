@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://figshare.com/articles/dataset/GasHisSDB/15066147  |
 | **🩺 Target Organ**     | Gastrointestinal Tract (Stomach)                          |
 | **📅 Last Accessed**    | September 11, 2026                                        |
-| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                              |
+| **🎯 Supported Tasks**  | 🏷️ Multiclass Classification                             |
 | **📐 Image Size**       | 160×160, 120×120, and 80×80 pixels (sub-size patches)     |
 | **📁 Data Format**      | Image patches (RAR archive)                               |
-| **👥 Demographics**     | ❌ Not included                                           |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)   |
+| **👥 Demographics**     | ❌ Not included                                            |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)    |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                                 |
 |-------------------------|---------------------------------------------------------|
-| **🖼️ Total Images**     | 245,196 histopathological image patches                 |
+| **🖼️ Total Images**    | 245,196 histopathological image patches                 |
 | **🔬 Imaging Modality** | Brightfield histopathology (H&E stained gastric tissue) |
 | **📦 Total Size**       | ~4.08 GB (compressed)                                   |
 | **🏥 Source**           | MIaMIA Group                                            |
@@ -28,15 +28,12 @@
 
 - **Task Type**: Multiclass classification of gastric histopathology sub-size images
 - **Number of Classes**: Multiple (designed to evaluate discrepancies among different image classification methods)
-- **Patch Variants**: The dataset is explicitly divided into three sub-databases based on resolution: 160×160 pixels,
-  120×120 pixels, and 80×80 pixels.
+- **Patch Variants**: The dataset is explicitly divided into three sub-databases based on resolution: 160×160 pixels, 120×120 pixels, and 80×80 pixels.
 
 #### 💡 Usage Notes
 
-- ✅ Specifically designed to evaluate and benchmark a variety of image classification methods, from classical machine
-  learning to modern CNNs and Transformer-based classifiers.
-- ✅ The multi-resolution sub-database structure enables research on the impact of image scale and resolution on
-  classification performance.
+- ✅ Specifically designed to evaluate and benchmark a variety of image classification methods, from classical machine learning to modern CNNs and Transformer-based classifiers.
+- ✅ The multi-resolution sub-database structure enables research on the impact of image scale and resolution on classification performance.
 - 📚 Required to cite the original Figshare repository when using this dataset.
 - 🔐 License: CC BY 4.0
 
@@ -52,12 +49,9 @@
 
 1. **Extract archive**: Unzip the `GasHisSDB.rar` file and select the desired resolution sub-folder.
 2. **Organize directory structure**: Arrange images into class-labeled subfolders for framework-native data loading.
-3. **Standardize input**: Confirm uniform dimensions; resize if your specific architecture requires a different input
-   size.
-4. **Color normalization**: Apply stain normalization (e.g., Macenko method) to mitigate inter-slide H&E staining
-   variability.
-5. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering to improve
-   generalization.
+3. **Standardize input**: Confirm uniform dimensions; resize if your specific architecture requires a different input size.
+4. **Color normalization**: Apply stain normalization (e.g., Macenko method) to mitigate inter-slide H&E staining variability.
+5. **Augmentation **(training only): Incorporate rotation, flipping, and mild photometric jittering to improve generalization.
 6. **Stratified evaluation**: Report per-class precision, recall, F1-score, and confusion matrices.
 
 #### 📚 Citation

@@ -9,17 +9,17 @@
 | **🔗 Source**           | https://www.kaggle.com/datasets/adnanenasser/atelectasis |
 | **🫁 Target Organ**     | Lungs / Chest                                            |
 | **📅 Last Accessed**    | August 13, 2026                                          |
-| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                 |
+| **🎯 Supported Tasks**  | 🏷️ Binary Classification                                |
 | **📐 Image Size**       | Variable                                                 |
 | **📁 Data Format**      | JPEG (.jpg)                                              |
-| **👥 Demographics**     | ❌ Not included                                          |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)  |
+| **👥 Demographics**     | ❌ Not included                                           |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)   |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                         |
 |-------------------------|-------------------------------------------------|
-| **🖼️ Total Images**     | 2,571 files                                     |
+| **🖼️ Total Images**    | 2,571 files                                     |
 | **🏥 Imaging Modality** | Radiographic X-ray (Frontal chest views)        |
 | **📦 Total Size**       | ~213.53 MB                                      |
 | **🏥 Source**           | Aggregated from public chest X-ray repositories |
@@ -33,8 +33,7 @@
 
 #### 💡 Usage Notes
 
-- ✅ Focused dataset for detecting atelectasis, a common finding in chest radiographs that can mimic or co-occur with
-  other pathologies.
+- ✅ Focused dataset for detecting atelectasis, a common finding in chest radiographs that can mimic or co-occur with other pathologies.
 - ✅ Lightweight size makes it suitable for quick experimentation and algorithmic prototyping.
 - 📚 Recommended to cite the original Kaggle repository.
 - 🔐 License: Unknown (Verify specific terms on the Kaggle dataset page before commercial use).
@@ -49,14 +48,10 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Exploratory Analysis**: Visually inspect a random sample of images to understand the quality, resolution, and
-   labeling consistency.
-2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed
-   resolution (e.g., 224x224).
-3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard
-   deviation.
-4. **Stratified splitting**: Partition the data into train, validation, and test sets, ensuring balanced representation
-   of the target class.
+1. **Exploratory Analysis**: Visually inspect a random sample of images to understand the quality, resolution, and labeling consistency.
+2. **Standardize input format**: Convert all images to a consistent color space (single-channel grayscale) and fixed resolution (e.g., 224x224).
+3. **Apply intensity normalization**: Scale pixel values to [0, 1] or standardize using dataset-wide mean and standard deviation.
+4. **Stratified splitting**: Partition the data into train, validation, and test sets, ensuring balanced representation of the target class.
 5. **Augmentation**: Incorporate rotation, flipping, and intensity jittering to improve model generalization.
 
 #### 📚 Citation

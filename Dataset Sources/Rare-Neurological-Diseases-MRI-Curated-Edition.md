@@ -54,16 +54,11 @@
 
 #### 💡 Suggested Preprocessing Pipeline
 
-1. **Load directory structure**: Utilize framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) to ingest
-   the pre-split folders.
-2. **Standardize input format**: Resize images to a fixed resolution (e.g., 224×224 or 256×256) while preserving aspect
-   ratio.
-3. **Apply intensity normalization**: Convert to grayscale or maintain RGB; scale pixel values to [0, 1] or use ImageNet
-   normalization for pretrained backbones.
-4. **Augmentation **(training only): Incorporate rotation, flipping, and mild intensity jittering to improve
-   generalization.
-5. **Stratified evaluation**: Report per-class precision, recall, F1-score, and macro-averaged metrics to ensure fair
-   evaluation across all 5 rare classes.
+1. **Load directory structure**: Utilize framework-native utilities (e.g., `torchvision.datasets.ImageFolder`) to ingest the pre-split folders.
+2. **Standardize input format**: Resize images to a fixed resolution (e.g., 224×224 or 256×256) while preserving aspect ratio.
+3. **Apply intensity normalization**: Convert to grayscale or maintain RGB; scale pixel values to [0, 1] or use ImageNet normalization for pretrained backbones.
+4. **Augmentation **(training only): Incorporate rotation, flipping, and mild intensity jittering to improve generalization.
+5. **Stratified evaluation**: Report per-class precision, recall, F1-score, and macro-averaged metrics to ensure fair evaluation across all 5 rare classes.
 
 #### 📚 Citation
 

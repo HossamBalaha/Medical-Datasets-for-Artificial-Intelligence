@@ -11,17 +11,17 @@ treatment response in HER2+ breast cancer. *Modern Pathology*, 35(1), 44–51.
 | **🔗 Source**           | https://www.cancerimagingarchive.net/collection/her2-tumor-rois/ |
 | **🎀 Target Organ**     | Breast                                                           |
 | **📅 Last Accessed**    | October 03, 2026                                                 |
-| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation (ROI)                         |
+| **🎯 Supported Tasks**  | 🏷️ Classification, 🎭 Segmentation (ROI)                        |
 | **📐 Image Size**       | Variable (Whole Slide Images, 20x magnification)                 |
 | **📁 Data Format**      | SVS (images), XML (ROI annotations), XLSX (clinical data)        |
-| **👥 Demographics**     | ✅ 273 subjects (Yale and TCGA cohorts)                          |
-| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)          |
+| **👥 Demographics**     | ✅ 273 subjects (Yale and TCGA cohorts)                           |
+| **🔄 Train/Test Split** | ❌ Not provided (user-defined partitioning recommended)           |
 
 #### 📊 Dataset Composition
 
 | Category                | Details                                  |
 |-------------------------|------------------------------------------|
-| **🖼️ Total Slides**     | 273 Whole Slide Images (WSIs)            |
+| **🖼️ Total Slides**    | 273 Whole Slide Images (WSIs)            |
 | **🔬 Imaging Modality** | Brightfield histopathology (H&E stained) |
 | **📦 Total Size**       | ~40 GB                                   |
 | **🏥 Source**           | The Cancer Imaging Archive (TCIA)        |
@@ -32,8 +32,7 @@ treatment response in HER2+ breast cancer. *Modern Pathology*, 35(1), 44–51.
 - **Number of Classes**:
     - **HER2 Status**: HER2+ (Amplified), HER2- (Non-amplified)
     - **Treatment Response**: Responder, Non-responder (for trastuzumab therapy)
-- **Annotation Targets**: Expert-pathologist annotated Regions of Interest (ROIs) for invasive carcinoma, excluding
-  necrosis or benign stroma.
+- **Annotation Targets**: Expert-pathologist annotated Regions of Interest (ROIs) for invasive carcinoma, excluding necrosis or benign stroma.
 
 #### 💡 Usage Notes
 
@@ -58,8 +57,7 @@ treatment response in HER2+ breast cancer. *Modern Pathology*, 35(1), 44–51.
 3. **Extract ROIs**: Parse the XML annotation files to extract tumor region coordinates and tile these areas.
 4. **Standardize resolution**: Resize extracted tiles to a uniform dimension (e.g., 224×224 or 512×512).
 5. **Color normalization**: Apply stain normalization (e.g., Macenko method) to mitigate inter-slide H&E variability.
-6. **Stratified evaluation**: Report slide-level AUC-ROC, sensitivity, and specificity for HER2 status and treatment
-   response prediction.
+6. **Stratified evaluation**: Report slide-level AUC-ROC, sensitivity, and specificity for HER2 status and treatment response prediction.
 
 #### 📚 Citation
 

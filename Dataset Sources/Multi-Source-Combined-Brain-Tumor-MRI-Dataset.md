@@ -35,11 +35,9 @@
 
 #### 💡 Usage Notes
 
-- ✅ **Rigorously Deduplicated**: Multi-stage deduplication using SHA-256, canonical pixel hashing, pHash, dHash, and
-  SSIM to remove near-duplicates.
+- ✅ **Rigorously Deduplicated**: Multi-stage deduplication using SHA-256, canonical pixel hashing, pHash, dHash, and SSIM to remove near-duplicates.
 - ✅ **Balanced Test Set**: Exactly 1,000 images per class in the test set for unbiased evaluation.
-- ✅ **Standardized Preprocessing**: Converted to grayscale, resized to 512×512, and normalized using robust 1st–99th
-  percentile intensity normalization.
+- ✅ **Standardized Preprocessing**: Converted to grayscale, resized to 512×512, and normalized using robust 1st–99th percentile intensity normalization.
 - 📚 Required to cite the original Kaggle repository and acknowledge the 10 source datasets.
 - 🔐 Distributed under CC BY-NC-SA 4.0; verify source dataset licenses for commercial use.
 
@@ -54,13 +52,10 @@
 #### 💡 Suggested Preprocessing Pipeline
 
 1. **Load metadata**: Parse the provided CSV manifest to access file paths, labels, and split assignments.
-2. **Standardize input**: The dataset is already resized to 512×512; resize further if your model requires smaller
-   inputs (e.g., 224×224).
-3. **Intensity normalization**: The dataset uses 1st–99th percentile normalization; verify compatibility with your
-   model's expected input range (e.g., scale to [0, 1]).
+2. **Standardize input**: The dataset is already resized to 512×512; resize further if your model requires smaller inputs (e.g., 224×224).
+3. **Intensity normalization**: The dataset uses 1st–99th percentile normalization; verify compatibility with your model's expected input range (e.g., scale to [0, 1]).
 4. **Augmentation **(training only): Incorporate rotation, flipping, and mild intensity jittering.
-5. **Stratified evaluation**: Report per-class precision, recall, F1-score, and a confusion matrix to assess diagnostic
-   performance.
+5. **Stratified evaluation**: Report per-class precision, recall, F1-score, and a confusion matrix to assess diagnostic performance.
 
 #### 📚 Citation
 
