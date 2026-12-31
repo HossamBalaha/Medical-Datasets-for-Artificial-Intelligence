@@ -8,13 +8,13 @@ A curated, metadata-only catalog of **479 medical imaging and clinical datasets*
 <!-- The badge suite — generated locally by scripts/MakeDocBadges.py from the catalog data and the catalog date, so every number is counted, never typed. -->
 <div class="badge-row" role="img" aria-label="The catalog at a glance: 479 datasets, 33 modalities, 33 anatomies, 29 task types, 164 source hosts, 432 BibTeX citations, 479 dataset pages, catalog updated 2026-12-31, CC BY-NC 4.0, Sphinx plus Furo docs.">
   <img src="_static/badges/datasets.svg" alt="479 datasets" loading="lazy">
-  <img src="_static/badges/modalities.svg" alt="26 modalities" loading="lazy">
+  <img src="_static/badges/modalities.svg" alt="33 modalities" loading="lazy">
   <img src="_static/badges/anatomies.svg" alt="33 anatomies" loading="lazy">
-  <img src="_static/badges/task-types.svg" alt="19 task types" loading="lazy">
-  <img src="_static/badges/source-hosts.svg" alt="67 source hosts" loading="lazy">
+  <img src="_static/badges/task-types.svg" alt="29 task types" loading="lazy">
+  <img src="_static/badges/source-hosts.svg" alt="164 source hosts" loading="lazy">
   <img src="_static/badges/citations.svg" alt="432 BibTeX citations" loading="lazy">
   <img src="_static/badges/dataset-pages.svg" alt="479 dataset pages" loading="lazy">
-  <img src="_static/badges/updated.svg" alt="Catalog updated 2026-12-18" loading="lazy">
+  <img src="_static/badges/updated.svg" alt="Catalog updated 2026-12-31" loading="lazy">
   <img src="_static/badges/license.svg" alt="CC BY-NC 4.0" loading="lazy">
   <img src="_static/badges/docs.svg" alt="Sphinx plus Furo documentation" loading="lazy">
 </div>

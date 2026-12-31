@@ -93,6 +93,28 @@ families consolidated into single entries.
   "HNTSMRG (). Training Dataset…"), now states the plain record description: the challenge's training-data record on
   Zenodo.
 
+### Fixed
+
+- **The Google-tag stub's CSP pin** — the pin never matched what browsers enforce: its sha256 hash was computed over the
+  trimmed stub text, while browsers hash the script's exact bytes (leading newline and indentation included), so the
+  allowlisted digest admitted nothing. The Content-Security-Policy meta also sat below the tag scripts in every head,
+  and a meta-delivered policy only governs content parsed after it, so the tag scripts ran outside the policy's reach
+  entirely. The policy now opens the head on every page (the catalog, the 404, and all 479 dataset pages) so it governs
+  every script, and the page generator computes the stub's hash from the exact bytes of the stub it itself emits, so the
+  pin can never drift from the template again; both behaviors were verified in a real browser — the stub executes under
+  the governing policy with the computed hash and is blocked when the hash is wrong.
+- **The site gate's Google-tag check** — the gate hashed the trimmed stub text, so it passed pages whose pin no browser
+  would honor, and it never checked the policy's position; it now hashes the stub exactly as browsers do and requires
+  the Content-Security-Policy meta to open the head before the first script. The corrected gate fails the previous tree
+  (962 findings across the 481 pages) and passes the corrected one.
+- **The stale catalog metadata on the entry page** — `index.html` still described the 0.3.0 catalog in its description,
+  social-sharing, and structured-data metadata ("243 datasets … 26 modalities … 19 task types"); all four fields now
+  state the 0.4.0 profile (479 datasets, 33 modalities, 29 task types).
+- **The stale badge alt texts on the docs landing** — four of the badge images' `alt` attributes announced the 0.3.0
+  profile (26 modalities, 19 task types, 67 source hosts, updated 2026-12-18) while the badges themselves render the
+  0.4.0 values; the alt texts now match their badges (33 modalities, 29 task types, 164 source hosts, updated
+  2026-12-31).
+
 ### Housekeeping
 
 - **The intake tooling lane** — the pipeline that produced this release ships in the repository's gitignored `Agents/`

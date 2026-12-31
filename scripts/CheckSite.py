@@ -194,14 +194,20 @@ def main():
   print("[check] inline style and handler hygiene: %s" % (
     "FAIL (%d pages)" % (len(inlineOffenders)) if (inlineOffenders) else "ok"))
 
-  # CHECK 9b — the Google tag (GTM-TGT3ZSX2): present exactly once on every page, opening the head, with its inline stub's hash allowlisted in the page's own CSP.
+  # CHECK 9b — the Google tag (GTM-TGT3ZSX2): present exactly once on every page, its block opening the head right after the page's CSP, with the browser-enforced hash of its inline stub allowlisted in that CSP.
   gtmOffenders = []
   for (htmlPath) in (sorted(siteRoot.rglob("*.html"))):
     # Read the page text.
     htmlText = htmlPath.read_text(encoding="utf-8")
-    # The tag must be the first thing in the head.
+    # The CSP meta must open the head so its policy governs every script that follows it (a policy placed after the scripts never constrains them).
     afterHead = htmlText.split("<head>", 1)[1].lstrip() if ("<head>" in htmlText) else ""
-    if (not afterHead.startswith("<!-- The Google tag for the GTM-TGT3ZSX2 container")):
+    if (not afterHead.startswith('<meta http-equiv="Content-Security-Policy" content="')):
+      gtmOffenders.append(
+        "%s does not open its head with the Content-Security-Policy meta" % (htmlPath.relative_to(siteRoot)))
+    # The Google tag's comment must precede the first script the head carries.
+    googleTagIndex = afterHead.find("<!-- The Google tag for the GTM-TGT3ZSX2 container")
+    firstScriptIndex = afterHead.find("<script")
+    if (googleTagIndex == -1 or (firstScriptIndex != -1 and googleTagIndex > firstScriptIndex)):
       gtmOffenders.append("%s does not open its head with the Google tag" % (htmlPath.relative_to(siteRoot)))
     # The container script loads exactly once.
     if (htmlText.count("https://www.googletagmanager.com/gtm.js?id=GTM-TGT3ZSX2") != 1):
@@ -210,11 +216,12 @@ def main():
     stubContent = None
     for (stubMatch) in (re.finditer(r"<script>(.*?)</script>", htmlText, re.DOTALL)):
       if ("window.dataLayer" in stubMatch.group(1)):
-        stubContent = stubMatch.group(1).strip()
+        stubContent = stubMatch.group(1)
         break
     if (stubContent is None):
       gtmOffenders.append("%s is missing the Google-tag inline stub" % (htmlPath.relative_to(siteRoot)))
     else:
+      # The digest covers the stub's exact bytes (whitespace included) — the content browsers hash when they enforce the policy.
       stubDigest = base64.b64encode(hashlib.sha256(stubContent.encode("utf-8")).digest()).decode("ascii")
       if (("'sha256-%s'" % (stubDigest)) not in htmlText):
         gtmOffenders.append(

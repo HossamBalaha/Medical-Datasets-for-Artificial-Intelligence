@@ -11,6 +11,8 @@ Exit codes: 0 pages written, 1 input failure, 2 output verification failure.
 """
 
 import argparse
+import base64
+import hashlib
 import os
 import json
 import re
@@ -356,6 +358,7 @@ def ComposePageHtml(record, bodySections, pageTitle, studyLine, siteOrigin, cata
   html = """<!DOCTYPE html>
 <html lang="en" data-theme="modern-light">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-__STUB_HASH__' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <!-- The Google tag for the GTM-TGT3ZSX2 container — the site's only third-party script (visit analytics for the owner). -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGT3ZSX2"></script>
   <script>
@@ -390,7 +393,6 @@ def ComposePageHtml(record, bodySections, pageTitle, studyLine, siteOrigin, cata
   <meta name="twitter:title" content="__PAGE_TITLE__ — Medical AI Datasets">
   <meta name="twitter:description" content="__DESCRIPTION__">
   <meta name="twitter:image" content="__OG_IMAGE__">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oBgRdROwKYFKP/TXpEnBmXLqISTJzP7owgx1O5LpBz4=' https://www.googletagmanager.com https://www.google-analytics.com; style-src 'self'; img-src 'self' data: https://www.googletagmanager.com https://www.google-analytics.com; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://analytics.google.com; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()">
   <script type="application/ld+json">__BREADCRUMB_LD__</script>
@@ -453,6 +455,19 @@ def ComposePageHtml(record, bodySections, pageTitle, studyLine, siteOrigin, cata
 </body>
 </html>
 """
+  # Extract the inline stub's exact text from the template itself (the first plain script block is the stub).
+  stubContent = None
+  for (stubMatch) in (re.finditer(r"<script>(.*?)</script>", html, re.DOTALL)):
+    if ("window.dataLayer" in stubMatch.group(1)):
+      stubContent = stubMatch.group(1)
+      break
+  # Guard against a template that lost its stub.
+  if (stubContent is None):
+    raise ValueError("the page template carries no Google-tag stub to hash")
+  # Compute the enforcement hash over the stub's exact bytes (whitespace included) — the same content browsers hash.
+  stubHash = base64.b64encode(hashlib.sha256(stubContent.encode("utf-8")).digest()).decode("ascii")
+  # Pin the computed hash into the page's CSP so the policy admits exactly the stub this template emits.
+  html = html.replace("__STUB_HASH__", stubHash)
   # Substitute every placeholder with its escaped value.
   html = html.replace("__PAGE_TITLE__", EscapeHtml(pageTitle or record.get("CatalogName", record["Slug"])))
   html = html.replace("__DESCRIPTION__", EscapeHtml(descriptionPlain))

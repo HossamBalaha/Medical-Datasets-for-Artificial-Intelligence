@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html data-theme="modern-light" lang="en">
 <head>
+  <meta content="default-src 'none'; script-src 'self' 'sha256-ncN3GiMXXUNS5+4lYiHaTmEmdKZkqNRyoFhUZpR8Bco=' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com; base-uri 'none'; form-action 'none'"
+        http-equiv="Content-Security-Policy">
+  <!-- The 404 page renders even when everything else is broken: no external assets, inline styles only. -->
   <!-- The Google tag for the GTM-TGT3ZSX2 container — the site's only third-party script (visit analytics for the owner). -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TGT3ZSX2"></script>
   <script>
@@ -24,9 +27,7 @@
   <link href="Assets/Icons/favicon.ico" rel="icon" sizes="any">
   <link href="Assets/logo.svg" rel="icon" type="image/svg+xml">
   <link href="Assets/Icons/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png">
-  <!-- The 404 page renders even when everything else is broken: no external assets, inline styles only. -->
-  <meta content="default-src 'none'; script-src 'self' 'sha256-oBgRdROwKYFKP/TXpEnBmXLqISTJzP7owgx1O5LpBz4=' https://www.googletagmanager.com; style-src 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com; base-uri 'none'; form-action 'none'"
-        http-equiv="Content-Security-Policy">
+  <!-- The 404 page renders even when everything else is broken: no external assets, inline styles only (the CSP opens the head so it governs every script). -->
   <script src="Assets/Js/FrameBuster.js"></script>
   <style>
     /* The self-contained error card so the page never depends on a stylesheet that may be missing. */
